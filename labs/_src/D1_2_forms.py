@@ -48,7 +48,7 @@ sys.path.insert(0, os.getcwd())
 
 import re
 from datetime import date
-from decimal import Decimal, InvalidOperation
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from typing import Literal, Optional
 
 import pandas as pd
@@ -249,7 +249,7 @@ except NotImplementedError:
 #
 # 1. each line: quantity × unit price = line total;
 # 2. the line totals add up to the subtotal;
-# 3. VAT = subtotal × rate / 100, and bid total = subtotal + VAT (to the halala);
+# 3. VAT = subtotal × rate / 100, and bid total = subtotal + VAT (amounts rounded half up to the halala);
 # 4. the guarantee box and the guarantee amount agree, and the amount is at least the tender's
 #    percentage of the bid total (`register_tenders.csv`);
 # 5. validity at least the tender's minimum; submitted on or before the closing date;
@@ -263,12 +263,12 @@ def cross_checks(f) -> list[str]:
     # BEGIN SOLUTION
     r = []
     for ln in f.lines:
-        if (ln.unit_price * ln.qty).quantize(CENT) != ln.line_total:
+        if (ln.unit_price * ln.qty).quantize(CENT, ROUND_HALF_UP) != ln.line_total:
             r.append(f"line {ln.item}: {ln.qty} x {ln.unit_price} is not {ln.line_total}")
     s = sum(ln.line_total for ln in f.lines)
     if s != f.subtotal:
         r.append(f"lines add up to {s}, subtotal says {f.subtotal}")
-    if (f.subtotal * f.vat_rate / 100).quantize(CENT) != f.vat_amount:
+    if (f.subtotal * f.vat_rate / 100).quantize(CENT, ROUND_HALF_UP) != f.vat_amount:
         r.append(f"VAT {f.vat_amount} is not {f.vat_rate}% of {f.subtotal}")
     if f.subtotal + f.vat_amount != f.bid_total:
         r.append(f"bid total {f.bid_total} is not subtotal plus VAT ({f.subtotal + f.vat_amount})")
@@ -278,7 +278,7 @@ def cross_checks(f) -> list[str]:
     else:
         if f.guarantee_attached != (f.guarantee_amount is not None):
             r.append("guarantee box and guarantee amount disagree")
-        need = (f.bid_total * Decimal(t["guarantee_pct"]) / 100).quantize(CENT)
+        need = (f.bid_total * Decimal(t["guarantee_pct"]) / 100).quantize(CENT, ROUND_HALF_UP)
         if f.guarantee_amount is not None and f.guarantee_amount < need:
             r.append(f"guarantee {f.guarantee_amount} below {t['guarantee_pct']}% of the bid total ({need})")
         if f.validity_days < int(t["min_validity_days"]):
