@@ -4,7 +4,9 @@
     uv run python capstone/starter.py --one PATH.extracted.json [--text PATH.txt] [--layer PATH.json]
 
 It runs as it stands and measures a pipeline that checks nothing: every field goes straight
-through. Your work replaces the four places marked TODO. The data in capstone/data is synthetic,
+through. Your work replaces the four places marked TODO. Tune on months 1 to 4, the only half with
+labels; the assessor scores months 5 to 8 by running your `process` against labels that are not
+in the repository, so keep its signature and what it returns. The data in capstone/data is synthetic,
 written by the course; the extractor outputs in data/extracted are recorded from a stand-in.
 Every run appends one line with a UTC timestamp to capstone/out/run_log.jsonl: commit that file.
 """
@@ -119,8 +121,13 @@ def same(a, b) -> bool:
         return str(a) == str(b)
 
 
-def run_all(last_tuning_month: int = 4) -> tuple[dict, dict]:
-    """Measures the pipeline on the 80 certificates; returns the results and the history it built."""
+def run_all() -> tuple[dict, dict]:
+    """Runs the pipeline on the 80 certificates in order; returns the results and the history it built.
+
+    The tuning half (months 1 to 4) has labels in data/labels.jsonl, so it gets field accuracy and the
+    error rate among straight-through fields. The report half (months 5 to 8) has no public labels:
+    it gets the automation rate and the rejected certificates here, and the assessor scores its
+    accuracy and error rate against labels kept off the repository, by running your `process`."""
     register, history = contracts(), {}
     labels = {r["file"]: r for r in read_jsonl(DATA / "labels.jsonl")}
     rows = []
@@ -131,18 +138,21 @@ def run_all(last_tuning_month: int = 4) -> tuple[dict, dict]:
         layer = json.loads(layer_p.read_text(encoding="utf-8")) if layer_p.exists() else None
         text = (DATA / "text" / f"{fid}.txt").read_text(encoding="utf-8")
         r = process(raw, text, layer, f"{meta['source']}/{meta['lang']}", register, history)
-        half = "tune" if labels[fid]["period_month"] <= last_tuning_month else "report"
+        half = "tune" if fid in labels else "report"
         for f in FIELDS:
-            rows.append({"file": fid, "half": half, "field": f, "auto": r["auto"][f],
-                         "correct": same(r["values"].get(f), labels[fid][f]), "rejected": bool(r["reasons"])})
+            rows.append({"file": fid, "half": half, "field": f, "auto": r["auto"][f], "rejected": bool(r["reasons"]),
+                         "correct": same(r["values"].get(f), labels[fid][f]) if fid in labels else None})
     out = {}
     for half in ("tune", "report"):
         h = [x for x in rows if x["half"] == half]
         auto = [x for x in h if x["auto"]]
-        out[half] = {"fields": len(h), "field_accuracy": round(sum(x["correct"] for x in h) / len(h), 4),
-                     "automation_rate": round(len(auto) / len(h), 4),
-                     "error_rate_straight_through": round(sum(not x["correct"] for x in auto) / len(auto), 4) if auto else 0.0,
+        out[half] = {"fields": len(h), "automation_rate": round(len(auto) / len(h), 4),
                      "rejected_certificates": len({x["file"] for x in h if x["rejected"]})}
+        if half == "tune":
+            out[half]["field_accuracy"] = round(sum(x["correct"] for x in h) / len(h), 4)
+            out[half]["error_rate_straight_through"] = round(sum(not x["correct"] for x in auto) / len(auto), 4) if auto else 0.0
+        else:
+            out[half]["field_accuracy"] = out[half]["error_rate_straight_through"] = "scored by the assessor"
     return out, history
 
 

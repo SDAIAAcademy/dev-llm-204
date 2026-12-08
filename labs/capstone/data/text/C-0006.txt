@@ -4,11 +4,12 @@ Certificate number: IPC-01-06
 Contract: CT-01
 Period: month 6
 | Item | Amount (SAR) |
-| Work done to date | 2,008,991.00 |
-| Previously certified | 1,765,120.75 |
-| This period | 243,870.25 |
-| Retention 5 % | 12,193.51 |
-| VAT | 34,751.51 |
-| Net payable | 266,428.25 |
-Certified by engineer: K-0100
+| Work done to date | 2,220,023.52 |
+| Previously certified | 1,774,117.60 |
+| This period | 445,905.92 |
+| Retention 5 % | 22,295.30 |
+| VAT | 63,541.59 |
+| Net payable | 487,152.21 |
+Certified by engineer: K-0770
 Contractor representative ID: 9925197561 · mobile 056653222 · rep01@contractor-01.invalid
+[stamp] CT-01 Certified

@@ -4,12 +4,12 @@ Certificate number / رقم الشهادة: IPC-02-05
 Contract / العقد: CT-02
 Period / الفترة: month 5
 | Item | Amount (SAR) |
-| Work done to date | 1,439,111.75 |
+| Work done to date | 1,475,957.62 |
 | Previously certified | 1,255,241.50 |
-| This period | 183,870.25 |
-| Retention 10 % | 18,387.03 |
-| VAT | 24,822.48 |
-| Net payable | 190,305.70 |
-Certified by engineer / اعتمده المهندس: K-0661
+| This period | 220,716.12 |
+| Retention 10 % | 22,071.61 |
+| VAT | 29,796.68 |
+| Net payable | 228,441.19 |
+Certified by engineer / اعتمده المهندس: K-0196
 Contractor representative / ممثل المقاول: ID 9402254385 · mobile 050012670 · rep02@contractor-02.invalid
 [stamp] CT-02 معتمد

@@ -69,9 +69,9 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 An extraction pipeline for one document type with measured accuracy and automation rate, defended in ten minutes.
 
-The document type is the interim payment certificate: 80 synthetic certificates of 10 contracts in [`labs/capstone/`](labs/capstone/), with labels, a register and a starter that runs and checks nothing. Participants add redaction, a schema with field rules and their own cross-field checks, a check for hidden text, and routing chosen on one half of the certificates and reported on the other. Individual; AI-full in the build.
+The document type is the interim payment certificate: 80 synthetic certificates of 10 contracts in [`labs/capstone/`](labs/capstone/), with a register, a starter that runs and checks nothing, and labels for months 1 to 4 only: the assessor scores months 5 to 8 against labels kept off the repository. Participants add redaction, a schema with field rules and their own cross-field checks, a check for hidden text, and routing chosen on months 1 to 4 and reported on months 5 to 8. Individual; AI-full in the build.
 
-**Submission:** a public GitHub repository link, individual: an extraction pipeline for interim payment certificates built on the course starter (`labs/capstone/`), whose README reports field accuracy, the rejected records with reasons and the automation rate against the error rate on held-out certificates, with the run log committed. Then a ten-minute defence: seven minutes including a live run on an unseen certificate the assessor supplies, and three minutes of questions.
+**Submission:** a public GitHub repository link, individual: an extraction pipeline for interim payment certificates built on the course starter (`labs/capstone/`), whose README reports field accuracy on the tuning certificates, the rejected records with reasons and the automation rate on held-out certificates, whose accuracy and error rate the assessor scores against labels kept off the repository, with the run log committed. Then a ten-minute defence: seven minutes including a live run on an unseen certificate the assessor supplies, and three minutes of questions.
 
 | Rubric criterion | Weight |
 |---|---|

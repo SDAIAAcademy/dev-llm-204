@@ -4,12 +4,11 @@ Certificate number: IPC-04-05
 Contract: CT-04
 Period: month 5
 | Item | Amount (SAR) |
-| Work done to date | 2,285,241.50 |
+| Work done to date | 2,314,215.96 |
 | Previously certified | 1,861,371.25 |
-| This period | 423,870.25 |
-| Retention 10 % | 42,387.03 |
-| VAT | 57,222.48 |
-| Net payable | 438,705.70 |
-Certified by engineer: K-0421
+| This period | 452,844.71 |
+| Retention 10 % | 45,284.47 |
+| VAT | 61,134.04 |
+| Net payable | 468,694.28 |
+Certified by engineer: K-0788
 Contractor representative ID: 9958616829 · mobile 052917849 · rep04@contractor-04.invalid
-[stamp] CT-04 Certified

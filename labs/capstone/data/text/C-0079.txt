@@ -4,12 +4,12 @@ Certificate number: IPC-10-07
 Contract: CT-10
 Period: month 7
 | Item | Amount (SAR) |
-| Work done to date | 1,915,122.75 |
-| Previously certified | 1,675,122.75 |
-| This period | 240,000.00 |
-| Retention 5 % | 12,000.00 |
-| VAT | 34,200.00 |
-| Net payable | 262,200.00 |
-Certified by engineer: K-0105
+| Work done to date | 1,911,225.98 |
+| Previously certified | 1,736,589.64 |
+| This period | 174,636.34 |
+| Retention 5 % | 8,731.82 |
+| VAT | 24,885.68 |
+| Net payable | 190,790.20 |
+Certified by engineer: K-0553
 Contractor representative ID: 9064750974 · mobile 055436571 · rep10@contractor-10.invalid
 [stamp] CT-10 Certified
