@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 842" width="595" height="842" role="img">
+<title>Synthetic report page R-0032</title>
+<rect width="595" height="842" fill="#ffffff"/>
+<g transform="rotate(-0.7 297.5 421.0)">
+<circle cx="223" cy="153" r="0.9" fill="#9a9a9a"/>
+<circle cx="248" cy="513" r="0.6" fill="#9a9a9a"/>
+<circle cx="44" cy="107" r="0.9" fill="#9a9a9a"/>
+<circle cx="526" cy="343" r="0.6" fill="#9a9a9a"/>
+<circle cx="540" cy="712" r="0.9" fill="#9a9a9a"/>
+<circle cx="384" cy="620" r="0.6" fill="#9a9a9a"/>
+<circle cx="560" cy="778" r="0.6" fill="#9a9a9a"/>
+<circle cx="542" cy="14" r="0.9" fill="#9a9a9a"/>
+<circle cx="212" cy="299" r="0.6" fill="#9a9a9a"/>
+<circle cx="461" cy="88" r="0.9" fill="#9a9a9a"/>
+<circle cx="128" cy="41" r="1.2" fill="#9a9a9a"/>
+<circle cx="119" cy="750" r="0.6" fill="#9a9a9a"/>
+<circle cx="454" cy="25" r="0.9" fill="#9a9a9a"/>
+<circle cx="55" cy="44" r="1.2" fill="#9a9a9a"/>
+<circle cx="366" cy="237" r="0.6" fill="#9a9a9a"/>
+<circle cx="484" cy="322" r="1.2" fill="#9a9a9a"/>
+<circle cx="509" cy="176" r="1.2" fill="#9a9a9a"/>
+<circle cx="311" cy="587" r="1.2" fill="#9a9a9a"/>
+<circle cx="89" cy="793" r="0.6" fill="#9a9a9a"/>
+<circle cx="302" cy="239" r="0.9" fill="#9a9a9a"/>
+<circle cx="342" cy="85" r="0.6" fill="#9a9a9a"/>
+<circle cx="415" cy="301" r="0.9" fill="#9a9a9a"/>
+<circle cx="76" cy="817" r="0.9" fill="#9a9a9a"/>
+<circle cx="14" cy="837" r="0.6" fill="#9a9a9a"/>
+<circle cx="461" cy="171" r="1.2" fill="#9a9a9a"/>
+<circle cx="98" cy="68" r="0.6" fill="#9a9a9a"/>
+<circle cx="271" cy="54" r="1.2" fill="#9a9a9a"/>
+<circle cx="314" cy="154" r="0.9" fill="#9a9a9a"/>
+<circle cx="62" cy="203" r="1.2" fill="#9a9a9a"/>
+<circle cx="42" cy="506" r="0.6" fill="#9a9a9a"/>
+<circle cx="521" cy="542" r="1.2" fill="#9a9a9a"/>
+<circle cx="340" cy="374" r="0.9" fill="#9a9a9a"/>
+<circle cx="495" cy="260" r="1.2" fill="#9a9a9a"/>
+<circle cx="335" cy="542" r="1.2" fill="#9a9a9a"/>
+<circle cx="525" cy="243" r="0.6" fill="#9a9a9a"/>
+<circle cx="397" cy="390" r="1.2" fill="#9a9a9a"/>
+<circle cx="384" cy="204" r="1.2" fill="#9a9a9a"/>
+<circle cx="136" cy="623" r="1.2" fill="#9a9a9a"/>
+<circle cx="364" cy="666" r="0.9" fill="#9a9a9a"/>
+<circle cx="146" cy="641" r="0.6" fill="#9a9a9a"/>
+<circle cx="6" cy="516" r="0.6" fill="#9a9a9a"/>
+<circle cx="115" cy="6" r="1.2" fill="#9a9a9a"/>
+<circle cx="175" cy="804" r="0.9" fill="#9a9a9a"/>
+<circle cx="431" cy="236" r="0.9" fill="#9a9a9a"/>
+<circle cx="415" cy="90" r="0.9" fill="#9a9a9a"/>
+<circle cx="449" cy="175" r="0.9" fill="#9a9a9a"/>
+<circle cx="315" cy="89" r="1.2" fill="#9a9a9a"/>
+<circle cx="519" cy="804" r="0.6" fill="#9a9a9a"/>
+<circle cx="137" cy="803" r="1.2" fill="#9a9a9a"/>
+<circle cx="273" cy="499" r="1.2" fill="#9a9a9a"/>
+<circle cx="380" cy="391" r="0.6" fill="#9a9a9a"/>
+<circle cx="40" cy="627" r="0.6" fill="#9a9a9a"/>
+<circle cx="8" cy="54" r="1.2" fill="#9a9a9a"/>
+<circle cx="207" cy="696" r="1.2" fill="#9a9a9a"/>
+<circle cx="334" cy="391" r="0.6" fill="#9a9a9a"/>
+<circle cx="122" cy="414" r="0.9" fill="#9a9a9a"/>
+<circle cx="200" cy="675" r="0.6" fill="#9a9a9a"/>
+<circle cx="240" cy="639" r="0.9" fill="#9a9a9a"/>
+<circle cx="64" cy="466" r="1.2" fill="#9a9a9a"/>
+<circle cx="31" cy="10" r="0.9" fill="#9a9a9a"/>
+<text x="48" y="70" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#1a1a1a">Monthly progress report · PRJ-07</text>
+<text x="48" y="99" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#1a1a1a">Progress curve</text>
+<rect x="48" y="119" width="499" height="150" fill="none" stroke="#555"/>
+<g transform="translate(48 119)"><polyline fill="none" stroke="#666666" stroke-width="2" points="20,133 68,122 116,111 164,100 212,90 260,79 308,68 356,57 404,46"/></g>
+<g transform="translate(48 119)"><polyline fill="none" stroke="#c2410c" stroke-width="2" points="20,133 68,122 116,111 164,100 212,96 260,85 308,78 356,63 404,50"/></g>
+<g transform="translate(48 119)"><text x="212" y="87" font-size="9" font-family="sans-serif" fill="#c2410c">material shortage · month 5</text><text x="8" y="14" font-size="9" font-family="sans-serif">planned vs actual</text></g>
+<text x="48" y="281" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#333">Figure 1: Planned and actual progress</text>
+</g></svg>

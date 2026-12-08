@@ -1,0 +1,4 @@
+Monthly progress report · PRJ-08
+Safety and quality
+Missing guard rails were found on the roof slab.
+Figure 3: Incidents by type

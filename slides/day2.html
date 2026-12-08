@@ -1,158 +1,387 @@
-<section class="slide title" id="title" data-auto="title">
-  <aside class="notes">REPLACE: welcome; introduce yourself; one question to the room that calibrates the pace; the rhythm of the day</aside>
+<section class="slide title" id="title" data-auto="title" data-minutes="2">
+  <aside class="notes"><p>Welcome back. Ask one person for the record their rules missed yesterday and what would have caught it. Today: retrieval over page images, then confidence and review, then the capstone brief.</p></aside>
 </section>
 
-<section class="slide" id="agenda" data-auto="agenda"></section>
+<section class="slide" id="agenda" data-auto="agenda" data-minutes="1"></section>
+
+<section class="slide" id="review-day1" data-label="Day 1 review" data-lo="LO2" data-minutes="4">
+  <div class="kicker">Day 1 review</div>
+  <h2>Where do you look first?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">The hire desk switches to a new parser. Field accuracy on receipt totals falls from 0.97 to 0.90; the extraction prompt and schema did not change. What do you check first?</p>
+    <div class="opts">
+      <div class="opt" data-why="Changes the stage that did not change: the prompt is the same, so it is the least likely cause">A rewrite of the extraction prompt for the receipt totals</div>
+      <div class="opt" data-why="Lowers the bar instead of finding the fault: the errors stay and pass further">A lower confidence floor for the total field</div>
+      <div class="opt" data-ok>The new parser's structure score on receipt tables</div>
+      <div class="opt" data-why="Reads one number for every page: the drop may sit in one kind of page only">The new parser's mean error rate over all pages</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Only the parse stage changed, and totals live in tables. A structure score by page type shows whether the grid broke before any field was read.</div>
+  </div>
+  <aside class="notes"><p>Answer: the structure score of the tables. If many pick the mean error rate, ask what a merged column does to it: almost nothing, since the words are all there.</p></aside>
+</section>
 
 <!-- Session 1 -->
 
-<section class="slide section" id="s1" data-auto="section" data-session="1"></section>
+<section class="slide section" id="s1" data-auto="section" data-session="1" data-minutes="1"></section>
 
-<section class="slide" id="s1-idea">
-  <div class="kicker">REPLACE: the question this slide answers</div>
-  <h2>REPLACE: one idea, stated as a sentence</h2>
+<section class="slide" id="debrief-forms" data-label="Lab 1.2 debrief" data-lo="LO3" data-minutes="5">
+  <div class="kicker">Lab 1.2 debrief</div>
+  <h2>Rules rejected a third of the forms, and valid records were still wrong</h2>
+  <div class="cols cols-3">
+    <div class="stat center"><div class="big">32</div><div class="lbl">forms of 100 rejected, each with its reasons</div></div>
+    <div class="stat center"><div class="big">0.96</div><div class="lbl">field accuracy of the subtotal, the lowest field</div></div>
+    <div class="stat center"><div class="big">1</div><div class="lbl">form with hidden instructions, stopped by its extra field</div></div>
+  </div>
+  <div class="callout warn mt"><b>The error no rule caught.</b> A stamp read as present when it was not: valid, consistent, wrong. A person, or a check of the stamp region, finds it.</div>
+  <aside class="notes"><p>Numbers from the solution run of Lab 1.2. The hidden-instruction form, F-0067, asked for a bid total of 1,000.00 and a status field: the hidden-text flag and extra="forbid" both stop it, and the sum check would stop the total alone. Ask: which rejection reasons would a reviewer act on fastest? The ones that name the values. Ask two tables how they counted abstained fields in accuracy.</p></aside>
+</section>
+
+<section class="slide" id="charts-vanish" data-label="Charts" data-lo="LO4" data-minutes="5">
+  <div class="kicker">What parsing loses</div>
+  <h2>A chart's message never reaches the parsed text</h2>
   <div class="cols cols-2">
-    <ul class="bullets">
-      <li>REPLACE: at most six bullets, each a complete thought</li>
-      <li>REPLACE: bold the key phrase; numbers come from the lab run, not from memory</li>
-    </ul>
-    <div class="card c-teal"><h4>In the case study</h4><p class="small mb0">REPLACE: tie the idea to the case study and its data</p></div>
+    <div class="card c-teal flat"><h4>What the page shows</h4><p class="small mb0">The hire desk's monthly report: a bar chart of crane utilisation, lowest in month 7.</p></div>
+    <div class="card c-coral flat"><h4>What the parser keeps</h4><p class="small mb0">"Figure 2: Crane utilisation by month." The caption, and nothing the bars say.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> REPLACE: the failure participants will hit, and how to recognise it</div>
-  <aside class="notes">REPLACE: what to say, the demo to run, the question to ask the room, the common failure and its fix</aside>
+  <div class="callout warn mt"><b>What goes wrong.</b> A text index answers "which month had the lowest crane utilisation?" with whatever page mentions cranes most.</div>
+  <aside class="notes"><p>A parallel example from the equipment hire desk; the lab uses site progress reports. Ask the room how they would fix it inside the text pipeline: describe every chart with a vision model at parse time. That works, at a cost per chart, and it decides in advance which questions the description must answer. The next slides index the image itself.</p></aside>
 </section>
 
-<section class="slide" id="s1-steps">
-  <div class="kicker">Step by step</div>
-  <h2>REPLACE: a process, shown one step per key press</h2>
+<section class="slide" id="pages-as-units" data-label="Page images" data-lo="LO4" data-minutes="5">
+  <div class="kicker">Page images as retrieval units</div>
+  <h2>Index the page as an image, beside its text</h2>
   <div class="flow">
-    <div class="step c-teal"><b>1 · REPLACE: name</b>REPLACE: what happens first</div>
-    <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · REPLACE: name</b>REPLACE: the next piece</div>
-    <div class="arrow frag" data-frag="c">→</div><div class="step c-coral frag" data-frag="c"><b>3 · REPLACE: name</b>REPLACE: the result</div>
+    <div class="step c-teal"><b>1 · Page image</b>split into patches</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>2 · Vision embedding</b>one vector per patch</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>3 · Query</b>one vector per query token</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>4 · Score</b>late interaction</div>
   </div>
-  <div class="callout tip mt frag"><b>Takeaway.</b> REPLACE: the one sentence to remember</div>
-  <aside class="notes">Press once per step and say what each step adds before the next one appears. REPLACE: the example to walk through</aside>
+  <ul class="bullets small mt">
+    <li>No parsing step stands between the page and the index: charts, stamps and layout are all there</li>
+    <li>The unit of retrieval becomes the <b>page</b>, which is also what a reviewer opens</li>
+  </ul>
+  <aside class="notes"><p>This is the ColPali approach: a vision-language model turns page patches into vectors, queries into token vectors, and pages are ranked by late interaction. colpali-engine is the catalog's example; its repository now points new work to Sentence Transformers, so check before you teach. In the lab, V is a stand-in embedding with recorded vectors of page regions.</p><p>Sources: Faysse et al., ColPali; colpali-engine repository.</p></aside>
 </section>
 
-<section class="slide lab" id="lab-2-1" data-auto="lab" data-lab="2.1">
-  <aside class="notes">REPLACE: what to watch for while participants work, the typical problems, and the fallback for anyone who did not finish an earlier lab</aside>
+<section class="slide" id="late-interaction" data-label="Late interaction" data-lo="LO4" data-minutes="5">
+  <div class="kicker">Scoring a page</div>
+  <h2>Late interaction: each query token finds its best patch</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="the idea"><code class="language-python">score(query, page) = sum(
+    max(dot(q, p) for p in page_vectors)
+    for q in query_vectors)</code></pre>
+    <ul class="bullets small">
+      <li>"lowest", "crane" and "utilisation" can each match a different patch: the bars, the legend, the title</li>
+      <li>Called <b>MaxSim</b>: a maximum per query token, then a sum</li>
+      <li>One vector per page averages those patches away</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Write the formula, not the lab's code: participants write maxsim in step 3. Ask what happens to a page with one small chart among long text if you pool everything into one vector: the chart's signal is diluted by the text patches. Step 4 of the lab measures exactly that.</p></aside>
+</section>
+
+<section class="slide" id="index-cost" data-label="Index size" data-lo="LO4" data-minutes="4">
+  <div class="kicker">What it costs</div>
+  <h2>Many vectors per page multiply the index</h2>
+  <div class="cols cols-2">
+    <div class="stat center"><div class="big">2.64 GB</div><div class="lbl">10,000 pages, 1,030 vectors of 128 numbers each, 2 bytes per number</div></div>
+    <div class="stat center"><div class="big">2.56 MB</div><div class="lbl">the same pages, one vector of the same width per page</div></div>
+  </div>
+  <div class="callout tip mt"><b>Trade it knowingly.</b> Fewer patches, smaller numbers, or images only for the pages that carry charts and tables.</div>
+  <aside class="notes"><p>Arithmetic in labs/_tools/slide_examples.py, section 5, with the vectors per page and their width taken from the ColPali paper. A ratio of 1,030 to one for the same width. The lab measures the same trade on its 60 pages in kibibytes. Sources: Faysse et al., ColPali.</p></aside>
+</section>
+
+<section class="slide" id="recall-at-k" data-label="Recall" data-lo="LO4" data-minutes="5">
+  <div class="kicker">Measuring retrieval</div>
+  <h2>Recall at k: was the right page in the first k?</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>Each query has the page or pages that answer it</li>
+      <li>Recall at 3 is the share of queries whose answer page is in the top 3</li>
+      <li>Report it <b>by kind of query</b>: text, table, chart; and by language</li>
+      <li>k matches what follows: a reviewer opens 3 pages, a model reads 5</li>
+    </ul>
+    <div class="card c-purple"><h4>Not the whole story</h4><p class="small mb0">Ranking quality, answer quality and latency matter too; this course measures recall only. The evaluation course goes further.</p></div>
+  </div>
+  <aside class="notes"><p>Keep this short: the retrieval-evaluation course (DEV-EVL-303) covers ranking measures in depth. The labelled pages per query are what make the measure possible: in a real project, someone writes them, and that costs time to budget.</p></aside>
+</section>
+
+<section class="slide" id="check-index-choice" data-lo="LO4" data-minutes="4">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which index answers this query?</h2>
+  <div class="quiz" data-type="single" data-lo="LO4">
+    <p class="lead">"Which month had the lowest crane utilisation?" The answer is drawn only in a bar chart; the parsed text keeps the chart's caption. Which index is most likely to put the right page in the top 3?</p>
+    <div class="opts">
+      <div class="opt" data-ok>Page-region vectors scored by late interaction</div>
+      <div class="opt" data-why="Assumes the words carry the answer: the caption names cranes, not the month">A keyword index over the parsed text</div>
+      <div class="opt" data-why="Averages the chart away: one vector per page dilutes the bars among the text">One pooled image vector per page</div>
+      <div class="opt" data-why="Treats size as quality: more text chunks still hold no trace of the bars">Smaller text chunks with more overlap</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Only the image keeps the bars, and late interaction lets "lowest" and "month" match the patches that hold them.</div>
+  </div>
+  <aside class="notes"><p>Answer: late interaction over regions. If many pick the pooled vector, ask how a page with one chart and five paragraphs is summarised in one vector.</p></aside>
+</section>
+
+<section class="slide" id="fusion" data-label="Fusion" data-lo="LO4" data-minutes="5">
+  <div class="kicker">Two rankings</div>
+  <h2>Fuse the text and image rankings by rank, not by score</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="reciprocal rank fusion"><code class="language-python">fused[page] = sum(1 / (k + rank)
+                  for each ranking
+                  where page appears)</code></pre>
+    <ul class="bullets small">
+      <li>Text and image scores live on different scales; ranks do not</li>
+      <li>A constant k damps the top ranks; the lab uses 60</li>
+      <li>Fusion helps when each index fails on different queries</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Fusion is here to compare, not as the course's subject: hybrid retrieval is taught in DEV-LLM-203. Ask what fusion costs: two indexes to build, keep in step and pay for.</p></aside>
+</section>
+
+<section class="slide" id="when-text-is-enough" data-label="Text is enough" data-lo="LO4" data-minutes="5">
+  <div class="kicker">Not everything needs images</div>
+  <h2>For words and exact codes, the text index is hard to beat</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Text wins</h4><p class="small mb0">Exact codes, names of items, phrases in a paragraph.</p></div>
+    <div class="card c-cyan"><h4>Images win</h4><p class="small mb0">Charts, layout, stamps, figures without captions.</p></div>
+    <div class="card c-purple"><h4>Tables: test it</h4><p class="small mb0">Numbers in cells are text if the parse kept the grid.</p></div>
+  </div>
+  <div class="callout tip mt"><b>Measure by kind of query.</b> The overall recall can hide a kind of query that one index fails completely.</div>
+  <aside class="notes"><p>Leave the table case open: the lab measures it. The stretch item asks for a router that sends each query to text, images or both, and scores the router.</p></aside>
+</section>
+
+<section class="slide" id="images-carry-identifiers" data-label="Images and data" data-lo="LO4" data-minutes="5">
+  <div class="kicker">Responsible use</div>
+  <h2>A page image carries everything on the page, identifiers included</h2>
+  <ul class="bullets">
+    <li>Redacting the parsed text does not redact the picture: the ID number is still in the pixels</li>
+    <li>A hosted vision embedding receives the whole page: under the case's rule that page is not public</li>
+    <li>Options: embed on your own machines, or mask identifier regions in the image before it leaves</li>
+    <li>The index itself holds what the pages hold: protect it like the documents</li>
+  </ul>
+  <div class="callout note mt-s small"><b>Course rule.</b> The case adopts SDAIA's guideline for government: only content classified public goes to a hosted tool.</div>
+  <aside class="notes"><p>In the lab, V is a stand-in with recorded vectors, so nothing is sent. Ask: who decides whether a masked page image is public? The data protection officer, not the engineer who built the mask. Sources: Generative AI Guidelines for Government; Personal Data Protection Law, Article 1.</p></aside>
+</section>
+
+<section class="slide" id="check-fusion" data-lo="LO4" data-minutes="4">
+  <div class="kicker">Checkpoint</div>
+  <h2>When does fusing the two rankings pay?</h2>
+  <div class="quiz" data-type="single" data-lo="LO4">
+    <p class="lead">On the hire desk's reports, the text index finds every query about equipment codes and few about charts; the image index finds the chart queries and few about codes. What does fusion most likely do?</p>
+    <div class="opts">
+      <div class="opt" data-why="Assumes fusion averages quality down: it keeps pages ranked high by either index">Lower recall on both kinds of query</div>
+      <div class="opt" data-why="Thinks fusion needs equal scales: it uses ranks, so the scales never meet">Fail, because the two scores have different scales</div>
+      <div class="opt" data-why="Assumes one index must be dropped: fusion keeps both rankings">Match the image index and lose the code queries</div>
+      <div class="opt" data-ok>Raise recall across both kinds of query</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A page ranked high by either index stays near the top of the fused list, so complementary failures cancel out.</div>
+  </div>
+  <aside class="notes"><p>Answer: it raises recall. Add the cost: two indexes, and a fused list that can still lose to the better single index on one kind of query. The lab shows whether that happens.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-2-1" data-auto="lab" data-lab="2.1" data-minutes="105">
+  <aside class="notes"><p>Step 3 is where people stall: MaxSim is a maximum over page regions for each query token, then a sum; the toy check prints the expected 1.5. At step 5, ask each table which kind of query each index loses. The comparison note is graded: ask for recall with and without images, by kind of query and language, and the index size. Fallback: safety nets give a cruder scorer so the comparison can still be written.</p></aside>
 </section>
 
 <!-- Session 2 -->
 
-<section class="slide section" id="s2" data-auto="section" data-session="2"></section>
+<section class="slide section" id="s2" data-auto="section" data-session="2" data-minutes="1"></section>
 
-<section class="slide" id="s2-idea">
-  <div class="kicker">REPLACE: the question this slide answers</div>
-  <h2>REPLACE: one idea, stated as a sentence</h2>
+<section class="slide" id="debrief-retrieval" data-label="Lab 2.1 debrief" data-lo="LO4" data-minutes="5">
+  <div class="kicker">Lab 2.1 debrief</div>
+  <h2>Images won the chart queries; text kept the tables</h2>
+  <table class="t small">
+    <tr><th>Recall at 3</th><th class="num">Text index</th><th class="num">Page regions</th><th class="num">Fused</th></tr>
+    <tr class="hl"><td>Chart queries</td><td class="num">0.429</td><td class="num">0.929</td><td class="num">0.786</td></tr>
+    <tr><td>Table queries</td><td class="num">1.000</td><td class="num">0.333</td><td class="num">0.833</td></tr>
+    <tr><td>Text queries</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">1.000</td></tr>
+    <tr><td>All 30 queries</td><td class="num">0.733</td><td class="num">0.833</td><td class="num">0.867</td></tr>
+  </table>
+  <p class="caption">Index size for 60 pages: text 10.0 KiB, page regions 67.5 KiB, one vector per page 11.2 KiB. V is a stand-in embedding.</p>
+  <aside class="notes"><p>Numbers from the solution run of Lab 2.1. The fused list has the best overall recall and still loses to the image index on charts: the overall number hides it. One pooled vector per page reached 0.767. Ask two tables to read their recommendation: images for chart-heavy reports, text for codes and tables, a router or fusion if both are asked.</p></aside>
+</section>
+
+<section class="slide" id="confidence-is-a-claim" data-label="Confidence" data-lo="LO5" data-minutes="4">
+  <div class="kicker">Confidence</div>
+  <h2>A confidence is a claim about how often the value is right</h2>
+  <ul class="bullets">
+    <li><b>Calibrated</b>: among fields reported at 0.9, about 9 in 10 are right</li>
+    <li>Extractors are rarely calibrated the same way on every kind of page</li>
+    <li>A threshold is only as good as the confidence under it</li>
+    <li>So you check the claim against labels, segment by segment, before you route on it</li>
+  </ul>
+  <aside class="notes"><p>Ask the room where they expect a model to be overconfident: handwriting, poor scans, the language it saw least. Then show the hire desk's numbers on the next slide.</p></aside>
+</section>
+
+<section class="slide" id="calibration-by-segment" data-label="Calibration" data-lo="LO5" data-minutes="5">
+  <div class="kicker">The same confidence, two meanings</div>
+  <h2>On handwritten receipts, 0.93 meant right three times in four</h2>
+  <p class="lead">Hire-receipt fields reported at a confidence of 0.90 to 0.95 (simulated)</p>
+  <div class="bars">
+    <div class="row"><span>Typed: share correct</span><div class="bar c-teal" style="--w:99.5%"></div><span class="val">0.995</span></div>
+    <div class="row"><span>Handwritten: share correct</span><div class="bar c-coral" style="--w:75.2%"></div><span class="val">0.752</span></div>
+  </div>
+  <p class="caption">Mean confidence in the bin: typed 0.926, handwritten 0.929. 835 typed and 105 handwritten fields.</p>
+  <aside class="notes"><p>From labs/_tools/slide_examples.py, section 6: 4,000 simulated fields, with handwriting made overconfident on purpose. The confidence is the same; the meaning is not. A single threshold trusts both equally. Ask: what are the two honest answers for the handwritten segment? A higher threshold of its own, or a person every time.</p></aside>
+</section>
+
+<section class="slide" id="owner-sets-target" data-label="Target" data-lo="LO5" data-minutes="4">
+  <div class="kicker">Who sets the target</div>
+  <h2>The process owner sets the error rate; you find the cheapest way to meet it</h2>
   <div class="cols cols-2">
-    <ul class="bullets">
-      <li>REPLACE: at most six bullets, each a complete thought</li>
-      <li>REPLACE: bold the key phrase; numbers come from the lab run, not from memory</li>
-    </ul>
-    <div class="card c-teal"><h4>In the case study</h4><p class="small mb0">REPLACE: tie the idea to the case study and its data</p></div>
+    <div class="card c-teal"><h4>The owner decides</h4><p class="small mb0">How many wrong values in straight-through fields the payment process accepts: a business risk.</p></div>
+    <div class="card c-cyan"><h4>The engineer measures</h4><p class="small mb0">Automation rate and error rate for each design, the reviewer minutes, and a recommendation.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> REPLACE: the failure participants will hit, and how to recognise it</div>
-  <aside class="notes">REPLACE: what to say, the demo to run, the question to ask the room, the common failure and its fix</aside>
+  <div class="callout tip mt"><b>Two numbers, always together.</b> Automation rate: the share of fields that go straight through. Error rate: the share of those that are wrong.</div>
+  <aside class="notes"><p>Segregation of duties: the person who builds the routing does not set the target it is judged against. In the case, the head of contracts and payments sets it; in the lab it is 1 wrong value in 100. A reviewed field is assumed corrected, which is itself a claim to check with a sample.</p></aside>
 </section>
 
-<section class="slide" id="s2-steps">
-  <div class="kicker">Step by step</div>
-  <h2>REPLACE: a process, shown one step per key press</h2>
-  <div class="flow">
-    <div class="step c-teal"><b>1 · REPLACE: name</b>REPLACE: what happens first</div>
-    <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · REPLACE: name</b>REPLACE: the next piece</div>
-    <div class="arrow frag" data-frag="c">→</div><div class="step c-coral frag" data-frag="c"><b>3 · REPLACE: name</b>REPLACE: the result</div>
-  </div>
-  <div class="callout tip mt frag"><b>Takeaway.</b> REPLACE: the one sentence to remember</div>
-  <aside class="notes">Press once per step and say what each step adds before the next one appears. REPLACE: the example to walk through</aside>
-</section>
-
-<section class="slide lab" id="lab-2-2" data-auto="lab" data-lab="2.2">
-  <aside class="notes">REPLACE: what to watch for while participants work, the typical problems, and the fallback for anyone who did not finish an earlier lab</aside>
-</section>
-
-<!-- Session 3 -->
-
-<section class="slide section" id="s3" data-auto="section" data-session="3"></section>
-
-<section class="slide" id="s3-idea">
-  <div class="kicker">REPLACE: the question this slide answers</div>
-  <h2>REPLACE: one idea, stated as a sentence</h2>
+<section class="slide" id="threshold-curve" data-label="The curve" data-lo="LO5" data-minutes="4">
+  <div class="kicker">The trade</div>
+  <h2>Raising the threshold buys accuracy with automation</h2>
   <div class="cols cols-2">
-    <ul class="bullets">
-      <li>REPLACE: at most six bullets, each a complete thought</li>
-      <li>REPLACE: bold the key phrase; numbers come from the lab run, not from memory</li>
+    <ul class="bullets small">
+      <li>Sweep the threshold; at each value, compute automation and error on labelled fields</li>
+      <li>Choose the <b>lowest</b> threshold that meets the target: it sends the most fields through</li>
+      <li>Abstained fields and rule failures never go through, whatever the threshold</li>
     </ul>
-    <div class="card c-teal"><h4>In the case study</h4><p class="small mb0">REPLACE: tie the idea to the case study and its data</p></div>
+    <div class="card c-coral flat"><h4>On the hire receipts, one threshold for all</h4><p class="small mb0">Target 2 in 100: the lowest threshold that meets it is 0.96, and only 23% of fields go straight through.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> REPLACE: the failure participants will hit, and how to recognise it</div>
-  <aside class="notes">REPLACE: what to say, the demo to run, the question to ask the room, the common failure and its fix</aside>
+  <aside class="notes"><p>From labs/_tools/slide_examples.py, section 6, on the tuning half. The handwritten segment forces the single threshold so high that typed fields, which were fine at a lower one, go to a person too. That is the price of one threshold for unequal segments.</p></aside>
 </section>
 
-<section class="slide" id="s3-steps">
-  <div class="kicker">Step by step</div>
-  <h2>REPLACE: a process, shown one step per key press</h2>
+<section class="slide" id="tune-then-report" data-label="Held-out half" data-lo="LO5" data-minutes="4">
+  <div class="kicker">An honest number</div>
+  <h2>Choose the threshold on one half; report it on the other</h2>
   <div class="flow">
-    <div class="step c-teal"><b>1 · REPLACE: name</b>REPLACE: what happens first</div>
-    <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · REPLACE: name</b>REPLACE: the next piece</div>
-    <div class="arrow frag" data-frag="c">→</div><div class="step c-coral frag" data-frag="c"><b>3 · REPLACE: name</b>REPLACE: the result</div>
+    <div class="step c-teal"><b>1 · Tuning half</b>sweep, choose thresholds</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>2 · Freeze</b>write them down</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>3 · Report half</b>measure once, report that</div>
   </div>
-  <div class="callout tip mt frag"><b>Takeaway.</b> REPLACE: the one sentence to remember</div>
-  <aside class="notes">Press once per step and say what each step adds before the next one appears. REPLACE: the example to walk through</aside>
+  <div class="callout warn mt"><b>What goes wrong.</b> The lowest threshold that meets the target on one sample is fitted to that sample's luck. On new documents the error rate can come out higher.</div>
+  <aside class="notes"><p>On the hire receipts the report half happened to come out a little better (single threshold: 0.017 on the tuning half, 0.012 on the report half). It can go either way; what you report is the held-out number. The lab shows the other direction on its invoices.</p></aside>
 </section>
 
-<section class="slide lab" id="lab-2-3" data-auto="lab" data-lab="2.3">
-  <aside class="notes">REPLACE: what to watch for while participants work, the typical problems, and the fallback for anyone who did not finish an earlier lab</aside>
+<section class="slide" id="check-threshold" data-lo="LO5" data-minutes="4">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which number goes in the report?</h2>
+  <div class="quiz" data-type="single" data-lo="LO5">
+    <p class="lead">You chose a threshold of 0.92 on 300 labelled receipts, where it gave an error rate of 0.9%. You have 300 more labelled receipts you have not used. What do you report to the owner?</p>
+    <div class="opts">
+      <div class="opt" data-why="Reports the fitted number: it is chosen to look good on the very sample it is measured on">The 0.9% measured on the 300 receipts used to choose it</div>
+      <div class="opt" data-ok>The error rate at 0.92 on the 300 unused receipts</div>
+      <div class="opt" data-why="Mixes fitted and held-out data: the fitted half pulls the number back toward the target">The error rate on all 600 receipts together</div>
+      <div class="opt" data-why="Re-tunes on the report half: then no untouched data is left to measure the result">A new threshold chosen on the 300 unused receipts</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Only data that played no part in the choice measures how the threshold will do on new receipts.</div>
+  </div>
+  <aside class="notes"><p>Answer: the held-out measurement. If the held-out number misses the target, say so to the owner with the count of wrong values it means, and offer a tighter threshold with its cost.</p></aside>
 </section>
 
-<!-- Session 4 -->
+<section class="slide" id="rules-then-segments" data-label="Per segment" data-lo="LO5" data-minutes="4">
+  <div class="kicker">A better design</div>
+  <h2>Rules first, then a threshold for each segment</h2>
+  <table class="t small">
+    <tr><th>Hire receipts, report half</th><th class="num">Automation</th><th class="num">Error</th></tr>
+    <tr><td>One threshold for all (0.96)</td><td class="num">0.212</td><td class="num">0.012</td></tr>
+    <tr class="hl"><td>Typed 0.815; handwritten always to a person</td><td class="num">0.675</td><td class="num">0.016</td></tr>
+  </table>
+  <div class="callout tip mt"><b>No threshold is an answer.</b> Where no threshold meets the target within a segment, every field of that segment goes to a person.</div>
+  <aside class="notes"><p>From labs/_tools/slide_examples.py, section 6. Both designs meet the target of 2 in 100 on the report half; the second sends three times as many fields straight through. Segments must be known before extraction: source, writing, language. A segment with few labelled fields gives a noisy threshold: say how many fields each threshold rests on.</p></aside>
+</section>
 
-<section class="slide section" id="s4" data-auto="section" data-session="4"></section>
-
-<section class="slide" id="s4-idea">
-  <div class="kicker">REPLACE: the question this slide answers</div>
-  <h2>REPLACE: one idea, stated as a sentence</h2>
+<section class="slide" id="queue-cost" data-label="Queue cost" data-lo="LO5" data-minutes="4">
+  <div class="kicker">The review queue</div>
+  <h2>Price the queue in reviewer minutes, per day</h2>
   <div class="cols cols-2">
-    <ul class="bullets">
-      <li>REPLACE: at most six bullets, each a complete thought</li>
-      <li>REPLACE: bold the key phrase; numbers come from the lab run, not from memory</li>
+    <div class="stat center"><div class="big">44 min</div><div class="lbl">5% of fields routed, a quarter of receipts opened</div></div>
+    <div class="stat center"><div class="big">109 min</div><div class="lbl">15% of fields routed, over half the receipts opened</div></div>
+  </div>
+  <p class="caption">The hire desk: 120 receipts a day, 6 fields each, 0.4 minutes a field, 1 minute to open a receipt (assumed).</p>
+  <aside class="notes"><p>From labs/_tools/slide_examples.py, section 7. Opening a document costs more than checking one more field on it, so how fields cluster on documents matters: the stretch item compares routing whole documents. Compare the total with the minutes the reviewers really have.</p></aside>
+</section>
+
+<section class="slide" id="who-decides" data-label="Duties" data-lo="LO5" data-minutes="4">
+  <div class="kicker">Segregation of duties</div>
+  <h2>No one sets, builds and approves the same threshold</h2>
+  <table class="t small">
+    <tr><th>Role</th><th>Does</th><th>Does not</th></tr>
+    <tr><td>Head of contracts and payments</td><td>sets the target, approves the threshold</td><td>tune it</td></tr>
+    <tr><td>Document intelligence engineer</td><td>measures, recommends, writes the justification</td><td>approve their own change</td></tr>
+    <tr><td>A second engineer</td><td>reviews every threshold change before it goes live</td><td>review their own work</td></tr>
+    <tr><td>Accounts-payable reviewers</td><td>correct routed fields, check the weekly sample</td><td>change the routing</td></tr>
+  </table>
+  <aside class="notes"><p>This is the course's rule for the case, not a quotation of a national text. Ask: why should reviewers not tune the threshold? Because the threshold decides their workload: a conflict of interest even with the best intentions.</p></aside>
+</section>
+
+<section class="slide" id="watch-after-go-live" data-label="Monitoring" data-lo="LO5" data-minutes="3">
+  <div class="kicker">After go-live</div>
+  <h2>Check a sample of straight-through fields every week</h2>
+  <ul class="bullets">
+    <li>A reviewer checks a fixed random sample of fields that went straight through</li>
+    <li>The error rate of the sample is compared with the target, by segment</li>
+    <li>A new supplier template or scanner is a new segment until measured</li>
+  </ul>
+  <aside class="notes"><p>Without the sample, the error rate of straight-through fields is never measured again: by definition nobody looks at them. Ask the room what size of sample would show a doubling of a 1-in-100 error rate within a month: leave it as a question for the evaluation course.</p></aside>
+</section>
+
+<section class="slide" id="check-segment" data-lo="LO5" data-minutes="4">
+  <div class="kicker">Checkpoint</div>
+  <h2>What do you do with this segment?</h2>
+  <div class="quiz" data-type="single" data-lo="LO5">
+    <p class="lead">On the tuning half, handwritten receipt fields stay above a 2% error rate at every threshold up to 0.995. Typed fields meet the target at 0.82. What routing do you recommend for the handwritten fields?</p>
+    <div class="opts">
+      <div class="opt" data-why="Lets the typed fields carry the handwritten errors: the target is met on average, not where it matters">The global threshold that meets the target overall</div>
+      <div class="opt" data-why="Trusts the top of the scale: the measurement says even 0.995 is not enough here">Straight through above 0.995, the rest to a person</div>
+      <div class="opt" data-ok>Every handwritten field to a person</div>
+      <div class="opt" data-why="Treats calibration as a setting: the extractor's confidence is what was measured, not a dial">Ask the extractor to report lower confidences</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> No threshold meets the target in that segment, so the only routing that does is review of every field, with its cost stated.</div>
+  </div>
+  <aside class="notes"><p>Answer: every handwritten field to a person. Then price it: the next design question is whether a better parser for handwriting pays for itself in reviewer minutes.</p></aside>
+</section>
+
+<section class="slide" id="capstone-kickoff" data-label="Capstone" data-lo="LO3 LO5" data-minutes="5">
+  <div class="kicker">The capstone</div>
+  <h2>A pipeline for interim payment certificates, defended on one you have not seen</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>80 synthetic certificates of 10 contracts, with labels and a register, in <code>labs/capstone/</code></li>
+      <li>Redaction, a schema, field rules and checks you design, a hidden-text check, routing chosen on one half and reported on the other</li>
+      <li>Submit a public GitHub repository with the run log and a one-page threshold justification</li>
+      <li>Ten minutes: seven including a live run on an unseen certificate, three of questions</li>
     </ul>
-    <div class="card c-teal"><h4>In the case study</h4><p class="small mb0">REPLACE: tie the idea to the case study and its data</p></div>
+    <div class="card c-coral"><h4>AI-full</h4><p class="small mb0">Use any assistant to build it. The live run and the questions are yours alone: explain what your pipeline did with the unseen certificate, and why.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> REPLACE: the failure participants will hit, and how to recognise it</div>
-  <aside class="notes">REPLACE: what to say, the demo to run, the question to ask the room, the common failure and its fix</aside>
+  <aside class="notes"><p>Do not suggest which checks the certificates need: designing them is assessed. Point to the starter: it runs and checks nothing, so its first numbers are the baseline. The rubric is in the capstone README and on the capstone deck. Guided self-study tonight: about an hour on the pipeline.</p></aside>
 </section>
 
-<section class="slide" id="s4-steps">
-  <div class="kicker">Step by step</div>
-  <h2>REPLACE: a process, shown one step per key press</h2>
-  <div class="flow">
-    <div class="step c-teal"><b>1 · REPLACE: name</b>REPLACE: what happens first</div>
-    <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · REPLACE: name</b>REPLACE: the next piece</div>
-    <div class="arrow frag" data-frag="c">→</div><div class="step c-coral frag" data-frag="c"><b>3 · REPLACE: name</b>REPLACE: the result</div>
-  </div>
-  <div class="callout tip mt frag"><b>Takeaway.</b> REPLACE: the one sentence to remember</div>
-  <aside class="notes">Press once per step and say what each step adds before the next one appears. REPLACE: the example to walk through</aside>
+<section class="slide lab" id="lab-2-2" data-auto="lab" data-lab="2.2" data-minutes="105">
+  <aside class="notes"><p>At step 3, check that people take the lowest threshold that meets the target, not the highest. At step 4, ask each table which segment's confidence they trust least and the evidence. At step 6, the report half can miss the target: that is the lesson, not a bug; ask them to say by how many values. The threshold justification is graded: look for the owner's decision, the evidence, and the change control. Fallback: safety nets give a fixed threshold so the cost and the note can still be written.</p></aside>
 </section>
 
-<section class="slide lab" id="lab-2-4" data-auto="lab" data-lab="2.4">
-  <aside class="notes">REPLACE: what to watch for while participants work, the typical problems, and the fallback for anyone who did not finish an earlier lab</aside>
-</section>
-
-<section class="slide" id="wrap-up">
-  <div class="kicker">Day 2 · wrap-up</div>
+<section class="slide" id="wrap-up" data-label="Wrap-up" data-minutes="3">
+  <div class="kicker">Day 2</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Remember</h4><p class="small mb0">REPLACE: one idea participants keep</p></div>
-    <div class="card c-coral"><h4>Remember</h4><p class="small mb0">REPLACE: one idea participants keep</p></div>
-    <div class="card c-purple"><h4>Remember</h4><p class="small mb0">REPLACE: one idea participants keep</p></div>
+    <div class="card c-teal"><h4>Index what text loses</h4><p class="small mb0">Page images for charts and layout, measured by kind of query, with their storage cost.</p></div>
+    <div class="card c-cyan"><h4>Check the confidence</h4><p class="small mb0">Calibration by segment before any threshold; no threshold where none meets the target.</p></div>
+    <div class="card c-coral"><h4>Report the held-out number</h4><p class="small mb0">Automation against error on data you did not tune on, and the owner decides.</p></div>
   </div>
+  <aside class="notes"><p>Ask one table for the number from Lab 2.2 they would show the head of contracts and payments. Collect the threshold justifications if your cohort hands in daily.</p></aside>
 </section>
 
-<section class="slide dark" id="next" data-label="Next">
-  <div class="kicker">Next</div>
-  <h2>Capstone: Capstone project presentations</h2>
-  <p class="lead">REPLACE: what participants prepare before then; unfinished labs can be finished at home</p>
-  <aside class="notes">REPLACE: accounts, installs or reading participants need before the next unit</aside>
+<section class="slide dark" id="next" data-label="Next" data-minutes="2">
+  <div class="kicker">Before the capstone</div>
+  <h2>Build the pipeline and commit the run log</h2>
+  <ul class="bullets">
+    <li>About an hour: start from <code>labs/capstone/starter.py</code> and commit every run</li>
+    <li>The capstone opens with the supervised check: no AI assistance, on paper</li>
+    <li>Then a short build sprint, and the defences</li>
+  </ul>
+  <aside class="notes"><p>Remind them the supervised check must be passed on its own, and that it covers scoring a parse and finding extraction errors. Unfinished labs can be finished at home; the run log keeps the timestamps.</p></aside>
 </section>

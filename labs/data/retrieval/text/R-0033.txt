@@ -1,0 +1,9 @@
+Monthly progress report · PRJ-07
+Cost by code
+Code | Item | Budget | Actual
+C-11 | Earthworks | 410 | 400
+C-12 | Concrete | 180 | 190
+C-14 | Formwork | 410 | 380
+C-17 | Steel | 240 | 295
+C-21 | Electrical | 240 | 230
+C-23 | Finishes | 320 | 310

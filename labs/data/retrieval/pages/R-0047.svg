@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 842" width="595" height="842" role="img">
+<title>Synthetic report page R-0047</title>
+<rect width="595" height="842" fill="#ffffff"/>
+<g transform="rotate(0.4 297.5 421.0)">
+<circle cx="69" cy="445" r="1.2" fill="#9a9a9a"/>
+<circle cx="469" cy="589" r="0.9" fill="#9a9a9a"/>
+<circle cx="268" cy="529" r="0.9" fill="#9a9a9a"/>
+<circle cx="406" cy="635" r="0.6" fill="#9a9a9a"/>
+<circle cx="433" cy="679" r="0.6" fill="#9a9a9a"/>
+<circle cx="109" cy="5" r="0.9" fill="#9a9a9a"/>
+<circle cx="498" cy="746" r="1.2" fill="#9a9a9a"/>
+<circle cx="14" cy="328" r="1.2" fill="#9a9a9a"/>
+<circle cx="442" cy="240" r="0.6" fill="#9a9a9a"/>
+<circle cx="540" cy="531" r="0.9" fill="#9a9a9a"/>
+<circle cx="457" cy="252" r="0.6" fill="#9a9a9a"/>
+<circle cx="579" cy="388" r="1.2" fill="#9a9a9a"/>
+<circle cx="366" cy="620" r="0.9" fill="#9a9a9a"/>
+<circle cx="576" cy="593" r="0.6" fill="#9a9a9a"/>
+<circle cx="249" cy="812" r="1.2" fill="#9a9a9a"/>
+<circle cx="41" cy="133" r="0.9" fill="#9a9a9a"/>
+<circle cx="105" cy="376" r="1.2" fill="#9a9a9a"/>
+<circle cx="397" cy="525" r="1.2" fill="#9a9a9a"/>
+<circle cx="263" cy="104" r="1.2" fill="#9a9a9a"/>
+<circle cx="237" cy="720" r="0.9" fill="#9a9a9a"/>
+<circle cx="228" cy="487" r="1.2" fill="#9a9a9a"/>
+<circle cx="117" cy="796" r="0.9" fill="#9a9a9a"/>
+<circle cx="366" cy="696" r="0.9" fill="#9a9a9a"/>
+<circle cx="249" cy="833" r="1.2" fill="#9a9a9a"/>
+<circle cx="272" cy="370" r="1.2" fill="#9a9a9a"/>
+<circle cx="583" cy="46" r="0.9" fill="#9a9a9a"/>
+<circle cx="324" cy="581" r="0.9" fill="#9a9a9a"/>
+<circle cx="271" cy="752" r="1.2" fill="#9a9a9a"/>
+<circle cx="231" cy="625" r="0.6" fill="#9a9a9a"/>
+<circle cx="217" cy="393" r="0.9" fill="#9a9a9a"/>
+<circle cx="264" cy="623" r="1.2" fill="#9a9a9a"/>
+<circle cx="157" cy="459" r="0.6" fill="#9a9a9a"/>
+<circle cx="179" cy="565" r="1.2" fill="#9a9a9a"/>
+<circle cx="89" cy="81" r="0.9" fill="#9a9a9a"/>
+<circle cx="528" cy="837" r="1.2" fill="#9a9a9a"/>
+<circle cx="564" cy="492" r="0.9" fill="#9a9a9a"/>
+<circle cx="379" cy="782" r="0.6" fill="#9a9a9a"/>
+<circle cx="276" cy="664" r="1.2" fill="#9a9a9a"/>
+<circle cx="534" cy="695" r="0.9" fill="#9a9a9a"/>
+<circle cx="327" cy="27" r="1.2" fill="#9a9a9a"/>
+<circle cx="253" cy="221" r="0.9" fill="#9a9a9a"/>
+<circle cx="446" cy="713" r="0.6" fill="#9a9a9a"/>
+<circle cx="185" cy="486" r="0.6" fill="#9a9a9a"/>
+<circle cx="135" cy="105" r="0.6" fill="#9a9a9a"/>
+<circle cx="588" cy="357" r="1.2" fill="#9a9a9a"/>
+<circle cx="406" cy="115" r="0.9" fill="#9a9a9a"/>
+<circle cx="459" cy="5" r="1.2" fill="#9a9a9a"/>
+<circle cx="130" cy="429" r="0.6" fill="#9a9a9a"/>
+<circle cx="383" cy="26" r="0.9" fill="#9a9a9a"/>
+<circle cx="47" cy="148" r="0.6" fill="#9a9a9a"/>
+<circle cx="528" cy="507" r="0.6" fill="#9a9a9a"/>
+<circle cx="511" cy="545" r="0.9" fill="#9a9a9a"/>
+<circle cx="582" cy="585" r="0.6" fill="#9a9a9a"/>
+<circle cx="80" cy="184" r="0.6" fill="#9a9a9a"/>
+<circle cx="561" cy="351" r="1.2" fill="#9a9a9a"/>
+<circle cx="52" cy="641" r="0.6" fill="#9a9a9a"/>
+<circle cx="67" cy="392" r="0.6" fill="#9a9a9a"/>
+<circle cx="27" cy="95" r="0.9" fill="#9a9a9a"/>
+<circle cx="60" cy="566" r="0.9" fill="#9a9a9a"/>
+<circle cx="249" cy="632" r="1.2" fill="#9a9a9a"/>
+<text x="547" y="70" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="end" fill="#1a1a1a">تقرير التقدم الشهري · PRJ-10</text>
+<text x="547" y="99" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#1a1a1a">منحنى التقدم</text>
+<rect x="48" y="119" width="499" height="150" fill="none" stroke="#555"/>
+<g transform="translate(48 119)"><polyline fill="none" stroke="#666666" stroke-width="2" points="20,133 68,122 116,111 164,100 212,90 260,79 308,68 356,57 404,46"/></g>
+<g transform="translate(48 119)"><polyline fill="none" stroke="#c2410c" stroke-width="2" points="20,133 68,122 116,111 164,100 212,90 260,88 308,72 356,67 404,52"/></g>
+<g transform="translate(48 119)"><text x="260" y="80" font-size="9" font-family="sans-serif" fill="#c2410c">تأخر توريد · شهر 6</text><text x="8" y="14" font-size="9" font-family="sans-serif">المخطط والفعلي</text></g>
+<text x="547" y="281" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#333">الشكل 1: التقدم المخطط والفعلي</text>
+</g></svg>
