@@ -60,9 +60,9 @@ uv run --with jupyterlab jupyter lab</code></pre>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Pipeline</h4><p class="small">Text layer, layout model, character recognition as fallback. Docling, Unstructured, Tesseract, PaddleOCR.</p><p class="small mb0"><b>Strong:</b> speed, born-digital pages, cost. <b>Fails:</b> reading order, merged columns, lost spans.</p></div>
     <div class="card c-cyan"><h4>Small document model</h4><p class="small">On the laptop or a server: an open-weight document vision model.</p><p class="small mb0"><b>Strong:</b> layout and tables end to end. <b>Fails:</b> script-specific errors; slower per page.</p></div>
-    <div class="card c-coral"><h4>General vision-language model</h4><p class="small">Hosted: a locally served open-weight model, any commercial API.</p><p class="small mb0"><b>Strong:</b> hard scans, stamps, mixed content. <b>Fails:</b> fluent invention, a dropped line, an added sentence.</p></div>
+    <div class="card c-coral"><h4>General vision-language model</h4><p class="small">An open-weight model served locally, or a commercial API.</p><p class="small mb0"><b>Strong:</b> hard scans, stamps, mixed content. <b>Fails:</b> fluent invention, a dropped line, an added sentence.</p></div>
   </div>
-  <div class="callout warn mt-s small"><b>Data leaves the building</b> with a hosted model: that is a classification decision before it is a quality one.</div>
+  <div class="callout warn mt-s small"><b>Data leaves the building</b> with a commercial API: that is a classification decision before it is a quality one.</div>
   <aside class="notes"><p>The names are examples of each capability, not endorsements; check releases before you teach (Fast refresh). Unstructured's own documentation describes its strategies: fast reads the text layer, hi_res runs a layout model, ocr_only runs character recognition, auto picks. Docling offers both a pipeline and a vision-language option. In the labs the three families are stand-ins P1, P2 and P3 with recorded outputs.</p><p>Sources: Docling repository; Unstructured partitioning documentation.</p></aside>
 </section>
 
@@ -374,23 +374,23 @@ cer = edits / len(normalise(reference))</code></pre>
       <li>SDAIA's <b>Generative AI Guidelines for Government</b>: employees of government entities must not enter data classified restricted or higher into generative AI tools</li>
       <li>The <b>NDMO Data Classification Policy</b> sets the levels: top secret, secret, restricted, public</li>
     </ul>
-    <div class="card c-teal"><h4>The case's own rule</h4><p class="small mb0">The consultancy adopts the guideline for itself: only text the data protection officer classifies as public goes to a hosted tool. Redacted page text is classified public; the original scan is not.</p></div>
+    <div class="card c-teal"><h4>The case's own rule</h4><p class="small mb0">The consultancy adopts the guideline for itself: only text the data protection officer classifies as public goes to a hosted tool. For the desk's documents the officer has classified the redacted page text public; the original scan is not.</p></div>
   </div>
-  <aside class="notes"><p>Be exact about what is national text and what is the case's rule. The guideline binds government entities; the consultancy is private and adopts it by choice, which is labelled as the case's own rule. The Arabic text of the PDPL is the authoritative one; the course read the English translation. In the lab, every request passes a gateway that records what was sent, and a check fails if an identifier leaks.</p><p>Sources: Personal Data Protection Law (English translation), Articles 1 and 11; Generative AI Guidelines for Government; NDMO Data Classification Policy.</p></aside>
+  <aside class="notes"><p>Be exact about what is national text and what is the case's rule. The guideline binds government entities; the consultancy is private and adopts it by choice, which is labelled as the case's own rule. The Arabic text of the PDPL is the authoritative one; the course read the English translation. Redaction removes personal data, not commercial confidentiality: a page whose amounts or prices are sensitive can stay restricted after redaction, and that call is the data protection officer's, not the engineer's. In the lab, every request passes a gateway that records what was sent, and a check fails if an identifier leaks.</p><p>Sources: Personal Data Protection Law (English translation), Articles 1 and 11; Generative AI Guidelines for Government; NDMO Data Classification Policy.</p></aside>
 </section>
 
 <section class="slide" id="check-redaction" data-lo="LO3" data-minutes="5">
   <div class="kicker">Checkpoint</div>
   <h2>What may go to the hosted model?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">A scanned hire receipt shows a customer's ID number and mobile number beside the equipment lines. Under the case's rule, what is sent to the hosted extractor?</p>
+    <p class="lead">A born-digital hire receipt, a PDF with a text layer, shows a customer's ID number and mobile number beside the equipment lines. Under the case's rule, what is sent to the hosted extractor?</p>
     <div class="opts">
-      <div class="opt" data-why="Trusts the provider instead of the rule: a contract does not change the data's classification">The scan as it is, under the provider's data processing agreement</div>
-      <div class="opt" data-why="Thinks hiding is removing: a black box on the image leaves the numbers in the text layer">The page image with black boxes drawn over the numbers</div>
+      <div class="opt" data-why="Trusts the provider instead of the rule: a contract does not change the data's classification">The PDF as it is, under the provider's data processing agreement</div>
+      <div class="opt" data-why="Thinks hiding is removing: a black box drawn over the page leaves the numbers in the text layer">The PDF with black boxes drawn over the numbers</div>
       <div class="opt" data-ok>The parsed text with the identifiers replaced by markers</div>
-      <div class="opt" data-why="Confuses a person's choice with the desk's duty: the rule is about the data, not the reader">The scan, once the reviewer confirms it is needed</div>
+      <div class="opt" data-why="Confuses a person's choice with the desk's duty: the rule is about the data, not the reader">The PDF, once the reviewer confirms it is needed</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Only text classified public may leave. Replacing the identifiers in the text itself is what makes it public; drawing over an image or agreeing terms does not.</div>
+    <div class="callout tip why"><b>Why.</b> Only text classified public may leave, and the officer classified the redacted text public. Replacing the identifiers in the text itself removes them; drawing over the page or agreeing terms does not.</div>
   </div>
   <aside class="notes"><p>Answer: the redacted text. The black-box option is the common real-world failure: the drawing hides the number from people and leaves it in the layer the model reads. Segregation of duties: the engineer redacts, the data protection officer decides the classification.</p></aside>
 </section>

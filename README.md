@@ -112,7 +112,7 @@ From the catalog: Covers personal data in scans, document text as untrusted inpu
 
 The case's own rules, labelled as such:
 
-- **Only content classified public goes to a hosted tool.** The consultancy is private and adopts for itself the rule of SDAIA's Generative AI Guidelines for Government, which tells employees of government entities not to enter data classified restricted or higher into generative AI tools. The data protection officer classifies; redacted page text is classified public, the original scan is not.
+- **Only content classified public goes to a hosted tool.** The consultancy is private and adopts for itself the rule of SDAIA's Generative AI Guidelines for Government, which tells employees of government entities not to enter data classified restricted or higher into generative AI tools. The data protection officer classifies: for the desk's documents the officer has classified the redacted page text public, and the original scan is not. Redaction removes personal data, not commercial confidentiality, so that classification is the officer's call for each kind of document, not a consequence of redaction.
 - **Segregation of duties.** The head of contracts and payments sets the target error rate and approves a threshold; the document intelligence engineer measures and recommends; a second engineer reviews every threshold change before it goes live; the accounts-payable reviewers correct routed fields and check a weekly sample of straight-through fields, and do not change the routing.
 
 ## Prerequisites
