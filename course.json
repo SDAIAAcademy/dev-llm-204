@@ -1,0 +1,275 @@
+{
+  "$schema": "https://sdaiaacademy.github.io/engine/schemas/course.schema.json",
+  "engine": "1",
+  "id": "dev-llm-204",
+  "code": "DEV-LLM-204",
+  "version": "2027.1.0",
+  "lang": "en",
+  "title": {
+    "en": "Document Intelligence: Parsing, Extraction and Multimodal Retrieval",
+    "ar": "ذكاء الوثائق: التحليل والاستخراج والاسترجاع متعدد الوسائط"
+  },
+  "tagline": "REPLACE: one line under the title: what participants can do after the course",
+  "description": "Participants turn scanned and digital documents into checked data. They compare parsers and vision models on Arabic and English pages, score parsing on its own, extract fields from forms and tables with validation rules, index page images beside parsed text, and send low-confidence fields to human review. The data is a synthetic set of tender forms, invoices and reports with tables, stamps and mixed scripts.",
+  "track": "ai-engineering",
+  "level": 200,
+  "audience": "Practitioners. Software engineers, data engineers and data scientists who put language, document and voice features into products and services.",
+  "prerequisites": [
+    "DEV-LLM-201 Building Applications on Language Models",
+    "Validates model output against a schema in Python"
+  ],
+  "site": {
+    "url": "https://sdaiaacademy.github.io/dev-llm-204/",
+    "repo": "SDAIAAcademy/dev-llm-204"
+  },
+  "outcomes": [
+    {
+      "id": "LO1",
+      "text": "Compare pipeline parsers, small document models and general vision-language models for layout, tables and Arabic text, given five sample pages",
+      "level": "Awareness",
+      "evidence": "a one-page selection note"
+    },
+    {
+      "id": "LO2",
+      "text": "Measure parsing quality separately from extraction with edit distance and table-structure scores, given 40 pages with reference transcriptions",
+      "level": "Applied",
+      "evidence": "a comparison by page type and language"
+    },
+    {
+      "id": "LO3",
+      "text": "Implement schema-based extraction with field rules and cross-field checks, given 100 synthetic forms",
+      "level": "Applied",
+      "evidence": "field accuracy and rejected records with reasons"
+    },
+    {
+      "id": "LO4",
+      "text": "Implement retrieval that indexes page images alongside parsed text, given 30 queries over pages with charts",
+      "level": "Applied",
+      "evidence": "recall with and without images"
+    },
+    {
+      "id": "LO5",
+      "text": "Build a pipeline that routes low-confidence fields to human review, given a target error rate",
+      "level": "Performance",
+      "evidence": "automation rate against error rate"
+    }
+  ],
+  "case_study": {
+    "name": "REPLACE: the name of the fictional organisation every lab works on",
+    "summary": "REPLACE: two sentences on the case study and its synthetic data"
+  },
+  "format": "workshop",
+  "format_note": "Workshop: two days with labs and a short build project, with guided pre-work",
+  "hours": {
+    "instruction": 4,
+    "lab": 7,
+    "guided_self_study": 2,
+    "assessment": 1,
+    "capstone": 2
+  },
+  "unit": "day",
+  "days": [
+    {
+      "id": "day1",
+      "kind": "day",
+      "title": "REPLACE: the theme of this unit, in a few words",
+      "deck": "slides/day1.html",
+      "sessions": [
+        {
+          "title": "REPLACE: the title of Session 1",
+          "outcomes": [
+            "REPLACE: what a participant can do after this session; list in lo the course outcomes it serves"
+          ],
+          "lo": [],
+          "lab": {
+            "id": "1.1",
+            "title": "REPLACE: what participants build in lab 1.1",
+            "summary": "REPLACE: one line on what participants build and take away; then list the steps of the lab in course.json, their minutes adding up to 25",
+            "minutes": 25,
+            "href": "D1_1.ipynb"
+          }
+        },
+        {
+          "title": "REPLACE: the title of Session 2",
+          "outcomes": [
+            "REPLACE: what a participant can do after this session; list in lo the course outcomes it serves"
+          ],
+          "lo": [],
+          "lab": {
+            "id": "1.2",
+            "title": "REPLACE: what participants build in lab 1.2",
+            "summary": "REPLACE: one line on what participants build and take away; then list the steps of the lab in course.json, their minutes adding up to 25",
+            "minutes": 25,
+            "href": "D1_2.ipynb"
+          }
+        },
+        {
+          "title": "REPLACE: the title of Session 3",
+          "outcomes": [
+            "REPLACE: what a participant can do after this session; list in lo the course outcomes it serves"
+          ],
+          "lo": [],
+          "lab": {
+            "id": "1.3",
+            "title": "REPLACE: what participants build in lab 1.3",
+            "summary": "REPLACE: one line on what participants build and take away; then list the steps of the lab in course.json, their minutes adding up to 25",
+            "minutes": 25,
+            "href": "D1_3.ipynb"
+          }
+        },
+        {
+          "title": "REPLACE: the title of Session 4",
+          "outcomes": [
+            "REPLACE: what a participant can do after this session; list in lo the course outcomes it serves"
+          ],
+          "lo": [],
+          "lab": {
+            "id": "1.4",
+            "title": "REPLACE: what participants build in lab 1.4",
+            "summary": "REPLACE: one line on what participants build and take away; then list the steps of the lab in course.json, their minutes adding up to 25",
+            "minutes": 25,
+            "href": "D1_4.ipynb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "day2",
+      "kind": "day",
+      "title": "REPLACE: the theme of this unit, in a few words",
+      "deck": "slides/day2.html",
+      "sessions": [
+        {
+          "title": "REPLACE: the title of Session 1",
+          "outcomes": [
+            "REPLACE: what a participant can do after this session; list in lo the course outcomes it serves"
+          ],
+          "lo": [],
+          "lab": {
+            "id": "2.1",
+            "title": "REPLACE: what participants build in lab 2.1",
+            "summary": "REPLACE: one line on what participants build and take away; then list the steps of the lab in course.json, their minutes adding up to 25",
+            "minutes": 25,
+            "href": "D2_1.ipynb"
+          }
+        },
+        {
+          "title": "REPLACE: the title of Session 2",
+          "outcomes": [
+            "REPLACE: what a participant can do after this session; list in lo the course outcomes it serves"
+          ],
+          "lo": [],
+          "lab": {
+            "id": "2.2",
+            "title": "REPLACE: what participants build in lab 2.2",
+            "summary": "REPLACE: one line on what participants build and take away; then list the steps of the lab in course.json, their minutes adding up to 25",
+            "minutes": 25,
+            "href": "D2_2.ipynb"
+          }
+        },
+        {
+          "title": "REPLACE: the title of Session 3",
+          "outcomes": [
+            "REPLACE: what a participant can do after this session; list in lo the course outcomes it serves"
+          ],
+          "lo": [],
+          "lab": {
+            "id": "2.3",
+            "title": "REPLACE: what participants build in lab 2.3",
+            "summary": "REPLACE: one line on what participants build and take away; then list the steps of the lab in course.json, their minutes adding up to 25",
+            "minutes": 25,
+            "href": "D2_3.ipynb"
+          }
+        },
+        {
+          "title": "REPLACE: the title of Session 4",
+          "outcomes": [
+            "REPLACE: what a participant can do after this session; list in lo the course outcomes it serves"
+          ],
+          "lo": [],
+          "lab": {
+            "id": "2.4",
+            "title": "REPLACE: what participants build in lab 2.4",
+            "summary": "REPLACE: one line on what participants build and take away; then list the steps of the lab in course.json, their minutes adding up to 25",
+            "minutes": 25,
+            "href": "D2_4.ipynb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "capstone",
+      "kind": "capstone",
+      "title": "Capstone project presentations",
+      "deck": "slides/capstone.html",
+      "subtitle": "REPLACE: the catalog gives 10 minutes for each presentation and nothing about questions; decide whether the questions are inside those minutes, set capstone.talk_minutes and capstone.qa_minutes in course.json and the timers of the now-presenting slide, and remove this line"
+    }
+  ],
+  "capstone": {
+    "summary": "An extraction pipeline for one document type with measured accuracy and automation rate, defended in ten minutes",
+    "submission": "REPLACE: what participants submit and how: a public repository link, or a shared folder for a course without code",
+    "talk_minutes": 10,
+    "rubric": [
+      {
+        "criterion": "REPLACE: rubric criterion 1 and its weight (the weights add up to 100)",
+        "weight": 25
+      },
+      {
+        "criterion": "REPLACE: rubric criterion 2 and its weight (the weights add up to 100)",
+        "weight": 25
+      },
+      {
+        "criterion": "REPLACE: rubric criterion 3 and its weight (the weights add up to 100)",
+        "weight": 20
+      },
+      {
+        "criterion": "REPLACE: rubric criterion 4 and its weight (the weights add up to 100)",
+        "weight": 20
+      },
+      {
+        "criterion": "REPLACE: rubric criterion 5 and its weight (the weights add up to 100)",
+        "weight": 10
+      }
+    ]
+  },
+  "labs": {
+    "kind": "notebooks",
+    "base": "labs/"
+  },
+  "tools": [
+    {
+      "slot": "Document parsing",
+      "examples": [
+        "Docling",
+        "Unstructured",
+        "an open-weight document vision model"
+      ]
+    },
+    {
+      "slot": "Character recognition with Arabic support",
+      "examples": [
+        "Tesseract",
+        "PaddleOCR"
+      ]
+    },
+    {
+      "slot": "Vision-language model access",
+      "examples": [
+        "a locally served open-weight model",
+        "any commercial API"
+      ]
+    },
+    {
+      "slot": "Image and text retrieval",
+      "examples": [
+        "colpali-engine",
+        "a vision-language embedding model with any vector index"
+      ]
+    }
+  ],
+  "checks": {
+    "sessions_per_day": 4,
+    "session_lab": true,
+    "lab_minutes": 25
+  }
+}
