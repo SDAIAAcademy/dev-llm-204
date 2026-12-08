@@ -1,0 +1,15 @@
+Certificate file C-0015
+Interim payment certificate / شهادة الدفعة المرحلية
+Certificate number / رقم الشهادة: IPC-02-07
+Contract / العقد: CT-02
+Period / الفترة: month 7
+| Item | Amount (SAR) |
+| Work done to date | 2,062,982.00 |
+| Previously certified | 1,752,982.00 |
+| This period | 310,000.00 |
+| Retention 10 % | 31,000.00 |
+| VAT | 41,850.00 |
+| Net payable | 320,850.00 |
+Certified by engineer / اعتمده المهندس: K-0159
+Contractor representative / ممثل المقاول: ID 9402254385 · mobile 050012670 · rep02@contractor-02.invalid
+[stamp] CT-02 معتمد

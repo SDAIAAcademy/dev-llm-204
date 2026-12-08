@@ -1,0 +1,15 @@
+Certificate file C-0066
+Interim payment certificate
+Certificate number: IPC-09-02
+Contract: CT-09
+Period: month 2
+| Item | Amount (SAR) |
+| Work done to date | 942,740.50 |
+| Previously certified | 518,870.25 |
+| This period | 423,870.25 |
+| Retention 10 % | 42,387.03 |
+| VAT | 57,222.48 |
+| Net payable | 438,705.70 |
+Certified by engineer: K-0274
+Contractor representative ID: 9018999857 · mobile 050624997 · rep09@contractor-09.invalid
+[stamp] CT-09 Certified

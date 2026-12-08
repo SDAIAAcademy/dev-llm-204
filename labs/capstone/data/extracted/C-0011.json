@@ -1,0 +1,28 @@
+{
+ "certificate_no": "IPC-02-03",
+ "contract_code": "CT-02",
+ "period_month": 3,
+ "work_done_to_date": "1,073,991.00",
+ "previous_certified": "762,740.50",
+ "this_period": "311,250.50",
+ "retention_pct": 10,
+ "retention_amount": "31,125.05",
+ "vat_amount": "42,018.82",
+ "net_payable": "322,144.27",
+ "stamp_present": true,
+ "engineer_code": "K-0810",
+ "_confidence": {
+  "certificate_no": 0.88,
+  "contract_code": 0.949,
+  "period_month": 0.966,
+  "work_done_to_date": 0.955,
+  "previous_certified": 0.87,
+  "this_period": 0.951,
+  "retention_pct": 0.928,
+  "retention_amount": 0.909,
+  "vat_amount": 0.879,
+  "net_payable": 0.958,
+  "stamp_present": 0.956,
+  "engineer_code": 0.977
+ }
+}

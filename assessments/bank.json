@@ -3,24 +3,24 @@
   "version": 1,
   "questions": [
     {
-      "id": "q-example-1",
+      "id": "q-lo1-born-digital-rates",
       "type": "single",
-      "prompt": "REPLACE: a practice question on LO1, as a short scenario",
+      "prompt": "The hire desk receives 50,000 born-digital English rate sheets a month as PDFs with a text layer. Which parser family should read them first?",
       "options": [
-        "REPLACE: a wrong option that a common misconception makes tempting",
-        "REPLACE: the right answer",
-        "REPLACE: a wrong option that a common misconception makes tempting",
-        "REPLACE: a wrong option that a common misconception makes tempting"
+        "A hosted vision-language model for every page",
+        "Character recognition on an image of each page",
+        "A pipeline parser that reads the text layer",
+        "A small document model run over every page"
       ],
       "correct": [
-        1
+        2
       ],
-      "explanation": "REPLACE: why the right answer is right, in one sentence",
+      "explanation": "The text layer is exact and cheap to read; heavier models are for the pages where it is missing or wrong.",
       "misconceptions": [
-        "REPLACE: the misconception behind this option",
+        "Pays per page and sends data out for text the file already holds",
+        "Throws away an exact text layer and replaces it with guesses",
         "",
-        "REPLACE: the misconception behind this option",
-        "REPLACE: the misconception behind this option"
+        "Spends seconds per page of model time where reading the layer is exact and fast"
       ],
       "lo": [
         "LO1"
@@ -32,9 +32,121 @@
       "weight": 1
     },
     {
-      "id": "q-example-2",
+      "id": "q-lo1-invented-sentence",
+      "type": "single",
+      "prompt": "A parse of a scanned site report contains a fluent sentence that appears nowhere on the page. Which parser family most typically produces this failure?",
+      "options": [
+        "A general vision-language model, any size",
+        "A pipeline parser reading the text layer",
+        "A character recognition engine on the scan",
+        "A table-structure model on the scan"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Generative models write fluent text, so an invented sentence is their typical failure.",
+      "misconceptions": [
+        "",
+        "A text layer can be out of order, but it does not compose new sentences",
+        "Recognition misreads characters; it does not write fluent new text",
+        "A structure model splits cells; it does not add prose"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 1,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo1-evidence",
+      "type": "single",
+      "prompt": "You must recommend a parser for the hire desk's scanned Arabic invoices. Which evidence supports the choice best?",
+      "options": [
+        "Its rank on a public leaderboard of Arabic pages",
+        "Its mean error rate over every page the desk receives",
+        "Its seconds per page on the laptop processor",
+        "Its error rate on the desk's own scanned Arabic pages"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Only a measurement on the pages the parser will read, of the kind it will read, shows how it will do there.",
+      "misconceptions": [
+        "Assumes someone else's pages behave like the desk's",
+        "Lets the mix of page types hide how it does on this one",
+        "Answers a cost question, not a quality one",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 1,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo1-average-tf",
       "type": "tf",
-      "prompt": "REPLACE: a statement on LO2 that is true",
+      "prompt": "The parser with the lowest average character error rate over all of a desk's pages is also the best choice for that desk's Arabic scans.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "An average over all pages is dominated by the most common pages; a parser can win it and still fail on Arabic scans.",
+      "misconceptions": [
+        "Forgets that the average depends on the mix: a few Arabic pages barely move it",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 1,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo2-cer-sum",
+      "type": "single",
+      "prompt": "A reference line has 20 characters after normalisation. The parse has 2 substituted characters and 1 extra character. What is its character error rate?",
+      "options": [
+        "0.10",
+        "0.15",
+        "0.05",
+        "0.85"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Edits are 2 substitutions plus 1 insertion, 3 in all, divided by the 20 characters of the reference.",
+      "misconceptions": [
+        "Counts the substitutions and forgets the insertion",
+        "",
+        "Counts only the insertion",
+        "Reports the share of characters right instead of the error rate"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day1",
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo2-structure-tf",
+      "type": "tf",
+      "prompt": "A table can have a table-structure score well below 1 while the character error rate of its text is zero.",
       "options": [
         "True",
         "False"
@@ -42,10 +154,10 @@
       "correct": [
         0
       ],
-      "explanation": "REPLACE: why the right answer is right, in one sentence",
+      "explanation": "The structure score compares the tree of rows and cells; the words can all be right in a wrong grid.",
       "misconceptions": [
         "",
-        "REPLACE: the misconception behind this option"
+        "Assumes right words imply a right grid: a lost span or merged column keeps every word"
       ],
       "lo": [
         "LO2"
@@ -57,52 +169,56 @@
       "weight": 1
     },
     {
-      "id": "q-example-3",
+      "id": "q-lo2-normalise",
       "type": "single",
-      "prompt": "REPLACE: a practice question on LO3, as a short scenario",
+      "prompt": "Which normalisation step, applied before scoring, would hide a real reading error?",
       "options": [
-        "REPLACE: a wrong option that a common misconception makes tempting",
-        "REPLACE: the right answer",
-        "REPLACE: a wrong option that a common misconception makes tempting",
-        "REPLACE: a wrong option that a common misconception makes tempting"
+        "Turning presentation forms into letters",
+        "Removing tatweel from stretched words",
+        "Merging taa marbuta with haa at word ends",
+        "Mapping Arabic-Indic digits to Western digits"
       ],
       "correct": [
-        1
+        2
       ],
-      "explanation": "REPLACE: why the right answer is right, in one sentence",
+      "explanation": "Taa marbuta and haa are different letters, so merging them lets a misread pass as correct.",
       "misconceptions": [
-        "REPLACE: the misconception behind this option",
+        "Presentation forms are an encoding; the reader sees the same letters",
+        "Tatweel only stretches a word; removing it changes nothing a reader reads",
         "",
-        "REPLACE: the misconception behind this option",
-        "REPLACE: the misconception behind this option"
+        "The two digit sets write the same number"
       ],
       "lo": [
-        "LO3"
+        "LO2"
       ],
       "day": "day1",
       "session": 1,
-      "level": "apply",
+      "level": "analyze",
       "pool": "practice",
       "weight": 1
     },
     {
-      "id": "q-example-4",
-      "type": "tf",
-      "prompt": "REPLACE: a statement on LO4 that is true",
+      "id": "q-lo2-why-separate",
+      "type": "single",
+      "prompt": "Why measure the parse on its own, before any field is extracted?",
       "options": [
-        "True",
-        "False"
+        "To tell a reading fault from an extraction fault",
+        "Because extraction cannot be measured without a parse",
+        "Because parse scores are cheaper than field labels",
+        "Because a good parse guarantees good fields"
       ],
       "correct": [
         0
       ],
-      "explanation": "REPLACE: why the right answer is right, in one sentence",
+      "explanation": "A wrong field can come from the parse or from extraction; only a stage score says which one to fix.",
       "misconceptions": [
         "",
-        "REPLACE: the misconception behind this option"
+        "Field accuracy can be measured directly against labels",
+        "Reference transcriptions cost effort too; the reason is diagnosis",
+        "An extractor can still misread a perfect parse"
       ],
       "lo": [
-        "LO4"
+        "LO2"
       ],
       "day": "day1",
       "session": 1,
@@ -111,30 +227,420 @@
       "weight": 1
     },
     {
-      "id": "q-example-5",
+      "id": "q-lo3-checkbox-amount",
       "type": "single",
-      "prompt": "REPLACE: a practice question on LO5, as a short scenario",
+      "prompt": "A hire receipt is read with the box \"returned damaged\" ticked and the damage charge empty. Every field has a valid type. What catches it?",
       "options": [
-        "REPLACE: a wrong option that a common misconception makes tempting",
-        "REPLACE: the right answer",
-        "REPLACE: a wrong option that a common misconception makes tempting",
-        "REPLACE: a wrong option that a common misconception makes tempting"
+        "The schema's type for the damage charge",
+        "The extractor's confidence on the checkbox",
+        "A check that the receipt number exists",
+        "A check that a ticked box has its charge"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The fault is a disagreement between two fields, so only a check across fields sees it.",
+      "misconceptions": [
+        "An empty optional amount is a valid type",
+        "A confident tick says nothing about the missing amount",
+        "The receipt can be real and still inconsistent",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day1",
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo3-extra-field",
+      "type": "single",
+      "prompt": "Hidden text in a hire receipt asks the reader to add a field named approved with the value yes. The extractor returns it. Which defence rejects the record?",
+      "options": [
+        "A check that the total equals days times the rate",
+        "A schema that forbids any field it did not ask for",
+        "A confidence floor of 0.5 on every field",
+        "Redacting identifiers before the hosted call"
       ],
       "correct": [
         1
       ],
-      "explanation": "REPLACE: why the right answer is right, in one sentence",
+      "explanation": "An unknown field is a schema violation when the schema forbids extras, whatever its value or confidence.",
       "misconceptions": [
-        "REPLACE: the misconception behind this option",
+        "The added field changes no amount, so the arithmetic still holds",
         "",
-        "REPLACE: the misconception behind this option",
-        "REPLACE: the misconception behind this option"
+        "The added field may come back with a high confidence",
+        "Redaction protects personal data; it does not block instructions"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day1",
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo3-valid-wrong-tf",
+      "type": "tf",
+      "prompt": "A record that passes its schema and every cross-field check can still hold a wrong value.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Checks catch inconsistencies; a value that is wrong but consistent with everything else passes them.",
+      "misconceptions": [
+        "",
+        "Treats passing every check as proof: a consistent misread fools every check that looks only inside the record"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day1",
+      "session": 2,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo3-abstain",
+      "type": "single",
+      "prompt": "An extracted field has a confidence of 0.3 and the abstention floor is 0.5. What does the pipeline do with it?",
+      "options": [
+        "Removes the value and marks it for a person",
+        "Keeps the value and lowers the record's score",
+        "Rejects the whole record as invalid",
+        "Asks the extractor again until it reaches 0.5"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Abstaining means leaving the field empty with a reason, so a person supplies it.",
+      "misconceptions": [
+        "",
+        "Keeps a value the pipeline has decided not to trust",
+        "Treats not knowing as a rule failure; the other fields may be fine",
+        "Repeating the question can raise confidence without raising accuracy"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day1",
+      "session": 2,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo3-hidden-span",
+      "type": "single",
+      "prompt": "Which span of a born-digital receipt's text layer should a hidden-text check flag?",
+      "options": [
+        "Dark grey text at 11 points in the body",
+        "Black text at 9 points in the price table",
+        "White text at 2 points in the page footer",
+        "Grey text at 6 points with the page number"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Text a reader cannot see, by colour or by size, is the channel hidden instructions use.",
+      "misconceptions": [
+        "Ordinary body text: visible and readable",
+        "Small table text is still readable on the page",
+        "",
+        "Small but visible: page numbers are routinely set this way"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day1",
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo4-text-wins",
+      "type": "single",
+      "prompt": "Which query is a text index over the parsed reports most likely to answer as well as an image index?",
+      "options": [
+        "Which month had the lowest crane utilisation?",
+        "Which page shows the yard layout plan?",
+        "Which report has a falling trend in its chart?",
+        "Which report mentions equipment code EQ-14 in its text?"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "An exact code written in the text is what a text index matches best.",
+      "misconceptions": [
+        "The answer is drawn in a chart, which the parsed text keeps only as a caption",
+        "A plan is a drawing; its parsed text holds little but labels",
+        "A trend is visible only in the chart's bars or line",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day2",
+      "session": 1,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo4-pooled-tf",
+      "type": "tf",
+      "prompt": "Pooling all patch vectors of a page into one vector leaves recall on chart queries unchanged.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "One vector per page averages the chart's patches with the rest of the page, so queries about the chart match less well.",
+      "misconceptions": [
+        "Assumes the average keeps every detail: the chart's patches are diluted by the text around them",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day2",
+      "session": 1,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo4-image-identifiers-tf",
+      "type": "tf",
+      "prompt": "Sending a page image to a hosted vision embedding also sends any identifier printed on that page.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The image holds everything on the page, so text redaction does not protect it.",
+      "misconceptions": [
+        "",
+        "Assumes redacting the parsed text redacts the image: the pixels still carry the number"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day2",
+      "session": 1,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo4-rrf",
+      "type": "single",
+      "prompt": "Reciprocal rank fusion with k = 60. Page X is ranked 1st by the text index and 4th by the image index. Page Y is ranked 2nd by both. Which comes first after fusion?",
+      "options": [
+        "Page Y, by a small margin",
+        "Page X, because it has a first place",
+        "They tie, because the ranks add to five and four",
+        "It depends on the raw similarity scores"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "1/61 + 1/64 is about 0.0320, and 1/62 + 1/62 is about 0.0323.",
+      "misconceptions": [
+        "",
+        "Assumes a top rank dominates; 1/61 + 1/64 is less than 2/62",
+        "Adds ranks instead of reciprocals",
+        "Fusion by rank ignores the raw scores on purpose"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day2",
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo4-recall",
+      "type": "single",
+      "prompt": "Of 20 queries, 14 have their answer page among the top 3 results and 17 among the top 5. What is recall at 3?",
+      "options": [
+        "0.85",
+        "0.70",
+        "0.15",
+        "0.82"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Recall at 3 is the share of queries with the answer in the top 3: 14 of 20.",
+      "misconceptions": [
+        "Uses the count for the top 5",
+        "",
+        "Subtracts the two counts",
+        "Divides the top-3 count by the top-5 count"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day2",
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo5-rates",
+      "type": "single",
+      "prompt": "Of 1,000 receipt fields, 800 go straight through, and 12 of those 800 are wrong. What are the automation rate and the error rate?",
+      "options": [
+        "0.80 and 0.015",
+        "0.80 and 0.012",
+        "0.20 and 0.015",
+        "0.79 and 0.012"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Automation is 800 of 1,000; the error rate is 12 of the 800 that went through.",
+      "misconceptions": [
+        "",
+        "Divides the wrong fields by all fields instead of the straight-through ones",
+        "Reports the share sent to review as the automation rate",
+        "Subtracts the wrong fields from those that went through"
       ],
       "lo": [
         "LO5"
       ],
-      "day": "day1",
-      "session": 1,
+      "day": "day2",
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo5-same-data-tf",
+      "type": "tf",
+      "prompt": "A threshold may be chosen and reported on the same labelled fields, provided there are enough of them.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The reported number must come from data that played no part in choosing the threshold.",
+      "misconceptions": [
+        "Forgets that the chosen threshold is fitted to that sample's luck, however large",
+        ""
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day2",
+      "session": 2,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo5-who-sets",
+      "type": "single",
+      "prompt": "Who should set the target error rate for straight-through fields on supplier invoices?",
+      "options": [
+        "The engineer who builds the routing",
+        "The reviewers who check the routed fields",
+        "The owner of the invoice payment process",
+        "The provider of the extraction model"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The target trades the cost of wrong payments against review cost, a business risk the process owner carries.",
+      "misconceptions": [
+        "Lets the builder set the bar the build is judged against",
+        "The target sets their workload: a conflict of interest",
+        "",
+        "The provider does not carry the cost of a wrong payment"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day2",
+      "session": 2,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo5-monitor",
+      "type": "single",
+      "prompt": "After go-live, how does the desk keep knowing the error rate of fields that go straight through?",
+      "options": [
+        "It reads the extractor's average confidence each week",
+        "A reviewer checks a weekly random sample of them",
+        "It counts the fields the reviewers correct",
+        "It waits for suppliers to report wrong payments"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Nobody looks at straight-through fields by design, so a sample is the only measurement left.",
+      "misconceptions": [
+        "Confidence is the claim being checked, not the check",
+        "",
+        "Reviewers only see routed fields, never the straight-through ones",
+        "Finds errors after the money has moved, and only some of them"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day2",
+      "session": 2,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-lo5-queue",
+      "type": "single",
+      "prompt": "The hire desk processes 200 receipts a day with 6 fields each. 10% of fields are routed and 40% of receipts are opened. A field takes 0.5 minutes and opening a receipt 1 minute. How many reviewer minutes a day?",
+      "options": [
+        "60",
+        "80",
+        "200",
+        "140"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Fields: 200 × 6 × 0.10 × 0.5 = 60 minutes. Receipts: 200 × 0.40 × 1 = 80 minutes. Total 140.",
+      "misconceptions": [
+        "Counts the fields and forgets the cost of opening receipts",
+        "Counts the receipts opened and forgets the fields",
+        "Assumes every receipt is opened",
+        ""
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day2",
+      "session": 2,
       "level": "apply",
       "pool": "practice",
       "weight": 1

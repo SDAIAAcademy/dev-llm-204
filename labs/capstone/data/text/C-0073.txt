@@ -1,0 +1,15 @@
+Certificate file C-0073
+Interim payment certificate
+Certificate number: IPC-10-01
+Contract: CT-10
+Period: month 1
+| Item | Amount (SAR) |
+| Work done to date | 183,870.25 |
+| Previously certified | 0.00 |
+| This period | 183,870.25 |
+| Retention 5 % | 9,193.51 |
+| VAT | 26,201.51 |
+| Net payable | 200,878.25 |
+Certified by engineer: K-0738
+Contractor representative ID: 9064750974 · mobile 055436571 · rep10@contractor-10.invalid
+[stamp] CT-10 Certified
