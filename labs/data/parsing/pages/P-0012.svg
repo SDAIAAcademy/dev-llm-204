@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 842" width="595" height="842" role="img">
+<title>Synthetic page P-0012: invoice, digital, ar</title>
+<rect width="595" height="842" fill="#ffffff"/>
+<g>
+<text x="547" y="70" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="end" fill="#1a1a1a">فاتورة ضريبية</text>
+<text x="547" y="99" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#1a1a1a">رقم الفاتورة: INV-0229-0231</text>
+<text x="547" y="119" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#1a1a1a">رمز المورد: SUP-0229</text>
+<text x="547" y="139" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#1a1a1a">أمر الشراء: PO-4070</text>
+<text x="547" y="159" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#1a1a1a">المشروع: PRJ-01</text>
+<text x="547" y="179" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#1a1a1a">تاريخ الفاتورة: ١٣/٠٢/٢٠٢٧</text>
+<text x="547" y="199" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#1a1a1a">تاريخ الاستحقاق: ١٣/٠٣/٢٠٢٧</text>
+<rect x="447.2" y="207" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="544.0" y="220" font-family="sans-serif" font-size="8.5" text-anchor="end">البند</text>
+<rect x="347.4" y="207" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="444.2" y="220" font-family="sans-serif" font-size="8.5" text-anchor="end">الوصف</text>
+<rect x="247.6" y="207" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="344.4" y="220" font-family="sans-serif" font-size="8.5" text-anchor="end">الكمية</text>
+<rect x="147.8" y="207" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="244.6" y="220" font-family="sans-serif" font-size="8.5" text-anchor="end">سعر الوحدة</text>
+<rect x="48.0" y="207" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="144.8" y="220" font-family="sans-serif" font-size="8.5" text-anchor="end">المبلغ</text>
+<rect x="447.2" y="225" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="544.0" y="238" font-family="sans-serif" font-size="8.5" text-anchor="end">١</text>
+<rect x="347.4" y="225" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="444.2" y="238" font-family="sans-serif" font-size="8.5" text-anchor="end">بلاط الأرضيات</text>
+<rect x="247.6" y="225" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="344.4" y="238" font-family="sans-serif" font-size="8.5" text-anchor="end">٣٠٠</text>
+<rect x="147.8" y="225" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="244.6" y="238" font-family="sans-serif" font-size="8.5" text-anchor="end">١٧٥.٥٠</text>
+<rect x="48.0" y="225" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="144.8" y="238" font-family="sans-serif" font-size="8.5" text-anchor="end">٥٢,٦٥٠.٠٠</text>
+<rect x="447.2" y="243" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="544.0" y="256" font-family="sans-serif" font-size="8.5" text-anchor="end">٢</text>
+<rect x="347.4" y="243" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="444.2" y="256" font-family="sans-serif" font-size="8.5" text-anchor="end">الشدات الخشبية</text>
+<rect x="247.6" y="243" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="344.4" y="256" font-family="sans-serif" font-size="8.5" text-anchor="end">٤٠</text>
+<rect x="147.8" y="243" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="244.6" y="256" font-family="sans-serif" font-size="8.5" text-anchor="end">٤٨.٠٠</text>
+<rect x="48.0" y="243" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="144.8" y="256" font-family="sans-serif" font-size="8.5" text-anchor="end">١,٩٢٠.٠٠</text>
+<rect x="447.2" y="261" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="544.0" y="274" font-family="sans-serif" font-size="8.5" text-anchor="end">٣</text>
+<rect x="347.4" y="261" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="444.2" y="274" font-family="sans-serif" font-size="8.5" text-anchor="end">الردم</text>
+<rect x="247.6" y="261" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="344.4" y="274" font-family="sans-serif" font-size="8.5" text-anchor="end">٢٠٠</text>
+<rect x="147.8" y="261" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="244.6" y="274" font-family="sans-serif" font-size="8.5" text-anchor="end">٢٤٠.٠٠</text>
+<rect x="48.0" y="261" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="144.8" y="274" font-family="sans-serif" font-size="8.5" text-anchor="end">٤٨,٠٠٠.٠٠</text>
+<rect x="447.2" y="279" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="544.0" y="292" font-family="sans-serif" font-size="8.5" text-anchor="end">٤</text>
+<rect x="347.4" y="279" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="444.2" y="292" font-family="sans-serif" font-size="8.5" text-anchor="end">حوامل الكابلات</text>
+<rect x="247.6" y="279" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="344.4" y="292" font-family="sans-serif" font-size="8.5" text-anchor="end">٤٥٠</text>
+<rect x="147.8" y="279" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="244.6" y="292" font-family="sans-serif" font-size="8.5" text-anchor="end">١٢٠.٠٠</text>
+<rect x="48.0" y="279" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="144.8" y="292" font-family="sans-serif" font-size="8.5" text-anchor="end">٥٤,٠٠٠.٠٠</text>
+<text x="547" y="319" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#1a1a1a">المبلغ قبل الضريبة: ١٥٦,٥٧٠.٠٠ ريال</text>
+<text x="547" y="339" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#1a1a1a">مبلغ الضريبة: ٢٣,٤٨٥.٥٠ ريال</text>
+<text x="547" y="359" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#1a1a1a">الإجمالي: ١٨٠,٠٥٥.٥٠ ريال</text>
+</g></svg>

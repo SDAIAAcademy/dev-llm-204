@@ -1,0 +1,30 @@
+{"query": "Q-01", "lang": "en", "kind": "text", "text": "Which report says: concrete pouring for the podium slab finished ahead of plan?", "relevant": ["R-0001"]}
+{"query": "Q-02", "lang": "en", "kind": "text", "text": "Which report says: the facade mock-up was approved by the client?", "relevant": ["R-0006"]}
+{"query": "Q-03", "lang": "en", "kind": "text", "text": "Which report says: pump installation for the chilled water loop started this month?", "relevant": ["R-0011"]}
+{"query": "Q-04", "lang": "en", "kind": "text", "text": "Which report says: excavation reached rock at the north corner and needed breakers?", "relevant": ["R-0016"]}
+{"query": "Q-05", "lang": "en", "kind": "text", "text": "Where was it reported that an extension cable was found damaged in the basement?", "relevant": ["R-0025"]}
+{"query": "Q-06", "lang": "en", "kind": "text", "text": "Where was it reported that a load fell from a hoist inside the barricaded zone?", "relevant": ["R-0030"]}
+{"query": "Q-07", "lang": "en", "kind": "text", "text": "Where was it reported that the site passed the fire drill in under six minutes?", "relevant": ["R-0035"]}
+{"query": "Q-08", "lang": "en", "kind": "text", "text": "Where was it reported that missing guard rails were found on the roof slab?", "relevant": ["R-0040"]}
+{"query": "Q-09", "lang": "ar", "kind": "text", "text": "أي تقرير يذكر: اكتمل صب خرسانة الدور الأرضي قبل الموعد؟", "relevant": ["R-0041"]}
+{"query": "Q-10", "lang": "ar", "kind": "text", "text": "أي تقرير يذكر: بدأ تركيب واجهات الزجاج في الجهة الشرقية؟", "relevant": ["R-0046"]}
+{"query": "Q-11", "lang": "en", "kind": "table", "text": "Which cost table shows formwork C-14 at 480 against a budget of 410?", "relevant": ["R-0003"]}
+{"query": "Q-12", "lang": "en", "kind": "table", "text": "Which cost table shows electrical C-21 at 495 against a budget of 410?", "relevant": ["R-0008"]}
+{"query": "Q-13", "lang": "en", "kind": "table", "text": "Which cost table shows concrete C-12 at 235 against a budget of 180?", "relevant": ["R-0013"]}
+{"query": "Q-14", "lang": "en", "kind": "table", "text": "Which cost table shows earthworks C-11 at 465 against a budget of 410?", "relevant": ["R-0018"]}
+{"query": "Q-15", "lang": "en", "kind": "table", "text": "Which cost table shows electrical C-21 at 310 against a budget of 240?", "relevant": ["R-0023"]}
+{"query": "Q-16", "lang": "ar", "kind": "table", "text": "أي جدول تكاليف يظهر الكهرباء C-21 بمبلغ 390 مقابل ميزانية 320؟", "relevant": ["R-0053"]}
+{"query": "Q-17", "lang": "en", "kind": "chart", "text": "Which progress curve marks plan rebaselined in month 6?", "relevant": ["R-0002"]}
+{"query": "Q-18", "lang": "en", "kind": "chart", "text": "Which progress curve marks crane breakdown in month 5?", "relevant": ["R-0007"]}
+{"query": "Q-19", "lang": "en", "kind": "chart", "text": "Which progress curve marks inspection hold in month 4?", "relevant": ["R-0012"]}
+{"query": "Q-20", "lang": "en", "kind": "chart", "text": "Which progress curve marks night shift added in month 6?", "relevant": ["R-0017"]}
+{"query": "Q-21", "lang": "ar", "kind": "chart", "text": "أي منحنى تقدم يظهر تغيير السقالات في شهر 6؟", "relevant": ["R-0042"]}
+{"query": "Q-22", "lang": "ar", "kind": "chart", "text": "أي منحنى تقدم يظهر تأخر توريد في شهر 6؟", "relevant": ["R-0047"]}
+{"query": "Q-23", "lang": "en", "kind": "chart", "text": "Which manpower chart peaks at 400 workers in month 3?", "relevant": ["R-0019"]}
+{"query": "Q-24", "lang": "en", "kind": "chart", "text": "Which manpower chart peaks at 440 workers in month 9 with a night shift?", "relevant": ["R-0024"]}
+{"query": "Q-25", "lang": "en", "kind": "chart", "text": "Which manpower chart peaks at 440 workers in month 3?", "relevant": ["R-0029"]}
+{"query": "Q-26", "lang": "ar", "kind": "chart", "text": "أي مخطط عمالة تبلغ ذروته 480 عامل في شهر 3؟", "relevant": ["R-0049"]}
+{"query": "Q-27", "lang": "en", "kind": "chart", "text": "Which incidents chart has electrical as the largest type?", "relevant": ["R-0030"]}
+{"query": "Q-28", "lang": "en", "kind": "chart", "text": "Which incidents chart has slips as the largest type?", "relevant": ["R-0035"]}
+{"query": "Q-29", "lang": "en", "kind": "chart", "text": "Which incidents chart has struck as the largest type?", "relevant": ["R-0040"]}
+{"query": "Q-30", "lang": "ar", "kind": "chart", "text": "أي مخطط حوادث يكون فيه الأكبر رفع؟", "relevant": ["R-0060"]}

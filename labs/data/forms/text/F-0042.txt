@@ -1,0 +1,23 @@
+Form F-0042
+Tender submission form
+Tender number: TN-039
+Bidder code: SUP-0464
+Project: PRJ-02 Excavation works
+Submission date: 2027-05-03
+Validity of offer: 90 days
+[ ] Bank guarantee attached
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Copper cable | 120 | 240.00 | 28,800.00 |
+| B-02 | Floor tiles | 80 | 240.00 | 19,200.00 |
+| B-03 | PVC pipe | 200 | 62.25 | 12,450.00 |
+| B-04 | Reinforcement steel | 450 | 35.50 | 15,975.00 |
+Subtotal: 76,425.00 SAR
+VAT rate: 15 %
+VAT amount: 11,463.75 SAR
+Bid total: 87,888.75 SAR
+Authorised signatory: K-0819
+ID number: 9541185288
+Mobile: 058355873
+Email: k0464@bidder-0464.invalid
+[stamp] SUP-0464 Official stamp

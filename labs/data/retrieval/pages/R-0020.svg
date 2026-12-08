@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 842" width="595" height="842" role="img">
+<title>Synthetic report page R-0020</title>
+<rect width="595" height="842" fill="#ffffff"/>
+<g transform="rotate(-0.4 297.5 421.0)">
+<circle cx="271" cy="695" r="1.2" fill="#9a9a9a"/>
+<circle cx="108" cy="340" r="1.2" fill="#9a9a9a"/>
+<circle cx="178" cy="32" r="0.9" fill="#9a9a9a"/>
+<circle cx="421" cy="81" r="0.6" fill="#9a9a9a"/>
+<circle cx="133" cy="331" r="0.9" fill="#9a9a9a"/>
+<circle cx="465" cy="426" r="0.6" fill="#9a9a9a"/>
+<circle cx="209" cy="329" r="1.2" fill="#9a9a9a"/>
+<circle cx="348" cy="341" r="0.9" fill="#9a9a9a"/>
+<circle cx="99" cy="647" r="1.2" fill="#9a9a9a"/>
+<circle cx="508" cy="419" r="0.6" fill="#9a9a9a"/>
+<circle cx="216" cy="591" r="0.6" fill="#9a9a9a"/>
+<circle cx="40" cy="211" r="0.6" fill="#9a9a9a"/>
+<circle cx="90" cy="199" r="0.9" fill="#9a9a9a"/>
+<circle cx="295" cy="317" r="1.2" fill="#9a9a9a"/>
+<circle cx="267" cy="172" r="1.2" fill="#9a9a9a"/>
+<circle cx="125" cy="28" r="0.9" fill="#9a9a9a"/>
+<circle cx="244" cy="229" r="1.2" fill="#9a9a9a"/>
+<circle cx="248" cy="62" r="0.6" fill="#9a9a9a"/>
+<circle cx="312" cy="291" r="0.6" fill="#9a9a9a"/>
+<circle cx="348" cy="619" r="1.2" fill="#9a9a9a"/>
+<circle cx="463" cy="161" r="1.2" fill="#9a9a9a"/>
+<circle cx="285" cy="574" r="0.9" fill="#9a9a9a"/>
+<circle cx="165" cy="173" r="0.9" fill="#9a9a9a"/>
+<circle cx="128" cy="711" r="0.6" fill="#9a9a9a"/>
+<circle cx="443" cy="358" r="0.6" fill="#9a9a9a"/>
+<circle cx="124" cy="627" r="0.6" fill="#9a9a9a"/>
+<circle cx="536" cy="203" r="0.9" fill="#9a9a9a"/>
+<circle cx="181" cy="181" r="0.6" fill="#9a9a9a"/>
+<circle cx="122" cy="807" r="0.9" fill="#9a9a9a"/>
+<circle cx="7" cy="834" r="1.2" fill="#9a9a9a"/>
+<circle cx="327" cy="693" r="1.2" fill="#9a9a9a"/>
+<circle cx="416" cy="473" r="1.2" fill="#9a9a9a"/>
+<circle cx="60" cy="688" r="0.6" fill="#9a9a9a"/>
+<circle cx="125" cy="471" r="1.2" fill="#9a9a9a"/>
+<circle cx="346" cy="17" r="0.6" fill="#9a9a9a"/>
+<circle cx="116" cy="100" r="0.9" fill="#9a9a9a"/>
+<circle cx="268" cy="663" r="0.6" fill="#9a9a9a"/>
+<circle cx="313" cy="684" r="0.6" fill="#9a9a9a"/>
+<circle cx="32" cy="204" r="0.6" fill="#9a9a9a"/>
+<circle cx="530" cy="523" r="1.2" fill="#9a9a9a"/>
+<circle cx="17" cy="165" r="0.6" fill="#9a9a9a"/>
+<circle cx="544" cy="143" r="0.9" fill="#9a9a9a"/>
+<circle cx="134" cy="434" r="0.9" fill="#9a9a9a"/>
+<circle cx="116" cy="402" r="0.6" fill="#9a9a9a"/>
+<circle cx="228" cy="250" r="0.6" fill="#9a9a9a"/>
+<circle cx="236" cy="104" r="0.9" fill="#9a9a9a"/>
+<circle cx="133" cy="573" r="0.9" fill="#9a9a9a"/>
+<circle cx="147" cy="668" r="0.6" fill="#9a9a9a"/>
+<circle cx="464" cy="504" r="0.6" fill="#9a9a9a"/>
+<circle cx="188" cy="198" r="1.2" fill="#9a9a9a"/>
+<circle cx="323" cy="419" r="0.6" fill="#9a9a9a"/>
+<circle cx="308" cy="216" r="0.9" fill="#9a9a9a"/>
+<circle cx="310" cy="152" r="1.2" fill="#9a9a9a"/>
+<circle cx="106" cy="9" r="0.9" fill="#9a9a9a"/>
+<circle cx="68" cy="401" r="0.9" fill="#9a9a9a"/>
+<circle cx="294" cy="410" r="0.9" fill="#9a9a9a"/>
+<circle cx="106" cy="73" r="1.2" fill="#9a9a9a"/>
+<circle cx="485" cy="221" r="0.6" fill="#9a9a9a"/>
+<circle cx="546" cy="76" r="1.2" fill="#9a9a9a"/>
+<circle cx="353" cy="736" r="0.6" fill="#9a9a9a"/>
+<text x="48" y="70" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#1a1a1a">Monthly progress report · PRJ-04</text>
+<text x="48" y="99" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#1a1a1a">Safety and quality</text>
+<text x="48" y="119" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#1a1a1a">A trench edge collapsed overnight with no one inside.</text>
+<rect x="48" y="139" width="499" height="150" fill="none" stroke="#555"/>
+<g transform="translate(48 139)"><path d="M90,75 L145.0,75.0 A55,55 0 0,1 107.0,127.3 Z" fill="#2b6cb0"/></g>
+<g transform="translate(48 139)"><path d="M90,75 L107.0,127.3 A55,55 0 0,1 38.9,95.2 Z" fill="#c2410c"/></g>
+<g transform="translate(48 139)"><path d="M90,75 L38.9,95.2 A55,55 0 0,1 35.4,68.1 Z" fill="#15803d"/></g>
+<g transform="translate(48 139)"><path d="M90,75 L35.4,68.1 A55,55 0 0,1 130.1,37.3 Z" fill="#7c3aed"/></g>
+<g transform="translate(48 139)"><path d="M90,75 L130.1,37.3 A55,55 0 0,1 145.0,75.0 Z" fill="#a16207"/></g>
+<g transform="translate(48 139)"><text x="170" y="40" font-size="9" font-family="sans-serif">slips 5 · falls 6 · electrical 2 · lifting 9 · struck 3</text><text x="170" y="60" font-size="9" font-family="sans-serif">largest: lifting</text></g>
+<text x="48" y="301" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#333">Figure 3: Incidents by type</text>
+</g></svg>

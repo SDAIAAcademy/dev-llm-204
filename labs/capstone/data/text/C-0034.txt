@@ -1,0 +1,14 @@
+Certificate file C-0034
+Interim payment certificate
+Certificate number: IPC-05-02
+Contract: CT-05
+Period: month 2
+| Item | Amount (SAR) |
+| Work done to date | 841,250.50 |
+| Previously certified | 421,250.50 |
+| This period | 420,000.00 |
+| Retention 10 % | 42,000.00 |
+| VAT | 56,700.00 |
+| Net payable | 434,700.00 |
+Certified by engineer: K-0652
+Contractor representative ID: 9046939423 · mobile 050054658 · rep05@contractor-05.invalid

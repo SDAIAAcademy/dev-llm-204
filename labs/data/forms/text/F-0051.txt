@@ -1,0 +1,22 @@
+Form F-0051
+Tender submission form
+Tender number: TN-040
+Bidder code: SUP-0764
+Project: PRJ-05 Finishing works
+Submission date: 2027-06-13
+Validity of offer: 90 days
+[x] Bank guarantee attached
+Guarantee amount: 2,300.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Formwork | 200 | 62.25 | 12,450.00 |
+| B-02 | Excavation | 40 | 175.50 | 7,020.00 |
+| B-03 | Wall paint | 300 | 560.00 | 168,000.00 |
+Subtotal: 187,470.00 SAR
+VAT rate: 15 %
+VAT amount: 28,120.50 SAR
+Bid total: 215,590.50 SAR
+Authorised signatory: K-0131
+ID number: 9161654766
+Mobile: 059887839
+Email: k0764@bidder-0764.invalid

@@ -1,0 +1,24 @@
+Form F-0097
+Tender submission form
+Tender number: TN-032
+Bidder code: SUP-0761
+Project: PRJ-10 Electrical installation
+Submission date: 2027-04-01
+Validity of offer: 120 days
+[ ] Bank guarantee attached
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Cable tray | 200 | 175.50 | 35,100.00 |
+| B-02 | Wall paint | 40 | 315.00 | 12,600.00 |
+| B-03 | Reinforcement steel | 120 | 62.25 | 7,470.00 |
+| B-04 | Floor tiles | 240 | 240.00 | 57,600.00 |
+| B-05 | Copper cable | 20 | 85.00 | 1,700.00 |
+Subtotal: 114,470.00 SAR
+VAT rate: 15 %
+VAT amount: 17,170.50 SAR
+Bid total: 131,640.50 SAR
+Authorised signatory: K-0462
+ID number: 9857628166
+Mobile: 051633204
+Email: k0761@bidder-0761.invalid
+[stamp] SUP-0761 Official stamp

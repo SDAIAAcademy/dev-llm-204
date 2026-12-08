@@ -1,0 +1,25 @@
+Form F-0016
+Tender submission form
+Tender number: TN-034
+Bidder code: SUP-0530
+Project: PRJ-03 Excavation works
+Submission date: 2027-06-04
+Validity of offer: 30 days
+[x] Bank guarantee attached
+Guarantee amount: 2,700.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Floor tiles | 240 | 120.00 | 28,800.00 |
+| B-02 | Backfill | 150 | 120.00 | 18,000.00 |
+| B-03 | Reinforcement steel | 300 | 175.50 | 52,650.00 |
+| B-04 | Formwork | 150 | 48.00 | 7,200.00 |
+| B-05 | PVC pipe | 200 | 35.50 | 7,100.00 |
+Subtotal: 113,750.00 SAR
+VAT rate: 15 %
+VAT amount: 17,062.50 SAR
+Bid total: 130,812.50 SAR
+Authorised signatory: K-0386
+ID number: 9342913639
+Mobile: 050961804
+Email: k0530@bidder-0530.invalid
+[stamp] SUP-0530 Official stamp

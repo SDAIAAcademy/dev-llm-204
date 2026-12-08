@@ -1,0 +1,24 @@
+Form F-0047
+Tender submission form
+Tender number: TN-038
+Bidder code: SUP-0442
+Project: PRJ-08 Steel supply
+Submission date: 2027-03-14
+Validity of offer: 90 days
+[x] Bank guarantee attached
+Guarantee amount: 900.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Reinforcement steel | 40 | 315.00 | 12,600.00 |
+| B-02 | PVC pipe | 20 | 410.00 | 8,200.00 |
+| B-03 | Formwork | 20 | 62.25 | 1,245.00 |
+| B-04 | Floor tiles | 20 | 560.00 | 11,200.00 |
+Subtotal: 33,245.00 SAR
+VAT rate: 15 %
+VAT amount: 4,986.75 SAR
+Bid total: 38,231.75 SAR
+Authorised signatory: K-0500
+ID number: 9889825858
+Mobile: 059991483
+Email: k0442@bidder-0442.invalid
+[stamp] SUP-0442 Official stamp

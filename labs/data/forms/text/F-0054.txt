@@ -1,0 +1,23 @@
+Form F-0054
+Tender submission form
+Tender number: TN-032
+Bidder code: SUP-0770
+Project: PRJ-01 Excavation works
+Submission date: 2027-03-07
+Validity of offer: 90 days
+[x] Bank guarantee attached
+Guarantee amount: 4,300.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Ready-mix concrete | 120 | 48.00 | 5,760.00 |
+| B-02 | Wall paint | 300 | 62.25 | 18,675.00 |
+| B-03 | Formwork | 40 | 85.00 | 3,400.00 |
+| B-04 | Excavation | 240 | 560.00 | 134,400.00 |
+Subtotal: 162,235.00 SAR
+VAT rate: 15 %
+VAT amount: 24,335.25 SAR
+Bid total: 186,570.25 SAR
+Authorised signatory: K-0608
+ID number: 9670595986
+Mobile: 056013960
+Email: k0770@bidder-0770.invalid

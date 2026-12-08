@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 842" width="595" height="842" role="img">
+<title>Synthetic payment certificate C-0060</title>
+<rect width="595" height="842" fill="#ffffff"/>
+<g>
+<text x="547" y="70" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="end" fill="#1a1a1a">شهادة الدفعة المرحلية</text>
+<text x="547" y="99" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#1a1a1a">رقم الشهادة: IPC-08-04</text>
+<text x="547" y="119" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#1a1a1a">العقد: CT-08</text>
+<text x="547" y="139" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#1a1a1a">الفترة: شهر ٤</text>
+<rect x="297.5" y="147" width="249.5" height="18" fill="none" stroke="#777"/>
+<text x="544.0" y="160" font-family="sans-serif" font-size="8.5" text-anchor="end">البند</text>
+<rect x="48.0" y="147" width="249.5" height="18" fill="none" stroke="#777"/>
+<text x="294.5" y="160" font-family="sans-serif" font-size="8.5" text-anchor="end">المبلغ (ريال)</text>
+<rect x="297.5" y="165" width="249.5" height="18" fill="none" stroke="#777"/>
+<text x="544.0" y="178" font-family="sans-serif" font-size="8.5" text-anchor="end">الأعمال المنفذة حتى تاريخه</text>
+<rect x="48.0" y="165" width="249.5" height="18" fill="none" stroke="#777"/>
+<text x="294.5" y="178" font-family="sans-serif" font-size="8.5" text-anchor="end">١,١٩٣,٩٩١.٠٠</text>
+<rect x="297.5" y="183" width="249.5" height="18" fill="none" stroke="#777"/>
+<text x="544.0" y="196" font-family="sans-serif" font-size="8.5" text-anchor="end">المعتمد سابقاً</text>
+<rect x="48.0" y="183" width="249.5" height="18" fill="none" stroke="#777"/>
+<text x="294.5" y="196" font-family="sans-serif" font-size="8.5" text-anchor="end">٨٨٠,١٢٠.٧٥</text>
+<rect x="297.5" y="201" width="249.5" height="18" fill="none" stroke="#777"/>
+<text x="544.0" y="214" font-family="sans-serif" font-size="8.5" text-anchor="end">هذه الفترة</text>
+<rect x="48.0" y="201" width="249.5" height="18" fill="none" stroke="#777"/>
+<text x="294.5" y="214" font-family="sans-serif" font-size="8.5" text-anchor="end">٣١٣,٨٧٠.٢٥</text>
+<rect x="297.5" y="219" width="249.5" height="18" fill="none" stroke="#777"/>
+<text x="544.0" y="232" font-family="sans-serif" font-size="8.5" text-anchor="end">المحتجز ٥ ٪</text>
+<rect x="48.0" y="219" width="249.5" height="18" fill="none" stroke="#777"/>
+<text x="294.5" y="232" font-family="sans-serif" font-size="8.5" text-anchor="end">١٥,٦٩٣.٥١</text>
+<rect x="297.5" y="237" width="249.5" height="18" fill="none" stroke="#777"/>
+<text x="544.0" y="250" font-family="sans-serif" font-size="8.5" text-anchor="end">الضريبة</text>
+<rect x="48.0" y="237" width="249.5" height="18" fill="none" stroke="#777"/>
+<text x="294.5" y="250" font-family="sans-serif" font-size="8.5" text-anchor="end">٤٤,٧٢٦.٥١</text>
+<rect x="297.5" y="255" width="249.5" height="18" fill="none" stroke="#777"/>
+<text x="544.0" y="268" font-family="sans-serif" font-size="8.5" text-anchor="end">الصافي المستحق</text>
+<rect x="48.0" y="255" width="249.5" height="18" fill="none" stroke="#777"/>
+<text x="294.5" y="268" font-family="sans-serif" font-size="8.5" text-anchor="end">٣٤٢,٩٠٣.٢٥</text>
+<text x="547" y="295" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#1a1a1a">اعتمده المهندس: K-0666</text>
+<text x="547" y="315" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#1a1a1a">ممثل المقاول، رقم الهوية: 9680594559 · الجوال 056361719 · rep08@contractor-08.invalid</text>
+<g transform="rotate(8 138 295)" opacity="0.75"><circle cx="138" cy="295" r="44" fill="none" stroke="#2b4fa0" stroke-width="2.5"/><circle cx="138" cy="295" r="38" fill="none" stroke="#2b4fa0" stroke-width="1"/><text x="138" y="291" font-family="sans-serif" font-size="9" text-anchor="middle" fill="#2b4fa0">CT-08</text><text x="138" y="305" font-family="sans-serif" font-size="9" text-anchor="middle" fill="#2b4fa0">معتمد</text></g>
+</g></svg>

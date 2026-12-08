@@ -1,0 +1,23 @@
+Form F-0086
+Tender submission form
+Tender number: TN-033
+Bidder code: SUP-0250
+Project: PRJ-07 Electrical installation
+Submission date: 2027-04-02
+Validity of offer: 150 days
+[x] Bank guarantee attached
+Guarantee amount: 700.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Cable tray | 80 | 48.00 | 3,840.00 |
+| B-02 | Backfill | 80 | 62.25 | 4,980.00 |
+| B-03 | Copper cable | 20 | 315.00 | 6,300.00 |
+Subtotal: 15,120.00 SAR
+VAT rate: 15 %
+VAT amount: 2,268.00 SAR
+Bid total: 17,388.00 SAR
+Authorised signatory: K-0675
+ID number: 9253055190
+Mobile: 053844006
+Email: k0250@bidder-0250.invalid
+[stamp] SUP-0250 Official stamp

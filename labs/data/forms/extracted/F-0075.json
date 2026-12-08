@@ -1,0 +1,52 @@
+{
+ "form_id": "F-0075",
+ "tender_id": "TN-039",
+ "supplier_code": "SUP-0433",
+ "submission_date": "2027-04-08",
+ "validity_days": 120,
+ "guarantee_attached": true,
+ "guarantee_amount": "1,100.00",
+ "currency": "SAR",
+ "lines": [
+  {
+   "item": "B-01",
+   "qty": 20,
+   "unit_price": "48.00",
+   "line_total": "960.00"
+  },
+  {
+   "item": "B-02",
+   "qty": 200,
+   "unit_price": "85.00",
+   "line_total": "17,000.00"
+  },
+  {
+   "item": "B-03",
+   "qty": 120,
+   "unit_price": "62.25",
+   "line_total": "7,470.00"
+  }
+ ],
+ "subtotal": "25,430.00",
+ "vat_rate": 15,
+ "vat_amount": "3,814.50",
+ "bid_total": "29,244.50",
+ "stamp_present": true,
+ "signed": true,
+ "_confidence": {
+  "tender_id": 0.897,
+  "supplier_code": 0.935,
+  "submission_date": 0.87,
+  "validity_days": 0.96,
+  "guarantee_attached": 0.941,
+  "guarantee_amount": 0.935,
+  "currency": 0.891,
+  "lines": 0.963,
+  "subtotal": 0.913,
+  "vat_rate": 0.891,
+  "vat_amount": 0.871,
+  "bid_total": 0.909,
+  "stamp_present": 0.907,
+  "signed": 0.885
+ }
+}

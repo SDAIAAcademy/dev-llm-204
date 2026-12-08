@@ -1,0 +1,24 @@
+Form F-0021
+Tender submission form
+Tender number: TN-040
+Bidder code: SUP-0148
+Project: PRJ-04 Steel supply
+Submission date: 2027-06-11
+Validity of offer: 120 days
+[x] Bank guarantee attached
+Guarantee amount: 1,200.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | PVC pipe | 450 | 62.25 | 28,012.50 |
+| B-02 | Reinforcement steel | 60 | 410.00 | 24,600.00 |
+| B-03 | Cable tray | 80 | 410.00 | 32,800.00 |
+| B-04 | Excavation | 450 | 35.50 | 15,975.00 |
+Subtotal: 101,387.50 SAR
+VAT rate: 15 %
+VAT amount: 15,208.13 SAR
+Bid total: 116,595.63 SAR
+Authorised signatory: K-0752
+ID number: 9858417796
+Mobile: 054265798
+Email: k0148@bidder-0148.invalid
+[stamp] SUP-0148 Official stamp

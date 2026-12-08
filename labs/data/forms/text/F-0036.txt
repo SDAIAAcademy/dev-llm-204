@@ -1,0 +1,24 @@
+Form F-0036
+Tender submission form
+Tender number: TN-036
+Bidder code: SUP-0524
+Project: PRJ-05 Concrete works
+Submission date: 2027-08-04
+Validity of offer: 180 days
+[x] Bank guarantee attached
+Guarantee amount: 2,300.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Formwork | 80 | 560.00 | 44,800.00 |
+| B-02 | Reinforcement steel | 240 | 315.00 | 75,600.00 |
+| B-03 | Wall paint | 240 | 85.00 | 20,400.00 |
+| B-04 | Cable tray | 60 | 120.00 | 7,200.00 |
+Subtotal: 148,000.00 SAR
+VAT rate: 15 %
+VAT amount: 22,200.00 SAR
+Bid total: 170,200.00 SAR
+Authorised signatory: K-0100
+ID number: 9013908487
+Mobile: 051945323
+Email: k0524@bidder-0524.invalid
+[stamp] SUP-0524 Official stamp

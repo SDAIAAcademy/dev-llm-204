@@ -1,0 +1,25 @@
+Form F-0029
+Tender submission form
+Tender number: TN-040
+Bidder code: SUP-0677
+Project: PRJ-04 Plumbing installation
+Submission date: 2027-05-13
+Validity of offer: 90 days
+[x] Bank guarantee attached
+Guarantee amount: 2,000.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Excavation | 40 | 35.50 | 1,420.00 |
+| B-02 | Cable tray | 20 | 85.00 | 1,700.00 |
+| B-03 | Reinforcement steel | 150 | 35.50 | 5,325.00 |
+| B-04 | PVC pipe | 120 | 85.00 | 10,200.00 |
+| B-05 | Backfill | 450 | 315.00 | 141,750.00 |
+Subtotal: 160,395.00 SAR
+VAT rate: 15 %
+VAT amount: 24,059.25 SAR
+Bid total: 184,454.25 SAR
+Authorised signatory: K-0732
+ID number: 9146105608
+Mobile: 052999563
+Email: k0677@bidder-0677.invalid
+[stamp] SUP-0677 Official stamp

@@ -1,0 +1,24 @@
+Form F-0074
+Tender submission form
+Tender number: TN-037
+Bidder code: SUP-0677
+Project: PRJ-02 Electrical installation
+Submission date: 2027-03-11
+Validity of offer: 60 days
+[x] Bank guarantee attached
+Guarantee amount: 1,000.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | PVC pipe | 40 | 35.50 | 1,420.00 |
+| B-02 | Floor tiles | 300 | 35.50 | 10,650.00 |
+| B-03 | Ready-mix concrete | 200 | 315.00 | 63,000.00 |
+| B-04 | Reinforcement steel | 40 | 240.00 | 9,600.00 |
+Subtotal: 84,670.00 SAR
+VAT rate: 15 %
+VAT amount: 12,700.50 SAR
+Bid total: 97,370.50 SAR
+Authorised signatory: K-0329
+ID number: 9978174807
+Mobile: 056338967
+Email: k0677@bidder-0677.invalid
+[stamp] SUP-0677 Official stamp

@@ -1,0 +1,25 @@
+Form F-0100
+Tender submission form
+Tender number: TN-033
+Bidder code: SUP-0735
+Project: PRJ-01 Plumbing installation
+Submission date: 2027-04-09
+Validity of offer: 120 days
+[x] Bank guarantee attached
+Guarantee amount: 1,300.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Formwork | 240 | 62.25 | 14,940.00 |
+| B-02 | Wall paint | 60 | 410.00 | 24,600.00 |
+| B-03 | Ready-mix concrete | 20 | 240.00 | 4,800.00 |
+| B-04 | Reinforcement steel | 60 | 120.00 | 7,200.00 |
+| B-05 | PVC pipe | 20 | 560.00 | 11,200.00 |
+Subtotal: 62,740.00 SAR
+VAT rate: 15 %
+VAT amount: 9,411.00 SAR
+Bid total: 72,151.00 SAR
+Authorised signatory: K-0803
+ID number: 9639694971
+Mobile: 051787232
+Email: k0735@bidder-0735.invalid
+[stamp] SUP-0735 Official stamp

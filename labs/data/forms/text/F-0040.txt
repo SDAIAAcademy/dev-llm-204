@@ -1,0 +1,22 @@
+Form F-0040
+Tender submission form
+Tender number: TN-035
+Bidder code: SUP-0735
+Project: PRJ-08 Plumbing installation
+Submission date: 2027-06-12
+Validity of offer: 120 days
+[ ] Bank guarantee attached
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Reinforcement steel | 200 | 240.00 | 48,000.00 |
+| B-02 | Floor tiles | 300 | 410.00 | 123,000.00 |
+| B-03 | PVC pipe | 60 | 240.00 | 14,400.00 |
+| B-04 | Cable tray | 200 | 48.00 | 9,600.00 |
+Subtotal: 195,000.00 SAR
+VAT rate: 15 %
+VAT amount: 29,250.00 SAR
+Bid total: 224,250.00 SAR
+Authorised signatory: K-0783
+ID number: 9950198280
+Mobile: 057966230
+Email: k0735@bidder-0735.invalid

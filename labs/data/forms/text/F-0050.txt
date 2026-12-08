@@ -1,0 +1,21 @@
+Form F-0050
+Tender submission form
+Tender number: TN-034
+Bidder code: SUP-0748
+Project: PRJ-08 Concrete works
+Submission date: 2027-05-07
+Validity of offer: 120 days
+[ ] Bank guarantee attached
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Reinforcement steel | 20 | 560.00 | 11,200.00 |
+| B-02 | Wall paint | 150 | 35.50 | 5,325.00 |
+| B-03 | Excavation | 80 | 175.50 | 14,040.00 |
+Subtotal: 30,565.00 SAR
+VAT rate: 15 %
+VAT amount: 4,584.75 SAR
+Bid total: 35,149.75 SAR
+Authorised signatory: K-0430
+ID number: 9929334735
+Mobile: 054097182
+Email: k0748@bidder-0748.invalid

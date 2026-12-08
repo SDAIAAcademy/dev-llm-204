@@ -1,0 +1,25 @@
+Form F-0096
+Tender submission form / نموذج تقديم العطاء
+Tender number / رقم المناقصة: TN-039
+Bidder code / رمز المورد: SUP-0621
+Project / المشروع: PRJ-10 التمديدات الصحية
+Submission date / تاريخ التقديم: 2027-04-17
+Validity of offer / مدة صلاحية العرض: 120 days
+[x] Bank guarantee attached / الضمان البنكي مرفق
+Guarantee amount / مبلغ الضمان: 4,300.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Cable tray | 40 | 240.00 | 9,600.00 |
+| B-02 | Copper cable | 150 | 410.00 | 61,500.00 |
+| B-03 | Ready-mix concrete | 120 | 240.00 | 28,800.00 |
+| B-04 | Formwork | 200 | 175.50 | 35,100.00 |
+| B-05 | Wall paint | 150 | 175.50 | 26,325.00 |
+Subtotal / المبلغ قبل الضريبة: 161,325.00 SAR
+VAT rate / نسبة الضريبة: 15 %
+VAT amount / مبلغ الضريبة: 24,198.75 SAR
+Bid total / الإجمالي: 185,523.75 SAR
+Authorised signatory / المفوض بالتوقيع: K-0767
+ID number / رقم الهوية: 9235249878
+Mobile / الجوال: 057763146
+Email / البريد الإلكتروني: k0621@bidder-0621.invalid
+[stamp] SUP-0621 الختم الرسمي

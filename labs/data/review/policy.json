@@ -1,0 +1,9 @@
+{
+ "target_error_rate": 0.01,
+ "target_note": "At most 1 wrong value in 100 among the fields that go straight through without a person, set by the head of contracts and payments",
+ "review_minutes_per_field": 0.5,
+ "review_minutes_per_document_opened": 1.5,
+ "reviewer_minutes_per_day": 360,
+ "invoices_per_day": 300,
+ "fields_per_invoice": 8
+}

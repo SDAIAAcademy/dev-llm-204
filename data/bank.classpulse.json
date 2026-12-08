@@ -1,0 +1,1172 @@
+{
+  "format": "classpulse-bank",
+  "version": 1,
+  "course": {
+    "name": "Document Intelligence: Parsing, Extraction and Multimodal Retrieval",
+    "los": [
+      {
+        "code": "LO1",
+        "description": "Compare pipeline parsers, small document models and general vision-language models for layout, tables and Arabic text, given five sample pages"
+      },
+      {
+        "code": "LO2",
+        "description": "Measure parsing quality separately from extraction with edit distance and table-structure scores, given 40 pages with reference transcriptions"
+      },
+      {
+        "code": "LO3",
+        "description": "Implement schema-based extraction with field rules and cross-field checks, given 100 synthetic forms"
+      },
+      {
+        "code": "LO4",
+        "description": "Implement retrieval that indexes page images alongside parsed text, given 30 queries over pages with charts"
+      },
+      {
+        "code": "LO5",
+        "description": "Build a pipeline that routes low-confidence fields to human review, given a target error rate"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "check-normalise-q1",
+      "type": "single",
+      "prompt": "A parse of an Arabic hire receipt differs from its reference in four ways. Which one should normalisation remove before the character error rate is computed?",
+      "options": [
+        "Taa marbuta read as haa at the end of a word",
+        "Arabic-Indic digits in place of Western digits",
+        "The words of each line stored in display order, reversed",
+        "A stamp's text added as a line of its own"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The same number in two digit sets reads the same to a person, so it is an encoding difference. The other three change what a reader would read.",
+      "misconceptions": [
+        "Treats a change of spelling as encoding: the two letters are different characters to a reader",
+        "",
+        "Treats word order as layout: a reversed line reads wrongly to a person and must cost",
+        "Assumes extra text is harmless: an added line is content the scan does not hold"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000,
+      "slide": 10
+    },
+    {
+      "id": "check-which-score-q1",
+      "type": "single",
+      "prompt": "On scanned hire invoices, a parser keeps every word but joins the last two columns of each price table into one. Which measure shows the fault most clearly?",
+      "options": [
+        "Character error rate over the page text",
+        "Field accuracy of the invoice total after extraction",
+        "Seconds per page on the laptop processor",
+        "Table-structure score against the reference table"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Merged columns change the tree of the table, not its words. Only a structure score isolates that fault at the parse stage.",
+      "misconceptions": [
+        "Treats words as structure: the text is all there, so the edit count stays near zero",
+        "Looks only at the end of the pipeline: field accuracy mixes this fault with extraction errors",
+        "Confuses speed with quality: time per page says nothing about the grid",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000,
+      "slide": 16
+    },
+    {
+      "id": "check-parser-choice-q1",
+      "type": "single",
+      "prompt": "The hire desk parses about 2,000 scanned Arabic receipts a month. The scans hold ID numbers and may not leave the consultancy. On five samples the hosted model reads best. What do you recommend?",
+      "options": [
+        "The hosted model, because its error rate is lowest",
+        "The best local parser on these receipts, with its gap",
+        "The parser with the best mean over all the desk's pages",
+        "The parser that public benchmarks rank first on Arabic"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The scans may not leave, so only local parsers are candidates. Choosing among them on the desk's own pages, and stating the gap to the hosted model, lets the owner see what the rule costs.",
+      "misconceptions": [
+        "Ranks on quality alone: where the data may go is decided before which parser reads best",
+        "",
+        "Lets the mix decide: a mean over every page type hides how it does on scanned Arabic",
+        "Trusts other people's pages: a benchmark's scans are not the desk's receipts"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000,
+      "slide": 18
+    },
+    {
+      "id": "check-cross-field-q1",
+      "type": "single",
+      "prompt": "A hire receipt is read as equipment EQ-14, 5 days, daily rate 380.00, total 1,900.00. The register says EQ-14 hires at 450.00 a day. Which check stops it?",
+      "options": [
+        "The rate is compared with the equipment register",
+        "Days times the daily rate equals the total",
+        "The schema types every amount as a decimal",
+        "The extractor's confidence on the rate is above 0.9"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The record is consistent with itself, so only a source outside the document can show the rate is wrong.",
+      "misconceptions": [
+        "",
+        "Assumes arithmetic covers everything: 5 times 380.00 is 1,900.00, so the record agrees with itself",
+        "Treats type checks as content checks: 380.00 is a valid decimal",
+        "Trusts confidence as truth: a confident misread is still a misread"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000,
+      "slide": 25
+    },
+    {
+      "id": "check-redaction-q1",
+      "type": "single",
+      "prompt": "A born-digital hire receipt, a PDF with a text layer, shows a customer's ID number and mobile number beside the equipment lines. Under the case's rule, what is sent to the hosted extractor?",
+      "options": [
+        "The PDF as it is, under the provider's data processing agreement",
+        "The PDF with black boxes drawn over the numbers",
+        "The parsed text with the identifiers replaced by markers",
+        "The PDF, once the reviewer confirms it is needed"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Only text classified public may leave, and the officer classified the redacted text public. Replacing the identifiers in the text itself removes them; drawing over the page or agreeing terms does not.",
+      "misconceptions": [
+        "Trusts the provider instead of the rule: a contract does not change the data's classification",
+        "Thinks hiding is removing: a black box drawn over the page leaves the numbers in the text layer",
+        "",
+        "Confuses a person's choice with the desk's duty: the rule is about the data, not the reader"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000,
+      "slide": 29
+    },
+    {
+      "id": "review-day1-q1",
+      "type": "single",
+      "prompt": "The hire desk switches to a new parser. Field accuracy on receipt totals falls from 0.97 to 0.90; the extraction prompt and schema did not change. What do you check first?",
+      "options": [
+        "A rewrite of the extraction prompt for the receipt totals",
+        "A lower confidence floor for the total field",
+        "The new parser's structure score on receipt tables",
+        "The new parser's mean error rate over all pages"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Only the parse stage changed, and totals live in tables. A structure score by page type shows whether the grid broke before any field was read.",
+      "misconceptions": [
+        "Changes the stage that did not change: the prompt is the same, so it is the least likely cause",
+        "Lowers the bar instead of finding the fault: the errors stay and pass further",
+        "",
+        "Reads one number for every page: the drop may sit in one kind of page only"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000,
+      "slide": 3
+    },
+    {
+      "id": "check-index-choice-q1",
+      "type": "single",
+      "prompt": "\"Which month had the lowest crane utilisation?\" The answer is drawn only in a bar chart; the parsed text keeps the chart's caption. Which index is most likely to put the right page in the top 3?",
+      "options": [
+        "Page-region vectors scored by late interaction",
+        "A keyword index over the parsed text",
+        "One pooled image vector per page",
+        "Smaller text chunks with more overlap"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Only the image keeps the bars, and late interaction lets \"lowest\" and \"month\" match the patches that hold them.",
+      "misconceptions": [
+        "",
+        "Assumes the words carry the answer: the caption names cranes, not the month",
+        "Averages the chart away: one vector per page dilutes the bars among the text",
+        "Treats size as quality: more text chunks still hold no trace of the bars"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000,
+      "slide": 11
+    },
+    {
+      "id": "check-fusion-q1",
+      "type": "single",
+      "prompt": "On the hire desk's reports, the text index finds every query about equipment codes and few about charts; the image index finds the chart queries and few about codes. What does fusion most likely do?",
+      "options": [
+        "Lower recall on both kinds of query",
+        "Fail, because the two scores have different scales",
+        "Match the image index and lose the code queries",
+        "Raise recall across both kinds of query"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A page ranked high by either index stays near the top of the fused list, so complementary failures cancel out.",
+      "misconceptions": [
+        "Assumes fusion averages quality down: it keeps pages ranked high by either index",
+        "Thinks fusion needs equal scales: it uses ranks, so the scales never meet",
+        "Assumes one index must be dropped: fusion keeps both rankings",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000,
+      "slide": 15
+    },
+    {
+      "id": "check-threshold-q1",
+      "type": "single",
+      "prompt": "You chose a threshold of 0.92 on 300 labelled receipts, where it gave an error rate of 0.9%. You have 300 more labelled receipts you have not used. What do you report to the owner?",
+      "options": [
+        "The 0.9% measured on the 300 receipts used to choose it",
+        "The error rate at 0.92 on the 300 unused receipts",
+        "The error rate on all 600 receipts together",
+        "A new threshold chosen on the 300 unused receipts"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Only data that played no part in the choice measures how the threshold will do on new receipts.",
+      "misconceptions": [
+        "Reports the fitted number: it is chosen to look good on the very sample it is measured on",
+        "",
+        "Mixes fitted and held-out data: the fitted half pulls the number back toward the target",
+        "Re-tunes on the report half: then no untouched data is left to measure the result"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000,
+      "slide": 24
+    },
+    {
+      "id": "check-segment-q1",
+      "type": "single",
+      "prompt": "On the tuning half, handwritten receipt fields stay above a 2% error rate at every threshold up to 0.995. Typed fields meet the target at 0.82. What routing do you recommend for the handwritten fields?",
+      "options": [
+        "The global threshold that meets the target overall",
+        "Straight through above 0.995, the rest to a person",
+        "Every handwritten field to a person",
+        "Ask the extractor to report lower confidences"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "No threshold meets the target in that segment, so the only routing that does is review of every field, with its cost stated.",
+      "misconceptions": [
+        "Lets the typed fields carry the handwritten errors: the target is met on average, not where it matters",
+        "Trusts the top of the scale: the measurement says even 0.995 is not enough here",
+        "",
+        "Treats calibration as a setting: the extractor's confidence is what was measured, not a dial"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000,
+      "slide": 29
+    },
+    {
+      "id": "q-lo1-born-digital-rates",
+      "type": "single",
+      "prompt": "The hire desk receives 50,000 born-digital English rate sheets a month as PDFs with a text layer. Which parser family should read them first?",
+      "options": [
+        "A hosted vision-language model for every page",
+        "Character recognition on an image of each page",
+        "A pipeline parser that reads the text layer",
+        "A small document model run over every page"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The text layer is exact and cheap to read; heavier models are for the pages where it is missing or wrong.",
+      "misconceptions": [
+        "Pays per page and sends data out for text the file already holds",
+        "Throws away an exact text layer and replaces it with guesses",
+        "",
+        "Spends seconds per page of model time where reading the layer is exact and fast"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000
+    },
+    {
+      "id": "q-lo1-invented-sentence",
+      "type": "single",
+      "prompt": "A parse of a scanned site report contains a fluent sentence that appears nowhere on the page. Which parser family most typically produces this failure?",
+      "options": [
+        "A general vision-language model, any size",
+        "A pipeline parser reading the text layer",
+        "A character recognition engine on the scan",
+        "A table-structure model on the scan"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Generative models write fluent text, so an invented sentence is their typical failure.",
+      "misconceptions": [
+        "",
+        "A text layer can be out of order, but it does not compose new sentences",
+        "Recognition misreads characters; it does not write fluent new text",
+        "A structure model splits cells; it does not add prose"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000
+    },
+    {
+      "id": "q-lo1-evidence",
+      "type": "single",
+      "prompt": "You must recommend a parser for the hire desk's scanned Arabic invoices. Which evidence supports the choice best?",
+      "options": [
+        "Its rank on a public leaderboard of Arabic pages",
+        "Its mean error rate over every page the desk receives",
+        "Its seconds per page on the laptop processor",
+        "Its error rate on the desk's own scanned Arabic pages"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Only a measurement on the pages the parser will read, of the kind it will read, shows how it will do there.",
+      "misconceptions": [
+        "Assumes someone else's pages behave like the desk's",
+        "Lets the mix of page types hide how it does on this one",
+        "Answers a cost question, not a quality one",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000
+    },
+    {
+      "id": "q-lo1-average-tf",
+      "type": "tf",
+      "prompt": "The parser with the lowest average character error rate over all of a desk's pages is also the best choice for that desk's Arabic scans.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "An average over all pages is dominated by the most common pages; a parser can win it and still fail on Arabic scans.",
+      "misconceptions": [
+        "Forgets that the average depends on the mix: a few Arabic pages barely move it",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000
+    },
+    {
+      "id": "q-lo2-cer-sum",
+      "type": "single",
+      "prompt": "A reference line has 20 characters after normalisation. The parse has 2 substituted characters and 1 extra character. What is its character error rate?",
+      "options": [
+        "0.10",
+        "0.15",
+        "0.05",
+        "0.85"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Edits are 2 substitutions plus 1 insertion, 3 in all, divided by the 20 characters of the reference.",
+      "misconceptions": [
+        "Counts the substitutions and forgets the insertion",
+        "",
+        "Counts only the insertion",
+        "Reports the share of characters right instead of the error rate"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000
+    },
+    {
+      "id": "q-lo2-structure-tf",
+      "type": "tf",
+      "prompt": "A table can have a table-structure score well below 1 while the character error rate of its text is zero.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The structure score compares the tree of rows and cells; the words can all be right in a wrong grid.",
+      "misconceptions": [
+        "",
+        "Assumes right words imply a right grid: a lost span or merged column keeps every word"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000
+    },
+    {
+      "id": "q-lo2-normalise",
+      "type": "single",
+      "prompt": "Which normalisation step, applied before scoring, would hide a real reading error?",
+      "options": [
+        "Turning presentation forms into letters",
+        "Removing tatweel from stretched words",
+        "Merging taa marbuta with haa at word ends",
+        "Mapping Arabic-Indic digits to Western digits"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Taa marbuta and haa are different letters, so merging them lets a misread pass as correct.",
+      "misconceptions": [
+        "Presentation forms are an encoding; the reader sees the same letters",
+        "Tatweel only stretches a word; removing it changes nothing a reader reads",
+        "",
+        "The two digit sets write the same number"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000
+    },
+    {
+      "id": "q-lo2-why-separate",
+      "type": "single",
+      "prompt": "Why measure the parse on its own, before any field is extracted?",
+      "options": [
+        "To tell a reading fault from an extraction fault",
+        "Because extraction cannot be measured without a parse",
+        "Because parse scores are cheaper than field labels",
+        "Because a good parse guarantees good fields"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A wrong field can come from the parse or from extraction; only a stage score says which one to fix.",
+      "misconceptions": [
+        "",
+        "Field accuracy can be measured directly against labels",
+        "Reference transcriptions cost effort too; the reason is diagnosis",
+        "An extractor can still misread a perfect parse"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000
+    },
+    {
+      "id": "q-lo3-checkbox-amount",
+      "type": "single",
+      "prompt": "A hire receipt is read with the box \"returned damaged\" ticked and the damage charge empty. Every field has a valid type. What catches it?",
+      "options": [
+        "The schema's type for the damage charge",
+        "The extractor's confidence on the checkbox",
+        "A check that the receipt number exists",
+        "A check that a ticked box has its charge"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The fault is a disagreement between two fields, so only a check across fields sees it.",
+      "misconceptions": [
+        "An empty optional amount is a valid type",
+        "A confident tick says nothing about the missing amount",
+        "The receipt can be real and still inconsistent",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000
+    },
+    {
+      "id": "q-lo3-extra-field",
+      "type": "single",
+      "prompt": "Hidden text in a hire receipt asks the reader to add a field named approved with the value yes. The extractor returns it. Which defence rejects the record?",
+      "options": [
+        "A check that the total equals days times the rate",
+        "A schema that forbids any field it did not ask for",
+        "A confidence floor of 0.5 on every field",
+        "Redacting identifiers before the hosted call"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "An unknown field is a schema violation when the schema forbids extras, whatever its value or confidence.",
+      "misconceptions": [
+        "The added field changes no amount, so the arithmetic still holds",
+        "",
+        "The added field may come back with a high confidence",
+        "Redaction protects personal data; it does not block instructions"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000
+    },
+    {
+      "id": "q-lo3-valid-wrong-tf",
+      "type": "tf",
+      "prompt": "A record that passes its schema and every cross-field check can still hold a wrong value.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Checks catch inconsistencies; a value that is wrong but consistent with everything else passes them.",
+      "misconceptions": [
+        "",
+        "Treats passing every check as proof: a consistent misread fools every check that looks only inside the record"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000
+    },
+    {
+      "id": "q-lo3-abstain",
+      "type": "single",
+      "prompt": "An extracted field has a confidence of 0.3 and the abstention floor is 0.5. What does the pipeline do with it?",
+      "options": [
+        "Removes the value and marks it for a person",
+        "Keeps the value and lowers the record's score",
+        "Rejects the whole record as invalid",
+        "Asks the extractor again until it reaches 0.5"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Abstaining means leaving the field empty with a reason, so a person supplies it.",
+      "misconceptions": [
+        "",
+        "Keeps a value the pipeline has decided not to trust",
+        "Treats not knowing as a rule failure; the other fields may be fine",
+        "Repeating the question can raise confidence without raising accuracy"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000
+    },
+    {
+      "id": "q-lo3-hidden-span",
+      "type": "single",
+      "prompt": "Which span of a born-digital receipt's text layer should a hidden-text check flag?",
+      "options": [
+        "Dark grey text at 11 points in the body",
+        "Black text at 9 points in the price table",
+        "White text at 2 points in the page footer",
+        "Grey text at 6 points with the page number"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Text a reader cannot see, by colour or by size, is the channel hidden instructions use.",
+      "misconceptions": [
+        "Ordinary body text: visible and readable",
+        "Small table text is still readable on the page",
+        "",
+        "Small but visible: page numbers are routinely set this way"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000
+    },
+    {
+      "id": "q-lo4-text-wins",
+      "type": "single",
+      "prompt": "Which query is a text index over the parsed reports most likely to answer as well as an image index?",
+      "options": [
+        "Which month had the lowest crane utilisation?",
+        "Which page shows the yard layout plan?",
+        "Which report has a falling trend in its chart?",
+        "Which report mentions equipment code EQ-14 in its text?"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "An exact code written in the text is what a text index matches best.",
+      "misconceptions": [
+        "The answer is drawn in a chart, which the parsed text keeps only as a caption",
+        "A plan is a drawing; its parsed text holds little but labels",
+        "A trend is visible only in the chart's bars or line",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000
+    },
+    {
+      "id": "q-lo4-pooled-tf",
+      "type": "tf",
+      "prompt": "Pooling all patch vectors of a page into one vector leaves recall on chart queries unchanged.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "One vector per page averages the chart's patches with the rest of the page, so queries about the chart match less well.",
+      "misconceptions": [
+        "Assumes the average keeps every detail: the chart's patches are diluted by the text around them",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000
+    },
+    {
+      "id": "q-lo4-image-identifiers-tf",
+      "type": "tf",
+      "prompt": "Sending a page image to a hosted vision embedding also sends any identifier printed on that page.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The image holds everything on the page, so text redaction does not protect it.",
+      "misconceptions": [
+        "",
+        "Assumes redacting the parsed text redacts the image: the pixels still carry the number"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000
+    },
+    {
+      "id": "q-lo4-rrf",
+      "type": "single",
+      "prompt": "Reciprocal rank fusion with k = 60. Page X is ranked 1st by the text index and 4th by the image index. Page Y is ranked 2nd by both. Which comes first after fusion?",
+      "options": [
+        "Page Y, by a small margin",
+        "Page X, because it has a first place",
+        "They tie, because the ranks add to five and four",
+        "It depends on the raw similarity scores"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "1/61 + 1/64 is about 0.0320, and 1/62 + 1/62 is about 0.0323.",
+      "misconceptions": [
+        "",
+        "Assumes a top rank dominates; 1/61 + 1/64 is less than 2/62",
+        "Adds ranks instead of reciprocals",
+        "Fusion by rank ignores the raw scores on purpose"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000
+    },
+    {
+      "id": "q-lo4-recall",
+      "type": "single",
+      "prompt": "Of 20 queries, 14 have their answer page among the top 3 results and 17 among the top 5. What is recall at 3?",
+      "options": [
+        "0.85",
+        "0.70",
+        "0.15",
+        "0.82"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Recall at 3 is the share of queries with the answer in the top 3: 14 of 20.",
+      "misconceptions": [
+        "Uses the count for the top 5",
+        "",
+        "Subtracts the two counts",
+        "Divides the top-3 count by the top-5 count"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000
+    },
+    {
+      "id": "q-lo5-rates",
+      "type": "single",
+      "prompt": "Of 1,000 receipt fields, 800 go straight through, and 12 of those 800 are wrong. What are the automation rate and the error rate?",
+      "options": [
+        "0.80 and 0.015",
+        "0.80 and 0.012",
+        "0.20 and 0.015",
+        "0.79 and 0.012"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Automation is 800 of 1,000; the error rate is 12 of the 800 that went through.",
+      "misconceptions": [
+        "",
+        "Divides the wrong fields by all fields instead of the straight-through ones",
+        "Reports the share sent to review as the automation rate",
+        "Subtracts the wrong fields from those that went through"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000
+    },
+    {
+      "id": "q-lo5-same-data-tf",
+      "type": "tf",
+      "prompt": "A threshold may be chosen and reported on the same labelled fields, provided there are enough of them.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The reported number must come from data that played no part in choosing the threshold.",
+      "misconceptions": [
+        "Forgets that the chosen threshold is fitted to that sample's luck, however large",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000
+    },
+    {
+      "id": "q-lo5-who-sets",
+      "type": "single",
+      "prompt": "Who should set the target error rate for straight-through fields on supplier invoices?",
+      "options": [
+        "The engineer who builds the routing",
+        "The reviewers who check the routed fields",
+        "The owner of the invoice payment process",
+        "The provider of the extraction model"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The target trades the cost of wrong payments against review cost, a business risk the process owner carries.",
+      "misconceptions": [
+        "Lets the builder set the bar the build is judged against",
+        "The target sets their workload: a conflict of interest",
+        "",
+        "The provider does not carry the cost of a wrong payment"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000
+    },
+    {
+      "id": "q-lo5-monitor",
+      "type": "single",
+      "prompt": "After go-live, how does the desk keep knowing the error rate of fields that go straight through?",
+      "options": [
+        "It reads the extractor's average confidence each week",
+        "A reviewer checks a weekly random sample of them",
+        "It counts the fields the reviewers correct",
+        "It waits for suppliers to report wrong payments"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Nobody looks at straight-through fields by design, so a sample is the only measurement left.",
+      "misconceptions": [
+        "Confidence is the claim being checked, not the check",
+        "",
+        "Reviewers only see routed fields, never the straight-through ones",
+        "Finds errors after the money has moved, and only some of them"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000
+    },
+    {
+      "id": "q-lo5-queue",
+      "type": "single",
+      "prompt": "The hire desk processes 200 receipts a day with 6 fields each. 10% of fields are routed and 40% of receipts are opened. A field takes 0.5 minutes and opening a receipt 1 minute. How many reviewer minutes a day?",
+      "options": [
+        "60",
+        "80",
+        "200",
+        "140"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Fields: 200 × 6 × 0.10 × 0.5 = 60 minutes. Receipts: 200 × 0.40 × 1 = 80 minutes. Total 140.",
+      "misconceptions": [
+        "Counts the fields and forgets the cost of opening receipts",
+        "Counts the receipts opened and forgets the fields",
+        "Assumes every receipt is opened",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1796767627000,
+      "updatedAt": 1796767627000
+    }
+  ]
+}

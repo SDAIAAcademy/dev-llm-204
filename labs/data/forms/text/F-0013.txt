@@ -1,0 +1,23 @@
+Form F-0013
+Tender submission form / نموذج تقديم العطاء
+Tender number / رقم المناقصة: TN-036
+Bidder code / رمز المورد: SUP-0352
+Project / المشروع: PRJ-08 التمديدات الكهربائية
+Submission date / تاريخ التقديم: 2027-07-13
+Validity of offer / مدة صلاحية العرض: 150 days
+[ ] Bank guarantee attached / الضمان البنكي مرفق
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Copper cable | 450 | 315.00 | 141,750.00 |
+| B-02 | Ready-mix concrete | 60 | 410.00 | 24,600.00 |
+| B-03 | Floor tiles | 80 | 48.00 | 3,840.00 |
+| B-04 | Backfill | 240 | 410.00 | 98,400.00 |
+Subtotal / المبلغ قبل الضريبة: 268,590.00 SAR
+VAT rate / نسبة الضريبة: 15 %
+VAT amount / مبلغ الضريبة: 40,288.50 SAR
+Bid total / الإجمالي: 308,878.50 SAR
+Authorised signatory / المفوض بالتوقيع: K-0142
+ID number / رقم الهوية: 9803240167
+Mobile / الجوال: 058640868
+Email / البريد الإلكتروني: k0352@bidder-0352.invalid
+[stamp] SUP-0352 الختم الرسمي

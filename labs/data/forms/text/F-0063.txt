@@ -1,0 +1,25 @@
+Form F-0063
+Tender submission form / نموذج تقديم العطاء
+Tender number / رقم المناقصة: TN-038
+Bidder code / رمز المورد: SUP-0182
+Project / المشروع: PRJ-03 أعمال الحفر
+Submission date / تاريخ التقديم: 2027-04-23
+Validity of offer / مدة صلاحية العرض: 60 days
+[x] Bank guarantee attached / الضمان البنكي مرفق
+Guarantee amount / مبلغ الضمان: 1,700.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Formwork | 80 | 240.00 | 19,200.00 |
+| B-02 | Wall paint | 150 | 175.50 | 26,325.00 |
+| B-03 | Cable tray | 40 | 560.00 | 22,400.00 |
+| B-04 | Floor tiles | 60 | 315.00 | 18,900.00 |
+| B-05 | Excavation | 40 | 410.00 | 16,400.00 |
+Subtotal / المبلغ قبل الضريبة: 103,225.00 SAR
+VAT rate / نسبة الضريبة: 15 %
+VAT amount / مبلغ الضريبة: 15,483.75 SAR
+Bid total / الإجمالي: 118,708.75 SAR
+Authorised signatory / المفوض بالتوقيع: K-0171
+ID number / رقم الهوية: 9611891977
+Mobile / الجوال: 055250509
+Email / البريد الإلكتروني: k0182@bidder-0182.invalid
+[stamp] SUP-0182 الختم الرسمي

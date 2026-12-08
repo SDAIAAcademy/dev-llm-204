@@ -1,0 +1,24 @@
+Form F-0015
+Tender submission form / نموذج تقديم العطاء
+Tender number / رقم المناقصة: TN-033
+Bidder code / رمز المورد: SUP-0635
+Project / المشروع: PRJ-01 أعمال الخرسانة
+Submission date / تاريخ التقديم: 2027-04-09
+Validity of offer / مدة صلاحية العرض: 150 days
+[x] Bank guarantee attached / الضمان البنكي مرفق
+Guarantee amount / مبلغ الضمان: 3,000.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Formwork | 120 | 48.00 | 5,760.00 |
+| B-02 | Ready-mix concrete | 80 | 175.50 | 14,040.00 |
+| B-03 | Excavation | 20 | 410.00 | 8,200.00 |
+| B-04 | Floor tiles | 450 | 410.00 | 184,500.00 |
+Subtotal / المبلغ قبل الضريبة: 212,500.00 SAR
+VAT rate / نسبة الضريبة: 15 %
+VAT amount / مبلغ الضريبة: 31,875.00 SAR
+Bid total / الإجمالي: 244,375.00 SAR
+Authorised signatory / المفوض بالتوقيع: K-0384
+ID number / رقم الهوية: 9488613171
+Mobile / الجوال: 052104560
+Email / البريد الإلكتروني: k0635@bidder-0635.invalid
+[stamp] SUP-0635 الختم الرسمي

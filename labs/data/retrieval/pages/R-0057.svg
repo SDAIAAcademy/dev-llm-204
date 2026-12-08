@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 842" width="595" height="842" role="img">
+<title>Synthetic report page R-0057</title>
+<rect width="595" height="842" fill="#ffffff"/>
+<g transform="rotate(-0.7 297.5 421.0)">
+<circle cx="381" cy="608" r="1.2" fill="#9a9a9a"/>
+<circle cx="24" cy="235" r="1.2" fill="#9a9a9a"/>
+<circle cx="333" cy="493" r="0.9" fill="#9a9a9a"/>
+<circle cx="452" cy="656" r="0.9" fill="#9a9a9a"/>
+<circle cx="25" cy="758" r="0.6" fill="#9a9a9a"/>
+<circle cx="534" cy="623" r="0.9" fill="#9a9a9a"/>
+<circle cx="392" cy="412" r="0.6" fill="#9a9a9a"/>
+<circle cx="502" cy="564" r="0.9" fill="#9a9a9a"/>
+<circle cx="147" cy="583" r="0.6" fill="#9a9a9a"/>
+<circle cx="147" cy="394" r="1.2" fill="#9a9a9a"/>
+<circle cx="163" cy="837" r="1.2" fill="#9a9a9a"/>
+<circle cx="441" cy="528" r="0.6" fill="#9a9a9a"/>
+<circle cx="445" cy="378" r="1.2" fill="#9a9a9a"/>
+<circle cx="535" cy="532" r="0.6" fill="#9a9a9a"/>
+<circle cx="248" cy="290" r="0.9" fill="#9a9a9a"/>
+<circle cx="227" cy="430" r="0.9" fill="#9a9a9a"/>
+<circle cx="18" cy="658" r="0.9" fill="#9a9a9a"/>
+<circle cx="461" cy="25" r="0.9" fill="#9a9a9a"/>
+<circle cx="56" cy="637" r="0.9" fill="#9a9a9a"/>
+<circle cx="454" cy="534" r="0.6" fill="#9a9a9a"/>
+<circle cx="482" cy="565" r="1.2" fill="#9a9a9a"/>
+<circle cx="28" cy="316" r="0.6" fill="#9a9a9a"/>
+<circle cx="311" cy="362" r="0.9" fill="#9a9a9a"/>
+<circle cx="381" cy="665" r="1.2" fill="#9a9a9a"/>
+<circle cx="275" cy="23" r="0.9" fill="#9a9a9a"/>
+<circle cx="165" cy="146" r="0.6" fill="#9a9a9a"/>
+<circle cx="452" cy="290" r="1.2" fill="#9a9a9a"/>
+<circle cx="169" cy="7" r="0.9" fill="#9a9a9a"/>
+<circle cx="431" cy="257" r="0.6" fill="#9a9a9a"/>
+<circle cx="582" cy="716" r="0.6" fill="#9a9a9a"/>
+<circle cx="122" cy="778" r="0.6" fill="#9a9a9a"/>
+<circle cx="283" cy="327" r="0.6" fill="#9a9a9a"/>
+<circle cx="164" cy="594" r="0.6" fill="#9a9a9a"/>
+<circle cx="48" cy="593" r="1.2" fill="#9a9a9a"/>
+<circle cx="188" cy="29" r="0.6" fill="#9a9a9a"/>
+<circle cx="167" cy="787" r="1.2" fill="#9a9a9a"/>
+<circle cx="462" cy="555" r="0.6" fill="#9a9a9a"/>
+<circle cx="86" cy="462" r="0.6" fill="#9a9a9a"/>
+<circle cx="550" cy="575" r="0.9" fill="#9a9a9a"/>
+<circle cx="175" cy="622" r="0.9" fill="#9a9a9a"/>
+<circle cx="517" cy="821" r="0.9" fill="#9a9a9a"/>
+<circle cx="247" cy="828" r="0.9" fill="#9a9a9a"/>
+<circle cx="143" cy="737" r="0.6" fill="#9a9a9a"/>
+<circle cx="61" cy="243" r="0.6" fill="#9a9a9a"/>
+<circle cx="36" cy="32" r="0.9" fill="#9a9a9a"/>
+<circle cx="129" cy="26" r="1.2" fill="#9a9a9a"/>
+<circle cx="276" cy="659" r="1.2" fill="#9a9a9a"/>
+<circle cx="199" cy="367" r="1.2" fill="#9a9a9a"/>
+<circle cx="332" cy="496" r="0.9" fill="#9a9a9a"/>
+<circle cx="395" cy="572" r="0.9" fill="#9a9a9a"/>
+<circle cx="193" cy="397" r="1.2" fill="#9a9a9a"/>
+<circle cx="356" cy="382" r="1.2" fill="#9a9a9a"/>
+<circle cx="412" cy="214" r="0.9" fill="#9a9a9a"/>
+<circle cx="584" cy="7" r="1.2" fill="#9a9a9a"/>
+<circle cx="500" cy="536" r="0.9" fill="#9a9a9a"/>
+<circle cx="130" cy="449" r="0.6" fill="#9a9a9a"/>
+<circle cx="415" cy="14" r="0.6" fill="#9a9a9a"/>
+<circle cx="281" cy="729" r="1.2" fill="#9a9a9a"/>
+<circle cx="52" cy="11" r="1.2" fill="#9a9a9a"/>
+<circle cx="84" cy="684" r="0.6" fill="#9a9a9a"/>
+<text x="547" y="70" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="end" fill="#1a1a1a">تقرير التقدم الشهري · PRJ-12</text>
+<text x="547" y="99" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#1a1a1a">منحنى التقدم</text>
+<rect x="48" y="119" width="499" height="150" fill="none" stroke="#555"/>
+<g transform="translate(48 119)"><polyline fill="none" stroke="#666666" stroke-width="2" points="20,133 68,122 116,111 164,100 212,90 260,79 308,68 356,57 404,46"/></g>
+<g transform="translate(48 119)"><polyline fill="none" stroke="#c2410c" stroke-width="2" points="20,133 68,122 116,111 164,100 212,90 260,82 308,78 356,63 404,50"/></g>
+<g transform="translate(48 119)"><text x="260" y="74" font-size="9" font-family="sans-serif" fill="#c2410c">رافعة ثانية · شهر 6</text><text x="8" y="14" font-size="9" font-family="sans-serif">المخطط والفعلي</text></g>
+<text x="547" y="281" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#333">الشكل 1: التقدم المخطط والفعلي</text>
+</g></svg>

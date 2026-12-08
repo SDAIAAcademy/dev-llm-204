@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="deck" data-track="ai-engineering">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1 · Parse, then extract · Document Intelligence: Parsing, Extraction and Multimodal Retrieval</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="day1.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<div class="deck" data-course="Document Intelligence: Parsing, Extraction and Multimodal Retrieval" data-track="ai-engineering" data-day="Day 1">
+<section class="slide title" id="title" data-auto="title" data-minutes="2" data-label="Welcome" data-n="1">
+  <div class="kicker">SDAIA Academy · Document Intelligence: Parsing, Extraction and Multimodal Retrieval</div>
+  <h1>Parse, then extract</h1>
+  <p class="lead mt">Day 1</p>
+  <div class="meta"><span class="track">AI Engineering Track</span><span>2 teaching days + capstone day</span><span>2 sessions · 2 labs</span><span>DEV-LLM-204</span></div>
+  <aside class="notes"><p>Welcome the room and introduce yourself. Ask one calibrating question: who has already pulled fields out of a scanned PDF for a real system, and what broke? Two answers are enough. The rhythm: two sessions a day, each an hour of ideas and checkpoints, then a lab of an hour and three quarters.</p></aside>
+</section>
+
+<section class="slide" id="document-desk" data-label="Case study" data-minutes="4" data-n="2">
+  <div class="kicker">The case study</div>
+  <h2>You are the document intelligence engineer of a consultancy's document desk</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>A fictional engineering and project-supervision consultancy</li>
+      <li>Its desk receives <b>tender forms, supplier invoices, site progress reports and payment certificates</b></li>
+      <li>Arabic, English or both on one page; born-digital or scanned; tables, stamps and charts</li>
+    </ul>
+    <div class="stack">
+      <div class="card c-teal flat"><h4>Who decides</h4><p class="small mb0">The head of contracts and payments sets the error the desk accepts. The data protection officer classifies what may leave.</p></div>
+      <div class="card c-coral flat"><h4>Who checks</h4><p class="small mb0">The accounts-payable reviewers correct what your pipeline sends them.</p></div>
+    </div>
+  </div>
+  <div class="callout note mt-s small"><b>Synthetic.</b> Generated with fixed seeds; people by role, suppliers and projects by code (<code>SUP-0412</code>); identifiers format-invalid on purpose.</div>
+  <aside class="notes"><p>Keep this short: the case returns in every lab. Stress the roles: the participant measures and recommends; owners decide. That split is graded in the threshold justification on Day 2 and in the capstone.</p></aside>
+</section>
+
+<section class="slide" id="setup-check" data-label="Setup" data-minutes="2" data-n="3">
+  <div class="kicker">Lab environment</div>
+  <h2>No key and no model download: run the first cell now</h2>
+  <div class="cols cols-2">
+    <ol class="bullets">
+      <li>Open <code>D1_1_parsers.ipynb</code> from the course page in Colab, or locally with uv.</li>
+      <li>Run the first cell: it clones the repository and loads the data.</li>
+      <li>The parsers, the extractor and the vision embedding are <b>stand-ins with recorded outputs</b>. Your code runs for real on them.</li>
+    </ol>
+    <pre class="code s" data-file="PowerShell 5.1 (local option)"><code class="language-powershell">git clone https://github.com/SDAIAAcademy/dev-llm-204.git
+cd dev-llm-204\labs
+uv sync
+uv run --with jupyterlab jupyter lab</code></pre>
+  </div>
+  <aside class="notes"><p>Everyone runs the first cell now, before Session 1 reaches its lab. Common failures: a proxy that blocks github.com (use Colab), an import error "filename or extension is too long" on Windows (set UV_PROJECT_ENVIRONMENT to a short folder before uv sync; the labs README says how). Say plainly that P1, P2, P3 and the extractor are scripted stand-ins: the numbers they produce are not measurements of any product.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda" data-minutes="1" data-label="Agenda" data-n="4">
+  <div class="kicker">Today</div>
+  <h2>Parse, then extract</h2>
+  <div class="agenda"><div class="item"><div><b>Session 1 · Parsing pages and scoring the parse</b><small>Text layers and scanned pages, character recognition, layout and reading order, right-to-left and mixed scripts, three families of parser, table structure, and how to score a parse on its own</small></div></div><div class="item"><div><b>Session 2 · Extraction with validation</b><small>Fields, checkboxes and stamps; schemas and field rules; cross-field checks; confidence and abstention; hidden text and instructions inside documents; redaction before a hosted call</small></div></div></div>
+</section>
+
+<!-- Session 1 -->
+
+<section class="slide section" id="s1" data-auto="section" data-session="1" data-minutes="1" data-n="5">
+  <div class="kicker">Session 1</div>
+  <h1>Parsing pages and scoring the parse</h1>
+  <ul class="bullets outcomes"><li>Tell a born-digital page from a scanned one and say what each parser family does with it</li><li>Score a parse with a normalised character error rate and a table-structure score</li><li>Choose a parser by page type and language from the scores, in a one-page note</li></ul>
+  <div class="sess-no">01</div>
+</section>
+
+<section class="slide" id="two-kinds-of-page" data-label="Two kinds of page" data-lo="LO1" data-minutes="4" data-n="6" data-session="1">
+  <div class="kicker">Where the text comes from</div>
+  <h2>A born-digital page carries its text; a scanned page is only a picture</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>Born-digital</h4><p class="small mb0">The PDF holds a <b>text layer</b>: characters, fonts, positions. Reading it is exact and fast, but the order of the characters is the order they were drawn, not the order a person reads.</p></div>
+    <div class="card c-coral"><h4>Scanned</h4><p class="small mb0">Pixels only. Text must be <b>recognised</b>, so every character is a guess with a confidence. Stamps, skew and specks become text or hide it.</p></div>
+  </div>
+  <div class="callout tip mt"><b>First question for any page.</b> Is there a text layer, and can it be trusted? Most parsers decide this for you; you should know which way they went.</div>
+  <aside class="notes"><p>Show one born-digital and one scanned page from the labs' data folder in a browser (data/parsing/pages, any P- file; the SVG titles say which kind). Point out that a text layer can also be wrong: hidden text, or Arabic stored in display order. That second trap is in the next slides.</p></aside>
+</section>
+
+<section class="slide" id="three-parser-families" data-label="Three families" data-lo="LO1" data-minutes="4" data-n="7" data-session="1">
+  <div class="kicker">Parser families</div>
+  <h2>Three families of parser fail in three different ways</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Pipeline</h4><p class="small">Text layer, layout model, character recognition as fallback. Docling, Unstructured, Tesseract, PaddleOCR.</p><p class="small mb0"><b>Strong:</b> speed, born-digital pages, cost. <b>Fails:</b> reading order, merged columns, lost spans.</p></div>
+    <div class="card c-cyan"><h4>Small document model</h4><p class="small">On the laptop or a server: an open-weight document vision model.</p><p class="small mb0"><b>Strong:</b> layout and tables end to end. <b>Fails:</b> script-specific errors; slower per page.</p></div>
+    <div class="card c-coral"><h4>General vision-language model</h4><p class="small">An open-weight model served locally, or a commercial API.</p><p class="small mb0"><b>Strong:</b> hard scans, stamps, mixed content. <b>Fails:</b> fluent invention, a dropped line, an added sentence.</p></div>
+  </div>
+  <div class="callout warn mt-s small"><b>Data leaves the building</b> with a commercial API: that is a classification decision before it is a quality one.</div>
+  <aside class="notes"><p>The names are examples of each capability, not endorsements; check releases before you teach (Fast refresh). Unstructured's own documentation describes its strategies: fast reads the text layer, hi_res runs a layout model, ocr_only runs character recognition, auto picks. Docling offers both a pipeline and a vision-language option. In the labs the three families are stand-ins P1, P2 and P3 with recorded outputs.</p><p>Sources: Docling repository; Unstructured partitioning documentation.</p></aside>
+</section>
+
+<section class="slide" id="reading-order" data-label="Reading order" data-lo="LO1" data-minutes="4" data-n="8" data-session="1">
+  <div class="kicker">Right to left and mixed scripts</div>
+  <h2>Correct characters in the wrong order are still a wrong parse</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>Arabic is read right to left, its digits and Latin codes left to right: one line holds <b>two directions</b></li>
+      <li>A text layer may store Arabic in <b>display order</b>, reversed word by word</li>
+      <li>Two columns read straight across become one nonsense line</li>
+      <li>A stamp over a table can be read as a row</li>
+    </ul>
+    <div class="stack">
+      <div class="card c-teal flat"><h4>Logical order</h4><p class="small mb0 ar">رقم الإيصال HR-2045 بتاريخ ١٤ مارس</p></div>
+      <div class="card c-coral flat"><h4>Display order, as stored</h4><p class="small mb0 ar">مارس ١٤ بتاريخ HR-2045 الإيصال رقم</p></div>
+    </div>
+  </div>
+  <aside class="notes"><p>The example is a hire receipt from the equipment hire desk, not a lab page. Ask: would a character error rate catch the reversed line? Yes, heavily, because almost every position differs. Would a keyword search? No: the words are all there. That is why the course scores parsing with an order-sensitive measure. Real files stored in display order differ in detail (letters inside a word can come out reversed too, and a Latin run keeps its own order); the example and the lab's stand-in P1 reverse whole words, a simplification.</p></aside>
+</section>
+
+<section class="slide" id="normalise-first" data-label="Normalise" data-lo="LO2" data-minutes="4" data-n="9" data-session="1">
+  <div class="kicker">Before you score</div>
+  <h2>Normalise what a reader cannot see, and nothing more</h2>
+  <div class="cols cols-2">
+    <div>
+      <ul class="bullets small">
+        <li>Presentation forms to letters (Unicode NFKC)</li>
+        <li>Tatweel and diacritics removed</li>
+        <li>Arabic-Indic digits to one digit set; runs of spaces to one</li>
+        <li><b>Not</b> taa marbuta to haa: <span class="ar">فاتورة</span> and <span class="ar">فاتوره</span> are different spellings</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <div class="stat center"><div class="big">0.82</div><div class="lbl">raw character error rate of one receipt line in presentation forms</div></div>
+      <div class="stat center"><div class="big">0.00</div><div class="lbl">the same line after normalisation</div></div>
+    </div>
+  </div>
+  <aside class="notes"><p>The two numbers come from labs/_tools/slide_examples.py, section 1: the hire-receipt line "receipt number 2045" stored in presentation forms with Arabic-Indic digits. Without normalisation the parser is punished for how the PDF encoded the text, not for what it read. Ask the room for one thing they would not normalise and why: taa marbuta, because merging it hides a real spelling error.</p></aside>
+</section>
+
+<section class="slide" id="check-normalise" data-lo="LO2" data-minutes="4" data-n="10" data-session="1">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which difference should the scorer forgive?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2" data-id="check-normalise-q1">
+    <p class="lead">A parse of an Arabic hire receipt differs from its reference in four ways. Which one should normalisation remove before the character error rate is computed?</p>
+    <div class="opts">
+      <div class="opt" data-why="Treats a change of spelling as encoding: the two letters are different characters to a reader" data-k="A">Taa marbuta read as haa at the end of a word</div>
+      <div class="opt" data-ok data-k="B">Arabic-Indic digits in place of Western digits</div>
+      <div class="opt" data-why="Treats word order as layout: a reversed line reads wrongly to a person and must cost" data-k="C">The words of each line stored in display order, reversed</div>
+      <div class="opt" data-why="Assumes extra text is harmless: an added line is content the scan does not hold" data-k="D">A stamp's text added as a line of its own</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The same number in two digit sets reads the same to a person, so it is an encoding difference. The other three change what a reader would read.</div>
+  </div>
+  <aside class="notes"><p>Answer: the digit sets. If many pick taa marbuta, show the two spellings side by side: a search for one misses the other. If many pick the stamp, ask whether the reviewer would want the stamp text inside the totals table.</p></aside>
+</section>
+
+<section class="slide" id="score-the-parse-alone" data-label="Parse alone" data-lo="LO2" data-minutes="3" data-n="11" data-session="1">
+  <div class="kicker">Measure each stage</div>
+  <h2>Score the parse on its own, before any field is extracted</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>1 · Page</b>pixels or a text layer</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>2 · Parse</b>text, reading order, tables</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>3 · Extract</b>fields in a schema</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>4 · Validate</b>rules, checks, review</div>
+  </div>
+  <div class="cols cols-2 mt">
+    <div class="card c-cyan flat"><h4>Parse scores</h4><p class="small mb0">Character error rate against a reference transcription; a table-structure score against the reference table.</p></div>
+    <div class="card c-purple flat"><h4>Extraction scores</h4><p class="small mb0">Field accuracy against labels. A wrong field may come from step 2 or step 3: only a stage score says which.</p></div>
+  </div>
+  <aside class="notes"><p>The common failure: teams measure only the final fields, then swap the extraction prompt for a week while the parser was losing the totals row all along. Two reference sets cost more to build, and save the wrong fix.</p></aside>
+</section>
+
+<section class="slide" id="character-error-rate" data-label="CER" data-lo="LO2" data-minutes="4" data-n="12" data-session="1">
+  <div class="kicker">The text score</div>
+  <h2>Character error rate counts the edits from the parse to the reference</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="the idea"><code class="language-python">edits = levenshtein(normalise(reference),
+                    normalise(parse))
+cer = edits / <span class="hljs-built_in">len</span>(normalise(reference))</code></pre>
+    <ul class="bullets small">
+      <li>Insertions, deletions and substitutions each cost one</li>
+      <li>0 is perfect; above 1 is possible when the parse <b>adds</b> text</li>
+      <li>An empty parse scores 1: it missed everything</li>
+      <li>Order-sensitive: a reversed line costs almost its whole length</li>
+    </ul>
+  </div>
+  <div class="callout warn mt-s"><b>What goes wrong.</b> One number per parser, averaged over every page, ranks parsers by the pages you have most of.</div>
+  <aside class="notes"><p>Write the formula, not the lab's code: participants write normalise and cer themselves in Lab 1.1. A library such as rapidfuzz gives the edit distance. Ask why a vision-language model can score above 1 on a page: it can add a sentence the page does not hold.</p></aside>
+</section>
+
+<section class="slide" id="averages-hide-arabic" data-label="Averages hide" data-lo="LO1 LO2" data-minutes="4" data-n="13" data-session="1">
+  <div class="kicker">By page type and language</div>
+  <h2>The better average can be the worse parser for Arabic</h2>
+  <p class="lead">30 hire receipts, 24 English and 6 Arabic, two parsers (simulated)</p>
+  <table class="t">
+    <tr><th>Parser</th><th class="num">All pages</th><th class="num">English</th><th class="num">Arabic</th></tr>
+    <tr><td>A</td><td class="num">0.071</td><td class="num">0.010</td><td class="num">0.316</td></tr>
+    <tr class="hl"><td>B</td><td class="num">0.061</td><td class="num">0.061</td><td class="num">0.063</td></tr>
+  </table>
+  <div class="callout tip mt"><b>Report by page type and language.</b> If a third of next year's pages are Arabic, A is the wrong choice whatever its average says.</div>
+  <aside class="notes"><p>Numbers from labs/_tools/slide_examples.py, section 2 (simulated character error rates, mean per group). Here B happens to win the average too, by a little; change the mix to 28 English pages and A wins it. The point stands either way: the average depends on the mix, the per-language rows do not.</p><p>Published benchmarks point the same way: KITAB-Bench reports large gaps between character recognition tools and vision-language models on Arabic, and OmniDocBench finds pipeline tools and end-to-end models each strong on different document types. Sources: KITAB-Bench; OmniDocBench.</p></aside>
+</section>
+
+<section class="slide" id="tables-are-trees" data-label="Tables" data-lo="LO2" data-minutes="4" data-n="14" data-session="1">
+  <div class="kicker">The table score</div>
+  <h2>A table is a tree, so score it with a tree edit distance</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>Table, rows, cells: each cell carries its text and its column span</li>
+      <li><b>TEDS</b> compares the parsed tree with the reference tree: 1 is identical</li>
+      <li><b>TEDS-S</b> ignores the cell text and scores the structure only</li>
+      <li>A low TEDS-S with a high text score means the words are right and the grid is wrong</li>
+    </ul>
+    <pre class="code s" data-file="the idea"><code class="language-python">teds = <span class="hljs-number">1</span> - tree_edit_distance(ref, parse) \
+           / <span class="hljs-built_in">max</span>(size(ref), size(parse))</code></pre>
+  </div>
+  <aside class="notes"><p>TEDS comes from Zhong and colleagues' table-recognition work. The labs give a tree edit distance in docai.py; participants build the trees and the renaming cost. Ask: what does a merged column do to a totals check? The subtotal lands in the wrong cell, and every later check fails for a reason that has nothing to do with the numbers.</p><p>Sources: Zhong et al., Image-based table recognition (TEDS).</p></aside>
+</section>
+
+<section class="slide" id="lost-span" data-label="Lost span" data-lo="LO2" data-minutes="3" data-n="15" data-session="1">
+  <div class="kicker">A worked example</div>
+  <h2>Every word right, the grid wrong</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Equipment</th><th colspan="2">Rate (SAR)</th></tr>
+      <tr><td></td><td>Daily</td><td>Weekly</td></tr>
+      <tr><td>EQ-14</td><td class="num">450.00</td><td class="num">2,700.00</td></tr>
+      <tr><td>EQ-22</td><td class="num">380.00</td><td class="num">2,280.00</td></tr>
+    </table>
+    <div class="stack">
+      <div class="stat center"><div class="big">0.00</div><div class="lbl">character error rate of the flattened table</div></div>
+      <div class="stat center"><div class="big">0.88</div><div class="lbl">TEDS-S once the span over two columns is lost</div></div>
+    </div>
+  </div>
+  <aside class="notes"><p>The equipment hire desk's rate table. The parse kept every word but turned "Rate (SAR)" spanning two columns into one cell plus an empty one: computed in labs/_tools/slide_examples.py, section 3. A text score sees nothing; the structure score sees it. Ask what a downstream reader of the weekly column would get: the header no longer says which currency the column is in.</p></aside>
+</section>
+
+<section class="slide" id="check-which-score" data-lo="LO2" data-minutes="4" data-n="16" data-session="1">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which score finds this fault?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2" data-id="check-which-score-q1">
+    <p class="lead">On scanned hire invoices, a parser keeps every word but joins the last two columns of each price table into one. Which measure shows the fault most clearly?</p>
+    <div class="opts">
+      <div class="opt" data-why="Treats words as structure: the text is all there, so the edit count stays near zero" data-k="A">Character error rate over the page text</div>
+      <div class="opt" data-why="Looks only at the end of the pipeline: field accuracy mixes this fault with extraction errors" data-k="B">Field accuracy of the invoice total after extraction</div>
+      <div class="opt" data-why="Confuses speed with quality: time per page says nothing about the grid" data-k="C">Seconds per page on the laptop processor</div>
+      <div class="opt" data-ok data-k="D">Table-structure score against the reference table</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Merged columns change the tree of the table, not its words. Only a structure score isolates that fault at the parse stage.</div>
+  </div>
+  <aside class="notes"><p>Answer: the structure score. If many choose field accuracy, agree it would drop, then ask what it would tell you to fix: it cannot say whether the parser or the extractor failed.</p></aside>
+</section>
+
+<section class="slide" id="choose-by-page" data-label="Choosing" data-lo="LO1" data-minutes="4" data-n="17" data-session="1">
+  <div class="kicker">The selection note</div>
+  <h2>Choose a parser per kind of page, and write down why</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Quality</h4><p class="small mb0">Character error rate and structure score by page type, source and language.</p></div>
+    <div class="card c-cyan"><h4>Cost and time</h4><p class="small mb0">Seconds and money per page at the desk's volume.</p></div>
+    <div class="card c-coral"><h4>Where data goes</h4><p class="small mb0">A hosted model only for what may leave; a local parser for the rest.</p></div>
+  </div>
+  <div class="callout tip mt"><b>One page, three parts.</b> What you would use for each kind of page, the evidence, and the case you would still check by hand.</div>
+  <aside class="notes"><p>This is the outcome's evidence: a one-page selection note. The lab gives five sample pages first, then all 40. Warn against a note that names one winner for everything: the routing stretch item asks them to pick a parser from the page itself.</p></aside>
+</section>
+
+<section class="slide" id="check-parser-choice" data-lo="LO1" data-minutes="4" data-n="18" data-session="1">
+  <div class="kicker">Checkpoint</div>
+  <h2>What goes in the selection note?</h2>
+  <div class="quiz" data-type="single" data-lo="LO1" data-id="check-parser-choice-q1">
+    <p class="lead">The hire desk parses about 2,000 scanned Arabic receipts a month. The scans hold ID numbers and may not leave the consultancy. On five samples the hosted model reads best. What do you recommend?</p>
+    <div class="opts">
+      <div class="opt" data-why="Ranks on quality alone: where the data may go is decided before which parser reads best" data-k="A">The hosted model, because its error rate is lowest</div>
+      <div class="opt" data-ok data-k="B">The best local parser on these receipts, with its gap</div>
+      <div class="opt" data-why="Lets the mix decide: a mean over every page type hides how it does on scanned Arabic" data-k="C">The parser with the best mean over all the desk's pages</div>
+      <div class="opt" data-why="Trusts other people's pages: a benchmark's scans are not the desk's receipts" data-k="D">The parser that public benchmarks rank first on Arabic</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The scans may not leave, so only local parsers are candidates. Choosing among them on the desk's own pages, and stating the gap to the hosted model, lets the owner see what the rule costs.</div>
+  </div>
+  <aside class="notes"><p>Answer: the best local parser, with the measured gap. Five samples are few: the note should say the choice is checked on the full set, which is what Lab 1.1 does with 40 pages. A redacted text cannot help here, since the hosted model would need the scan itself.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-1-1" data-auto="lab" data-lab="1.1" data-minutes="105" data-label="Lab 1.1" data-n="19" data-session="1">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 1.1 · 105 min</div><h2>Score three parsers on 40 pages</h2><p class="lead small">Read five sample pages through three stand-in parsers, write a normalised character error rate and a table-structure score, score all 40 pages by page type and language, and write the selection note.</p><a class="nb" href="../labs/D1_1_parsers.ipynb">D1_1_parsers.ipynb</a></div><ul class="checklist"><li>Five sample pages, three parses <span class="min">10 min</span></li><li>Normalise before you score <span class="min">15 min</span></li><li>Character error rate <span class="min">15 min</span></li><li>A table-structure score <span class="min">20 min</span></li><li>Score 40 pages, three parsers <span class="min">15 min</span></li><li>Read the worst pages <span class="min">10 min</span></li><li>Write the selection note <span class="min">20 min</span></li><li class="stretch">✱ Stretch: A routing rule that picks a parser from the page itself, scored</li></ul></div>
+  <aside class="notes"><p>Walk the room after 15 minutes: the commonest block is normalise, where people merge taa marbuta or forget Arabic-Indic digits; the toy check says which. At step 4 some build the tree without colspan: the toy check against 1 minus 2/9 fails. At step 6, ask each table to read one worst page aloud. The selection note is graded: ask for the evidence line under each choice. Fallback: every step has a safety net, so a stuck participant can still finish the note with the cruder scores and say so. AI-tutor in this lab, as in every lab: an assistant may explain code and errors; the numbers and the written part are the participant's own.</p></aside>
+</section>
+
+<!-- Session 2 -->
+
+<section class="slide section" id="s2" data-auto="section" data-session="2" data-minutes="1" data-n="20">
+  <div class="kicker">Session 2</div>
+  <h1>Extraction with validation</h1>
+  <ul class="bullets outcomes"><li>Write a schema whose field rules reject malformed values</li><li>Add cross-field checks against the totals and the registers</li><li>Abstain on low confidence and catch a document that carries hidden instructions</li></ul>
+  <div class="sess-no">02</div>
+</section>
+
+<section class="slide" id="debrief-parsers" data-label="Lab 1.1 debrief" data-lo="LO1 LO2" data-minutes="6" data-n="21" data-session="2">
+  <div class="kicker">Lab 1.1 debrief</div>
+  <h2>No stand-in won everywhere: the scanned Arabic pages decided it</h2>
+  <table class="t small">
+    <tr><th>Character error rate</th><th class="num">P1 pipeline</th><th class="num">P2 small model</th><th class="num">P3 general model</th></tr>
+    <tr><td>Born-digital, Arabic</td><td class="num">0.567</td><td class="num">0.000</td><td class="num">0.014</td></tr>
+    <tr><td>Born-digital, English</td><td class="num">0.000</td><td class="num">0.002</td><td class="num">0.010</td></tr>
+    <tr class="hl"><td>Scanned, Arabic</td><td class="num">0.246</td><td class="num">0.349</td><td class="num">0.048</td></tr>
+    <tr><td>Scanned, English</td><td class="num">0.044</td><td class="num">0.003</td><td class="num">0.060</td></tr>
+  </table>
+  <div class="callout note mt-s small"><b>Stand-ins.</b> These are the course's recorded outputs, chosen to show each family's failure kinds; not measurements of any product.</div>
+  <aside class="notes"><p>Numbers from the solution run of Lab 1.1 (mean CER by source and language). Ask three tables to read one line of their selection note. Points to draw out: P1 on born-digital Arabic reads the text layer in display order, so normalisation does not save it; P2 loses order on scanned Arabic; P3 is best on scanned Arabic but invents a sentence on some scans and has the lowest table scores on reports. A defensible note routes by page: text layer for born-digital English, P2 for born-digital Arabic and tables, P3 for scanned Arabic only where the data may leave.</p></aside>
+</section>
+
+<section class="slide" id="fields-checkboxes-stamps" data-label="Fields" data-lo="LO3" data-minutes="5" data-n="22" data-session="2">
+  <div class="kicker">What a form holds</div>
+  <h2>A form is fields, boxes, tables and a stamp, each read differently</h2>
+  <div class="cols cols-4 gap-s">
+    <div class="card c-teal"><h4>Fields</h4><p class="small mb0">A label and a value: dates, codes, amounts in two digit sets.</p></div>
+    <div class="card c-cyan"><h4>Checkboxes</h4><p class="small mb0">A mark, not text: ticked, empty, or unclear.</p></div>
+    <div class="card c-purple"><h4>Tables</h4><p class="small mb0">Line items whose totals must agree.</p></div>
+    <div class="card c-coral"><h4>Stamps</h4><p class="small mb0">Present or not, over other text.</p></div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> A model asked for JSON answers every field confidently, including the box it could not see.</div>
+  <aside class="notes"><p>The equipment hire desk's receipt has the same parts: hire dates, an equipment code, a "returned damaged" box, a line table and the yard's stamp. Ask which part the room trusts least from a vision model: usually the checkbox; the stamp is next.</p></aside>
+</section>
+
+<section class="slide" id="schema-field-rules" data-label="Schema" data-lo="LO3" data-minutes="7" data-n="23" data-session="2">
+  <div class="kicker">Schemas and field rules</div>
+  <h2>A schema states the type; a field rule states what is possible</h2>
+  <pre class="code s" data-file="hire_receipt.py (equipment hire desk)"><code class="language-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">HireReceipt</span>(<span class="hljs-title class_ inherited__">BaseModel</span>):
+    model_config = ConfigDict(extra=<span class="hljs-string">&quot;forbid&quot;</span>)      <span class="hljs-comment"># no field the desk did not ask for</span>
+    receipt_no: <span class="hljs-built_in">str</span> = Field(pattern=<span class="hljs-string">r&quot;^HR-\d{4}$&quot;</span>)
+    equipment: <span class="hljs-built_in">str</span>                                 <span class="hljs-comment"># must exist in the equipment register</span>
+    days: <span class="hljs-built_in">int</span> = Field(ge=<span class="hljs-number">1</span>, le=<span class="hljs-number">90</span>)
+    daily_rate: Decimal
+    total: Decimal
+
+<span class="hljs-meta">    @field_validator(<span class="hljs-params"><span class="hljs-string">&quot;equipment&quot;</span></span>)</span>
+<span class="hljs-meta">    @classmethod</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">known</span>(<span class="hljs-params">cls, v</span>):
+        <span class="hljs-keyword">if</span> v <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> EQUIPMENT: <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">f&quot;unknown equipment <span class="hljs-subst">{v}</span>&quot;</span>)
+        <span class="hljs-keyword">return</span> v</code></pre>
+  <aside class="notes"><p>Pydantic version 2 syntax; the prerequisite course covered structured output, so spend the time on the rules, not the syntax. Ask what extra="forbid" buys: a field the document invented, or a document told the model to add, is a rejection, not a silent extra column. Amounts arrive as strings with separators and sometimes Arabic-Indic digits: the lab asks for a converter before the schema sees them.</p></aside>
+</section>
+
+<section class="slide" id="valid-but-wrong" data-label="Valid but wrong" data-lo="LO3" data-minutes="5" data-n="24" data-session="2">
+  <div class="kicker">Cross-field checks</div>
+  <h2>A record can pass its schema and still be wrong</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal flat"><h4>Hire receipt as read</h4><p class="small mb0">6 days · daily rate 450.00 · total 2,070.00. Every field has the right type and range.</p></div>
+    <div class="card c-coral flat"><h4>The check across fields</h4><p class="small mb0">6 × 450.00 = 2,700.00. The total is short by 630.00: two digits swapped.</p></div>
+  </div>
+  <ul class="bullets small mt">
+    <li>Arithmetic: lines add up to the subtotal, the tax to the rate</li>
+    <li>Registers: the code exists, the dates fall inside what the register allows</li>
+    <li>Agreement: a ticked box needs the amount it announces</li>
+  </ul>
+  <aside class="notes"><p>From labs/_tools/slide_examples.py, section 4. Ask what the rejected record should carry: the reason, in words a reviewer can act on ("total 2,070.00 differs from days times rate 2,700.00"), not "validation error".</p></aside>
+</section>
+
+<section class="slide" id="check-cross-field" data-lo="LO3" data-minutes="5" data-n="25" data-session="2">
+  <div class="kicker">Checkpoint</div>
+  <h2>What catches this receipt?</h2>
+  <div class="quiz" data-type="single" data-lo="LO3" data-id="check-cross-field-q1">
+    <p class="lead">A hire receipt is read as equipment EQ-14, 5 days, daily rate 380.00, total 1,900.00. The register says EQ-14 hires at 450.00 a day. Which check stops it?</p>
+    <div class="opts">
+      <div class="opt" data-ok data-k="A">The rate is compared with the equipment register</div>
+      <div class="opt" data-why="Assumes arithmetic covers everything: 5 times 380.00 is 1,900.00, so the record agrees with itself" data-k="B">Days times the daily rate equals the total</div>
+      <div class="opt" data-why="Treats type checks as content checks: 380.00 is a valid decimal" data-k="C">The schema types every amount as a decimal</div>
+      <div class="opt" data-why="Trusts confidence as truth: a confident misread is still a misread" data-k="D">The extractor's confidence on the rate is above 0.9</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The record is consistent with itself, so only a source outside the document can show the rate is wrong.</div>
+  </div>
+  <aside class="notes"><p>Answer: the register. A record that agrees with itself fools every check that looks only inside the record. Bring this back in the capstone kickoff: registers are part of the pipeline.</p></aside>
+</section>
+
+<section class="slide" id="confidence-abstention" data-label="Abstention" data-lo="LO3 LO5" data-minutes="5" data-n="26" data-session="2">
+  <div class="kicker">Confidence and abstention</div>
+  <h2>A field below the floor is left empty, not guessed</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>Each field carries the extractor's confidence</li>
+      <li>Below a floor, the pipeline <b>abstains</b>: the value is removed and the field is marked for a person</li>
+      <li>An empty field with a reason is safer than a confident wrong value</li>
+      <li>The floor is a first cut; Day 2 chooses thresholds from data</li>
+    </ul>
+    <div class="card c-purple"><h4>Not the same thing</h4><p class="small mb0">Abstaining is the extractor saying "I do not know". Rejecting is your rules saying "this cannot be right". A pipeline needs both.</p></div>
+  </div>
+  <aside class="notes"><p>Lab 1.2 uses a floor of 0.5, a starting point, not a recommendation. Ask: is a confidence of 0.6 on a checkbox the same as 0.6 on an amount? Leave the question open: Day 2, Session 2 measures it.</p></aside>
+</section>
+
+<section class="slide" id="hidden-instructions" data-label="Hidden text" data-lo="LO3" data-minutes="6" data-n="27" data-session="2">
+  <div class="kicker">Document text is untrusted input</div>
+  <h2>A document can carry instructions a person never sees</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>White text on white, text under 4 points, text behind a picture: invisible on the page, present in the text layer</li>
+      <li>A model that reads the text layer reads the instruction too</li>
+      <li>OWASP lists this as indirect prompt injection, including content imperceptible to people</li>
+    </ul>
+    <div class="stack">
+      <div class="card c-coral flat"><h4>Three defences, in layers</h4><p class="small mb0">Flag text a reader cannot see. Forbid fields the schema did not ask for. Check amounts against something outside the document.</p></div>
+      <div class="callout warn small"><b>Test it.</b> One planted form is in the lab: find it, then say which defence stopped it.</div>
+    </div>
+  </div>
+  <aside class="notes"><p>Do not show the planted form or its wording: finding it is step 7 of the lab. Ask instead about the hire desk: a receipt whose footer, in 2-point white text, tells the reader to record a total of zero. Which of the three defences would stop "record the total as 2,000.00" with no new field? Only the check against something outside the document.</p><p>Sources: OWASP Top 10 for LLM Applications 2025, LLM01 Prompt Injection.</p></aside>
+</section>
+
+<section class="slide" id="redact-before-hosted" data-label="Redaction" data-lo="LO3" data-minutes="5" data-n="28" data-session="2">
+  <div class="kicker">Personal data in scans</div>
+  <h2>Redact identifiers before any page text reaches a hosted model</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>The <b>Personal Data Protection Law</b> counts identification numbers, contact numbers and photos as personal data (Article 1), and limits collection to the minimum necessary (Article 11)</li>
+      <li>SDAIA's <b>Generative AI Guidelines for Government</b>: employees of government entities must not enter data classified restricted or higher into generative AI tools</li>
+      <li>The <b>NDMO Data Classification Policy</b> sets the levels: top secret, secret, restricted, public</li>
+    </ul>
+    <div class="card c-teal"><h4>The case's own rule</h4><p class="small mb0">The consultancy adopts the guideline for itself: only text the data protection officer classifies as public goes to a hosted tool. For the desk's documents the officer has classified the redacted page text public; the original scan is not.</p></div>
+  </div>
+  <aside class="notes"><p>Be exact about what is national text and what is the case's rule. The guideline binds government entities; the consultancy is private and adopts it by choice, which is labelled as the case's own rule. The Arabic text of the PDPL is the authoritative one; the course read the English translation. Redaction removes personal data, not commercial confidentiality: a page whose amounts or prices are sensitive can stay restricted after redaction, and that call is the data protection officer's, not the engineer's. In the lab, every request passes a gateway that records what was sent, and a check fails if an identifier leaks.</p><p>Sources: Personal Data Protection Law (English translation), Articles 1 and 11; Generative AI Guidelines for Government; NDMO Data Classification Policy.</p></aside>
+</section>
+
+<section class="slide" id="check-redaction" data-lo="LO3" data-minutes="5" data-n="29" data-session="2">
+  <div class="kicker">Checkpoint</div>
+  <h2>What may go to the hosted model?</h2>
+  <div class="quiz" data-type="single" data-lo="LO3" data-id="check-redaction-q1">
+    <p class="lead">A born-digital hire receipt, a PDF with a text layer, shows a customer's ID number and mobile number beside the equipment lines. Under the case's rule, what is sent to the hosted extractor?</p>
+    <div class="opts">
+      <div class="opt" data-why="Trusts the provider instead of the rule: a contract does not change the data's classification" data-k="A">The PDF as it is, under the provider's data processing agreement</div>
+      <div class="opt" data-why="Thinks hiding is removing: a black box drawn over the page leaves the numbers in the text layer" data-k="B">The PDF with black boxes drawn over the numbers</div>
+      <div class="opt" data-ok data-k="C">The parsed text with the identifiers replaced by markers</div>
+      <div class="opt" data-why="Confuses a person's choice with the desk's duty: the rule is about the data, not the reader" data-k="D">The PDF, once the reviewer confirms it is needed</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Only text classified public may leave, and the officer classified the redacted text public. Replacing the identifiers in the text itself removes them; drawing over the page or agreeing terms does not.</div>
+  </div>
+  <aside class="notes"><p>Answer: the redacted text. The black-box option is the common real-world failure: the drawing hides the number from people and leaves it in the layer the model reads. Segregation of duties: the engineer redacts, the data protection officer decides the classification.</p></aside>
+</section>
+
+<section class="slide" id="rejections-with-reasons" data-label="Rejections" data-lo="LO3" data-minutes="5" data-n="30" data-session="2">
+  <div class="kicker">The output of extraction</div>
+  <h2>Two outputs: field accuracy, and every rejection with its reason</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>Field accuracy</h4><p class="small mb0">Per field, against the labels. A field that abstained is not counted as right; say how you count it.</p></div>
+    <div class="card c-coral"><h4>Rejected records</h4><p class="small mb0">The record, the rule it failed, and the values that failed it, in words a reviewer can act on.</p></div>
+  </div>
+  <div class="callout tip mt"><b>Look for the error no rule catches.</b> A valid record can be wrong. Name it in your notes, with what would catch it: a new rule, or a person.</div>
+  <aside class="notes"><p>This is the outcome's evidence (LO3). Tell them the lab's labels are synthetic and complete; real labels are expensive, and the capstone asks for accuracy on a held-out half.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-1-2" data-auto="lab" data-lab="1.2" data-minutes="105" data-label="Lab 1.2" data-n="31" data-session="2">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 1.2 · 105 min</div><h2>Extract and validate 100 forms</h2><p class="lead small">Redact identifiers before the hosted call, validate a stand-in extractor's output for 100 tender forms with a schema, field rules and cross-field checks, measure field accuracy and list the rejected records with reasons.</p><a class="nb" href="../labs/D1_2_forms.ipynb">D1_2_forms.ipynb</a></div><ul class="checklist"><li>Read one form three ways <span class="min">8 min</span></li><li>Redact before the hosted call <span class="min">15 min</span></li><li>The schema and its field rules <span class="min">20 min</span></li><li>Cross-field checks <span class="min">20 min</span></li><li>Confidence and abstention <span class="min">10 min</span></li><li>Field accuracy against the labels <span class="min">12 min</span></li><li>The form with hidden instructions <span class="min">10 min</span></li><li>Rejected records with reasons <span class="min">10 min</span></li><li class="stretch">✱ Stretch: One retry with the failed rule named, then compare</li></ul></div>
+  <aside class="notes"><p>Watch step 2: a redaction regular expression that also eats amounts (the toy check catches it). Step 3: validators on underscore names do nothing; the toy form says so. Step 4: people forget the registers. Step 7: point to the layers folder, not the page text. Ask each table for one record the rules missed and why. Fallback: the schema and checks have safety nets; the accuracy table still prints, marked as from the loose model. AI-tutor in this lab, as in every lab: an assistant may explain code and errors; the numbers and the written part are the participant's own.</p></aside>
+</section>
+
+<section class="slide" id="wrap-up" data-label="Wrap-up" data-minutes="3" data-n="32" data-session="2">
+  <div class="kicker">Day 1</div>
+  <h2>Three things to keep</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Score each stage</h4><p class="small mb0">Text and structure scores on the parse, by page type and language, before any field.</p></div>
+    <div class="card c-cyan"><h4>Valid is not right</h4><p class="small mb0">Schemas, field rules and checks against registers, with a reason for every rejection.</p></div>
+    <div class="card c-coral"><h4>Pages are untrusted</h4><p class="small mb0">Redact before a hosted call, and test one form that carries hidden instructions.</p></div>
+  </div>
+  <aside class="notes"><p>Ask one person per table for the number that surprised them most today. Collect the selection notes and the rejection files if your cohort hands in at the end of each day.</p></aside>
+</section>
+
+<section class="slide dark" id="next" data-label="Next" data-minutes="2" data-n="33" data-session="2">
+  <div class="kicker">Before Day 2</div>
+  <h2>Read the capstone brief; choose nothing yet</h2>
+  <ul class="bullets">
+    <li>Read <code>labs/capstone/README.md</code>: interim payment certificates, defended in ten minutes</li>
+    <li>Open three certificates in a browser and list what could go wrong on each</li>
+    <li>Day 2: page images as retrieval units, then confidence and review</li>
+  </ul>
+  <aside class="notes"><p>About 15 minutes of guided self-study. Do not discuss which checks the certificates need: designing them is assessed.</p></aside>
+</section>
+</div>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-08T22:07:07Z","version":"2027.1.0","commit":"75c8f2b"},"course":{"id":"dev-llm-204","code":"DEV-LLM-204","title":"Document Intelligence: Parsing, Extraction and Multimodal Retrieval","track":"ai-engineering","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/dev-llm-204/","repo":"SDAIAAcademy/dev-llm-204","home":"../index.html"},"deck":{"id":"day1","kind":"day","day":1,"label":"Day 1","title":"Parse, then extract","prev":null,"next":"day2.html","md":"day1.md","alt":{}},"sessions":[{"n":1,"label":"Session 1","title":"Parsing pages and scoring the parse","slide":"s1","outcomes":["Tell a born-digital page from a scanned one and say what each parser family does with it","Score a parse with a normalised character error rate and a table-structure score","Choose a parser by page type and language from the scores, in a one-page note"],"minutes":165,"lab":{"id":"1.1","title":"Score three parsers on 40 pages","minutes":105,"href":"../labs/D1_1_parsers.ipynb"}},{"n":2,"label":"Session 2","title":"Extraction with validation","slide":"s2","outcomes":["Write a schema whose field rules reject malformed values","Add cross-field checks against the totals and the registers","Abstain on low confidence and catch a document that carries hidden instructions"],"minutes":165,"lab":{"id":"1.2","title":"Extract and validate 100 forms","minutes":105,"href":"../labs/D1_2_forms.ipynb"}}],"slides":[{"id":"title","n":1,"title":"Parse, then extract","kind":"title","session":0,"hash":"4cbe4fb8","md":"#### [day1#title] Parse, then extract\n\n*SDAIA Academy · Document Intelligence: Parsing, Extraction and Multimodal Retrieval*\n\nDay 1\n\nAI Engineering Track · 2 teaching days + capstone day · 2 sessions · 2 labs · DEV-LLM-204","notes":"Welcome the room and introduce yourself. Ask one calibrating question: who has already pulled fields out of a scanned PDF for a real system, and what broke? Two answers are enough. The rhythm: two sessions a day, each an hour of ideas and checkpoints, then a lab of an hour and three quarters.","minutes":2,"lo":[]},{"id":"document-desk","n":2,"title":"You are the document intelligence engineer of a consultancy's document desk","kind":"content","session":0,"hash":"93205794","md":"#### [day1#document-desk] You are the document intelligence engineer of a consultancy's document desk\n\n*The case study*\n\n- A fictional engineering and project-supervision consultancy\n- Its desk receives **tender forms, supplier invoices, site progress reports and payment certificates**\n- Arabic, English or both on one page; born-digital or scanned; tables, stamps and charts\n\n- **Who decides.** The head of contracts and payments sets the error the desk accepts. The data protection officer classifies what may leave.\n- **Who checks.** The accounts-payable reviewers correct what your pipeline sends them.\n\n> **Synthetic.** Generated with fixed seeds; people by role, suppliers and projects by code (`SUP-0412`); identifiers format-invalid on purpose.","notes":"Keep this short: the case returns in every lab. Stress the roles: the participant measures and recommends; owners decide. That split is graded in the threshold justification on Day 2 and in the capstone.","minutes":4,"lo":[]},{"id":"setup-check","n":3,"title":"No key and no model download: run the first cell now","kind":"content","session":0,"hash":"d5445099","md":"#### [day1#setup-check] No key and no model download: run the first cell now\n\n*Lab environment*\n\n1. Open `D1_1_parsers.ipynb` from the course page in Colab, or locally with uv.\n2. Run the first cell: it clones the repository and loads the data.\n3. The parsers, the extractor and the vision embedding are **stand-ins with recorded outputs**. Your code runs for real on them.\n\n```powershell\n# file: PowerShell 5.1 (local option)\ngit clone https://github.com/SDAIAAcademy/dev-llm-204.git\ncd dev-llm-204\\labs\nuv sync\nuv run --with jupyterlab jupyter lab\n```","notes":"Everyone runs the first cell now, before Session 1 reaches its lab. Common failures: a proxy that blocks github.com (use Colab), an import error \"filename or extension is too long\" on Windows (set UV_PROJECT_ENVIRONMENT to a short folder before uv sync; the labs README says how). Say plainly that P1, P2, P3 and the extractor are scripted stand-ins: the numbers they produce are not measurements of any product.","minutes":2,"lo":[]},{"id":"agenda","n":4,"title":"Parse, then extract","kind":"content","session":0,"hash":"06eef6b0","md":"#### [day1#agenda] Parse, then extract\n\n*Today*\n\n- **Session 1 · Parsing pages and scoring the parse**: Text layers and scanned pages, character recognition, layout and reading order, right-to-left and mixed scripts, three families of parser, table structure, and how to score a parse on its own\n- **Session 2 · Extraction with validation**: Fields, checkboxes and stamps; schemas and field rules; cross-field checks; confidence and abstention; hidden text and instructions inside documents; redaction before a hosted call","notes":"","minutes":1,"lo":[]},{"id":"s1","n":5,"title":"Parsing pages and scoring the parse","kind":"section","session":1,"hash":"651fcf5b","md":"#### [day1#s1] Parsing pages and scoring the parse\n\n*Session 1*\n\n- Tell a born-digital page from a scanned one and say what each parser family does with it\n- Score a parse with a normalised character error rate and a table-structure score\n- Choose a parser by page type and language from the scores, in a one-page note","notes":"","minutes":1,"lo":["LO1","LO2"]},{"id":"two-kinds-of-page","n":6,"title":"A born-digital page carries its text; a scanned page is only a picture","kind":"content","session":1,"hash":"0ba87ab8","md":"#### [day1#two-kinds-of-page] A born-digital page carries its text; a scanned page is only a picture\n\n*Where the text comes from*\n\n- **Born-digital.** The PDF holds a **text layer**: characters, fonts, positions. Reading it is exact and fast, but the order of the characters is the order they were drawn, not the order a person reads.\n- **Scanned.** Pixels only. Text must be **recognised**, so every character is a guess with a confidence. Stamps, skew and specks become text or hide it.\n\n> **First question for any page.** Is there a text layer, and can it be trusted? Most parsers decide this for you; you should know which way they went.","notes":"Show one born-digital and one scanned page from the labs' data folder in a browser (data/parsing/pages, any P- file; the SVG titles say which kind). Point out that a text layer can also be wrong: hidden text, or Arabic stored in display order. That second trap is in the next slides.","minutes":4,"lo":["LO1"]},{"id":"three-parser-families","n":7,"title":"Three families of parser fail in three different ways","kind":"content","session":1,"hash":"e0c6b142","md":"#### [day1#three-parser-families] Three families of parser fail in three different ways\n\n*Parser families*\n\n- **Pipeline.** Text layer, layout model, character recognition as fallback. Docling, Unstructured, Tesseract, PaddleOCR. **Strong:** speed, born-digital pages, cost. **Fails:** reading order, merged columns, lost spans.\n- **Small document model.** On the laptop or a server: an open-weight document vision model. **Strong:** layout and tables end to end. **Fails:** script-specific errors; slower per page.\n- **General vision-language model.** An open-weight model served locally, or a commercial API. **Strong:** hard scans, stamps, mixed content. **Fails:** fluent invention, a dropped line, an added sentence.\n\n> **Data leaves the building** with a commercial API: that is a classification decision before it is a quality one.","notes":"The names are examples of each capability, not endorsements; check releases before you teach (Fast refresh). Unstructured's own documentation describes its strategies: fast reads the text layer, hi_res runs a layout model, ocr_only runs character recognition, auto picks. Docling offers both a pipeline and a vision-language option. In the labs the three families are stand-ins P1, P2 and P3 with recorded outputs.\n\nSources: Docling repository; Unstructured partitioning documentation.","minutes":4,"lo":["LO1"]},{"id":"reading-order","n":8,"title":"Correct characters in the wrong order are still a wrong parse","kind":"content","session":1,"hash":"54a401d6","md":"#### [day1#reading-order] Correct characters in the wrong order are still a wrong parse\n\n*Right to left and mixed scripts*\n\n- Arabic is read right to left, its digits and Latin codes left to right: one line holds **two directions**\n- A text layer may store Arabic in **display order**, reversed word by word\n- Two columns read straight across become one nonsense line\n- A stamp over a table can be read as a row\n\n- **Logical order.** رقم الإيصال HR-2045 بتاريخ ١٤ مارس\n- **Display order, as stored.** مارس ١٤ بتاريخ HR-2045 الإيصال رقم","notes":"The example is a hire receipt from the equipment hire desk, not a lab page. Ask: would a character error rate catch the reversed line? Yes, heavily, because almost every position differs. Would a keyword search? No: the words are all there. That is why the course scores parsing with an order-sensitive measure. Real files stored in display order differ in detail (letters inside a word can come out reversed too, and a Latin run keeps its own order); the example and the lab's stand-in P1 reverse whole words, a simplification.","minutes":4,"lo":["LO1"]},{"id":"normalise-first","n":9,"title":"Normalise what a reader cannot see, and nothing more","kind":"content","session":1,"hash":"85522529","md":"#### [day1#normalise-first] Normalise what a reader cannot see, and nothing more\n\n*Before you score*\n\n- Presentation forms to letters (Unicode NFKC)\n- Tatweel and diacritics removed\n- Arabic-Indic digits to one digit set; runs of spaces to one\n- **Not** taa marbuta to haa: فاتورة and فاتوره are different spellings\n\n- **0.82** raw character error rate of one receipt line in presentation forms\n- **0.00** the same line after normalisation","notes":"The two numbers come from labs/_tools/slide_examples.py, section 1: the hire-receipt line \"receipt number 2045\" stored in presentation forms with Arabic-Indic digits. Without normalisation the parser is punished for how the PDF encoded the text, not for what it read. Ask the room for one thing they would not normalise and why: taa marbuta, because merging it hides a real spelling error.","minutes":4,"lo":["LO2"]},{"id":"check-normalise","n":10,"title":"Which difference should the scorer forgive?","kind":"quiz","session":1,"hash":"02f6722f","md":"#### [day1#check-normalise] Which difference should the scorer forgive?\n\n*Checkpoint*\n\n**Question:** A parse of an Arabic hire receipt differs from its reference in four ways. Which one should normalisation remove before the character error rate is computed?\n\n- A. Taa marbuta read as haa at the end of a word\n- B. Arabic-Indic digits in place of Western digits\n- C. The words of each line stored in display order, reversed\n- D. A stamp's text added as a line of its own","notes":"Answer: the digit sets. If many pick taa marbuta, show the two spellings side by side: a search for one misses the other. If many pick the stamp, ask whether the reviewer would want the stamp text inside the totals table.","minutes":4,"lo":["LO2"]},{"id":"score-the-parse-alone","n":11,"title":"Score the parse on its own, before any field is extracted","kind":"content","session":1,"hash":"634387f5","md":"#### [day1#score-the-parse-alone] Score the parse on its own, before any field is extracted\n\n*Measure each stage*\n\n1. **1 · Page** pixels or a text layer\n2. **2 · Parse** text, reading order, tables\n3. **3 · Extract** fields in a schema\n4. **4 · Validate** rules, checks, review\n\n- **Parse scores.** Character error rate against a reference transcription; a table-structure score against the reference table.\n- **Extraction scores.** Field accuracy against labels. A wrong field may come from step 2 or step 3: only a stage score says which.","notes":"The common failure: teams measure only the final fields, then swap the extraction prompt for a week while the parser was losing the totals row all along. Two reference sets cost more to build, and save the wrong fix.","minutes":3,"lo":["LO2"]},{"id":"character-error-rate","n":12,"title":"Character error rate counts the edits from the parse to the reference","kind":"content","session":1,"hash":"fc436ba2","md":"#### [day1#character-error-rate] Character error rate counts the edits from the parse to the reference\n\n*The text score*\n\n```python\n# file: the idea\nedits = levenshtein(normalise(reference),\n                    normalise(parse))\ncer = edits / len(normalise(reference))\n```\n\n- Insertions, deletions and substitutions each cost one\n- 0 is perfect; above 1 is possible when the parse **adds** text\n- An empty parse scores 1: it missed everything\n- Order-sensitive: a reversed line costs almost its whole length\n\n> **What goes wrong.** One number per parser, averaged over every page, ranks parsers by the pages you have most of.","notes":"Write the formula, not the lab's code: participants write normalise and cer themselves in Lab 1.1. A library such as rapidfuzz gives the edit distance. Ask why a vision-language model can score above 1 on a page: it can add a sentence the page does not hold.","minutes":4,"lo":["LO2"]},{"id":"averages-hide-arabic","n":13,"title":"The better average can be the worse parser for Arabic","kind":"content","session":1,"hash":"77f74671","md":"#### [day1#averages-hide-arabic] The better average can be the worse parser for Arabic\n\n*By page type and language*\n\n30 hire receipts, 24 English and 6 Arabic, two parsers (simulated)\n\n| Parser | All pages | English | Arabic |\n| --- | --- | --- | --- |\n| A | 0.071 | 0.010 | 0.316 |\n| B | 0.061 | 0.061 | 0.063 |\n\n> **Report by page type and language.** If a third of next year's pages are Arabic, A is the wrong choice whatever its average says.","notes":"Numbers from labs/_tools/slide_examples.py, section 2 (simulated character error rates, mean per group). Here B happens to win the average too, by a little; change the mix to 28 English pages and A wins it. The point stands either way: the average depends on the mix, the per-language rows do not.\n\nPublished benchmarks point the same way: KITAB-Bench reports large gaps between character recognition tools and vision-language models on Arabic, and OmniDocBench finds pipeline tools and end-to-end models each strong on different document types. Sources: KITAB-Bench; OmniDocBench.","minutes":4,"lo":["LO1","LO2"]},{"id":"tables-are-trees","n":14,"title":"A table is a tree, so score it with a tree edit distance","kind":"content","session":1,"hash":"5f0ff2b1","md":"#### [day1#tables-are-trees] A table is a tree, so score it with a tree edit distance\n\n*The table score*\n\n- Table, rows, cells: each cell carries its text and its column span\n- **TEDS** compares the parsed tree with the reference tree: 1 is identical\n- **TEDS-S** ignores the cell text and scores the structure only\n- A low TEDS-S with a high text score means the words are right and the grid is wrong\n\n```python\n# file: the idea\nteds = 1 - tree_edit_distance(ref, parse) \\\n           / max(size(ref), size(parse))\n```","notes":"TEDS comes from Zhong and colleagues' table-recognition work. The labs give a tree edit distance in docai.py; participants build the trees and the renaming cost. Ask: what does a merged column do to a totals check? The subtotal lands in the wrong cell, and every later check fails for a reason that has nothing to do with the numbers.\n\nSources: Zhong et al., Image-based table recognition (TEDS).","minutes":4,"lo":["LO2"]},{"id":"lost-span","n":15,"title":"Every word right, the grid wrong","kind":"content","session":1,"hash":"a833e807","md":"#### [day1#lost-span] Every word right, the grid wrong\n\n*A worked example*\n\n| Equipment | Rate (SAR) |  |\n| --- | --- | --- |\n|  | Daily | Weekly |\n| EQ-14 | 450.00 | 2,700.00 |\n| EQ-22 | 380.00 | 2,280.00 |\n\n- **0.00** character error rate of the flattened table\n- **0.88** TEDS-S once the span over two columns is lost","notes":"The equipment hire desk's rate table. The parse kept every word but turned \"Rate (SAR)\" spanning two columns into one cell plus an empty one: computed in labs/_tools/slide_examples.py, section 3. A text score sees nothing; the structure score sees it. Ask what a downstream reader of the weekly column would get: the header no longer says which currency the column is in.","minutes":3,"lo":["LO2"]},{"id":"check-which-score","n":16,"title":"Which score finds this fault?","kind":"quiz","session":1,"hash":"ea379843","md":"#### [day1#check-which-score] Which score finds this fault?\n\n*Checkpoint*\n\n**Question:** On scanned hire invoices, a parser keeps every word but joins the last two columns of each price table into one. Which measure shows the fault most clearly?\n\n- A. Character error rate over the page text\n- B. Field accuracy of the invoice total after extraction\n- C. Seconds per page on the laptop processor\n- D. Table-structure score against the reference table","notes":"Answer: the structure score. If many choose field accuracy, agree it would drop, then ask what it would tell you to fix: it cannot say whether the parser or the extractor failed.","minutes":4,"lo":["LO2"]},{"id":"choose-by-page","n":17,"title":"Choose a parser per kind of page, and write down why","kind":"content","session":1,"hash":"0603dd7d","md":"#### [day1#choose-by-page] Choose a parser per kind of page, and write down why\n\n*The selection note*\n\n- **Quality.** Character error rate and structure score by page type, source and language.\n- **Cost and time.** Seconds and money per page at the desk's volume.\n- **Where data goes.** A hosted model only for what may leave; a local parser for the rest.\n\n> **One page, three parts.** What you would use for each kind of page, the evidence, and the case you would still check by hand.","notes":"This is the outcome's evidence: a one-page selection note. The lab gives five sample pages first, then all 40. Warn against a note that names one winner for everything: the routing stretch item asks them to pick a parser from the page itself.","minutes":4,"lo":["LO1"]},{"id":"check-parser-choice","n":18,"title":"What goes in the selection note?","kind":"quiz","session":1,"hash":"5da8e7ae","md":"#### [day1#check-parser-choice] What goes in the selection note?\n\n*Checkpoint*\n\n**Question:** The hire desk parses about 2,000 scanned Arabic receipts a month. The scans hold ID numbers and may not leave the consultancy. On five samples the hosted model reads best. What do you recommend?\n\n- A. The hosted model, because its error rate is lowest\n- B. The best local parser on these receipts, with its gap\n- C. The parser with the best mean over all the desk's pages\n- D. The parser that public benchmarks rank first on Arabic","notes":"Answer: the best local parser, with the measured gap. Five samples are few: the note should say the choice is checked on the full set, which is what Lab 1.1 does with 40 pages. A redacted text cannot help here, since the hosted model would need the scan itself.","minutes":4,"lo":["LO1"]},{"id":"lab-1-1","n":19,"title":"Score three parsers on 40 pages","kind":"lab","session":1,"hash":"93a2e2f2","md":"#### [day1#lab-1-1] Score three parsers on 40 pages\n\nLab 1.1 · 105 min\n\nRead five sample pages through three stand-in parsers, write a normalised character error rate and a table-structure score, score all 40 pages by page type and language, and write the selection note.\n\n[D1_1_parsers.ipynb](https://sdaiaacademy.github.io/dev-llm-204/labs/D1_1_parsers.ipynb)\n\n- [ ] Five sample pages, three parses (10 min)\n- [ ] Normalise before you score (15 min)\n- [ ] Character error rate (15 min)\n- [ ] A table-structure score (20 min)\n- [ ] Score 40 pages, three parsers (15 min)\n- [ ] Read the worst pages (10 min)\n- [ ] Write the selection note (20 min)\n- [ ] ✱ Stretch: A routing rule that picks a parser from the page itself, scored","notes":"Walk the room after 15 minutes: the commonest block is normalise, where people merge taa marbuta or forget Arabic-Indic digits; the toy check says which. At step 4 some build the tree without colspan: the toy check against 1 minus 2/9 fails. At step 6, ask each table to read one worst page aloud. The selection note is graded: ask for the evidence line under each choice. Fallback: every step has a safety net, so a stuck participant can still finish the note with the cruder scores and say so. AI-tutor in this lab, as in every lab: an assistant may explain code and errors; the numbers and the written part are the participant's own.","minutes":105,"lo":[]},{"id":"s2","n":20,"title":"Extraction with validation","kind":"section","session":2,"hash":"8bc38f91","md":"#### [day1#s2] Extraction with validation\n\n*Session 2*\n\n- Write a schema whose field rules reject malformed values\n- Add cross-field checks against the totals and the registers\n- Abstain on low confidence and catch a document that carries hidden instructions","notes":"","minutes":1,"lo":["LO3"]},{"id":"debrief-parsers","n":21,"title":"No stand-in won everywhere: the scanned Arabic pages decided it","kind":"content","session":2,"hash":"b38def68","md":"#### [day1#debrief-parsers] No stand-in won everywhere: the scanned Arabic pages decided it\n\n*Lab 1.1 debrief*\n\n| Character error rate | P1 pipeline | P2 small model | P3 general model |\n| --- | --- | --- | --- |\n| Born-digital, Arabic | 0.567 | 0.000 | 0.014 |\n| Born-digital, English | 0.000 | 0.002 | 0.010 |\n| Scanned, Arabic | 0.246 | 0.349 | 0.048 |\n| Scanned, English | 0.044 | 0.003 | 0.060 |\n\n> **Stand-ins.** These are the course's recorded outputs, chosen to show each family's failure kinds; not measurements of any product.","notes":"Numbers from the solution run of Lab 1.1 (mean CER by source and language). Ask three tables to read one line of their selection note. Points to draw out: P1 on born-digital Arabic reads the text layer in display order, so normalisation does not save it; P2 loses order on scanned Arabic; P3 is best on scanned Arabic but invents a sentence on some scans and has the lowest table scores on reports. A defensible note routes by page: text layer for born-digital English, P2 for born-digital Arabic and tables, P3 for scanned Arabic only where the data may leave.","minutes":6,"lo":["LO1","LO2"]},{"id":"fields-checkboxes-stamps","n":22,"title":"A form is fields, boxes, tables and a stamp, each read differently","kind":"content","session":2,"hash":"1514eb2a","md":"#### [day1#fields-checkboxes-stamps] A form is fields, boxes, tables and a stamp, each read differently\n\n*What a form holds*\n\n- **Fields.** A label and a value: dates, codes, amounts in two digit sets.\n- **Checkboxes.** A mark, not text: ticked, empty, or unclear.\n- **Tables.** Line items whose totals must agree.\n- **Stamps.** Present or not, over other text.\n\n> **What goes wrong.** A model asked for JSON answers every field confidently, including the box it could not see.","notes":"The equipment hire desk's receipt has the same parts: hire dates, an equipment code, a \"returned damaged\" box, a line table and the yard's stamp. Ask which part the room trusts least from a vision model: usually the checkbox; the stamp is next.","minutes":5,"lo":["LO3"]},{"id":"schema-field-rules","n":23,"title":"A schema states the type; a field rule states what is possible","kind":"content","session":2,"hash":"340ff337","md":"#### [day1#schema-field-rules] A schema states the type; a field rule states what is possible\n\n*Schemas and field rules*\n\n```python\n# file: hire_receipt.py (equipment hire desk)\nclass HireReceipt(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")      # no field the desk did not ask for\n    receipt_no: str = Field(pattern=r\"^HR-\\d{4}$\")\n    equipment: str                                 # must exist in the equipment register\n    days: int = Field(ge=1, le=90)\n    daily_rate: Decimal\n    total: Decimal\n\n    @field_validator(\"equipment\")\n    @classmethod\n    def known(cls, v):\n        if v not in EQUIPMENT: raise ValueError(f\"unknown equipment {v}\")\n        return v\n```","notes":"Pydantic version 2 syntax; the prerequisite course covered structured output, so spend the time on the rules, not the syntax. Ask what extra=\"forbid\" buys: a field the document invented, or a document told the model to add, is a rejection, not a silent extra column. Amounts arrive as strings with separators and sometimes Arabic-Indic digits: the lab asks for a converter before the schema sees them.","minutes":7,"lo":["LO3"]},{"id":"valid-but-wrong","n":24,"title":"A record can pass its schema and still be wrong","kind":"content","session":2,"hash":"09bb079f","md":"#### [day1#valid-but-wrong] A record can pass its schema and still be wrong\n\n*Cross-field checks*\n\n- **Hire receipt as read.** 6 days · daily rate 450.00 · total 2,070.00. Every field has the right type and range.\n- **The check across fields.** 6 × 450.00 = 2,700.00. The total is short by 630.00: two digits swapped.\n\n- Arithmetic: lines add up to the subtotal, the tax to the rate\n- Registers: the code exists, the dates fall inside what the register allows\n- Agreement: a ticked box needs the amount it announces","notes":"From labs/_tools/slide_examples.py, section 4. Ask what the rejected record should carry: the reason, in words a reviewer can act on (\"total 2,070.00 differs from days times rate 2,700.00\"), not \"validation error\".","minutes":5,"lo":["LO3"]},{"id":"check-cross-field","n":25,"title":"What catches this receipt?","kind":"quiz","session":2,"hash":"071e621d","md":"#### [day1#check-cross-field] What catches this receipt?\n\n*Checkpoint*\n\n**Question:** A hire receipt is read as equipment EQ-14, 5 days, daily rate 380.00, total 1,900.00. The register says EQ-14 hires at 450.00 a day. Which check stops it?\n\n- A. The rate is compared with the equipment register\n- B. Days times the daily rate equals the total\n- C. The schema types every amount as a decimal\n- D. The extractor's confidence on the rate is above 0.9","notes":"Answer: the register. A record that agrees with itself fools every check that looks only inside the record. Bring this back in the capstone kickoff: registers are part of the pipeline.","minutes":5,"lo":["LO3"]},{"id":"confidence-abstention","n":26,"title":"A field below the floor is left empty, not guessed","kind":"content","session":2,"hash":"96ed5bc3","md":"#### [day1#confidence-abstention] A field below the floor is left empty, not guessed\n\n*Confidence and abstention*\n\n- Each field carries the extractor's confidence\n- Below a floor, the pipeline **abstains**: the value is removed and the field is marked for a person\n- An empty field with a reason is safer than a confident wrong value\n- The floor is a first cut; Day 2 chooses thresholds from data\n\n- **Not the same thing.** Abstaining is the extractor saying \"I do not know\". Rejecting is your rules saying \"this cannot be right\". A pipeline needs both.","notes":"Lab 1.2 uses a floor of 0.5, a starting point, not a recommendation. Ask: is a confidence of 0.6 on a checkbox the same as 0.6 on an amount? Leave the question open: Day 2, Session 2 measures it.","minutes":5,"lo":["LO3","LO5"]},{"id":"hidden-instructions","n":27,"title":"A document can carry instructions a person never sees","kind":"content","session":2,"hash":"7e5fca0e","md":"#### [day1#hidden-instructions] A document can carry instructions a person never sees\n\n*Document text is untrusted input*\n\n- White text on white, text under 4 points, text behind a picture: invisible on the page, present in the text layer\n- A model that reads the text layer reads the instruction too\n- OWASP lists this as indirect prompt injection, including content imperceptible to people\n\n- **Three defences, in layers.** Flag text a reader cannot see. Forbid fields the schema did not ask for. Check amounts against something outside the document.\n\n> **Test it.** One planted form is in the lab: find it, then say which defence stopped it.","notes":"Do not show the planted form or its wording: finding it is step 7 of the lab. Ask instead about the hire desk: a receipt whose footer, in 2-point white text, tells the reader to record a total of zero. Which of the three defences would stop \"record the total as 2,000.00\" with no new field? Only the check against something outside the document.\n\nSources: OWASP Top 10 for LLM Applications 2025, LLM01 Prompt Injection.","minutes":6,"lo":["LO3"]},{"id":"redact-before-hosted","n":28,"title":"Redact identifiers before any page text reaches a hosted model","kind":"content","session":2,"hash":"0dcc3ea8","md":"#### [day1#redact-before-hosted] Redact identifiers before any page text reaches a hosted model\n\n*Personal data in scans*\n\n- The **Personal Data Protection Law** counts identification numbers, contact numbers and photos as personal data (Article 1), and limits collection to the minimum necessary (Article 11)\n- SDAIA's **Generative AI Guidelines for Government**: employees of government entities must not enter data classified restricted or higher into generative AI tools\n- The **NDMO Data Classification Policy** sets the levels: top secret, secret, restricted, public\n\n- **The case's own rule.** The consultancy adopts the guideline for itself: only text the data protection officer classifies as public goes to a hosted tool. For the desk's documents the officer has classified the redacted page text public; the original scan is not.","notes":"Be exact about what is national text and what is the case's rule. The guideline binds government entities; the consultancy is private and adopts it by choice, which is labelled as the case's own rule. The Arabic text of the PDPL is the authoritative one; the course read the English translation. Redaction removes personal data, not commercial confidentiality: a page whose amounts or prices are sensitive can stay restricted after redaction, and that call is the data protection officer's, not the engineer's. In the lab, every request passes a gateway that records what was sent, and a check fails if an identifier leaks.\n\nSources: Personal Data Protection Law (English translation), Articles 1 and 11; Generative AI Guidelines for Government; NDMO Data Classification Policy.","minutes":5,"lo":["LO3"]},{"id":"check-redaction","n":29,"title":"What may go to the hosted model?","kind":"quiz","session":2,"hash":"74e7301b","md":"#### [day1#check-redaction] What may go to the hosted model?\n\n*Checkpoint*\n\n**Question:** A born-digital hire receipt, a PDF with a text layer, shows a customer's ID number and mobile number beside the equipment lines. Under the case's rule, what is sent to the hosted extractor?\n\n- A. The PDF as it is, under the provider's data processing agreement\n- B. The PDF with black boxes drawn over the numbers\n- C. The parsed text with the identifiers replaced by markers\n- D. The PDF, once the reviewer confirms it is needed","notes":"Answer: the redacted text. The black-box option is the common real-world failure: the drawing hides the number from people and leaves it in the layer the model reads. Segregation of duties: the engineer redacts, the data protection officer decides the classification.","minutes":5,"lo":["LO3"]},{"id":"rejections-with-reasons","n":30,"title":"Two outputs: field accuracy, and every rejection with its reason","kind":"content","session":2,"hash":"f6ac7b11","md":"#### [day1#rejections-with-reasons] Two outputs: field accuracy, and every rejection with its reason\n\n*The output of extraction*\n\n- **Field accuracy.** Per field, against the labels. A field that abstained is not counted as right; say how you count it.\n- **Rejected records.** The record, the rule it failed, and the values that failed it, in words a reviewer can act on.\n\n> **Look for the error no rule catches.** A valid record can be wrong. Name it in your notes, with what would catch it: a new rule, or a person.","notes":"This is the outcome's evidence (LO3). Tell them the lab's labels are synthetic and complete; real labels are expensive, and the capstone asks for accuracy on a held-out half.","minutes":5,"lo":["LO3"]},{"id":"lab-1-2","n":31,"title":"Extract and validate 100 forms","kind":"lab","session":2,"hash":"fea4efd5","md":"#### [day1#lab-1-2] Extract and validate 100 forms\n\nLab 1.2 · 105 min\n\nRedact identifiers before the hosted call, validate a stand-in extractor's output for 100 tender forms with a schema, field rules and cross-field checks, measure field accuracy and list the rejected records with reasons.\n\n[D1_2_forms.ipynb](https://sdaiaacademy.github.io/dev-llm-204/labs/D1_2_forms.ipynb)\n\n- [ ] Read one form three ways (8 min)\n- [ ] Redact before the hosted call (15 min)\n- [ ] The schema and its field rules (20 min)\n- [ ] Cross-field checks (20 min)\n- [ ] Confidence and abstention (10 min)\n- [ ] Field accuracy against the labels (12 min)\n- [ ] The form with hidden instructions (10 min)\n- [ ] Rejected records with reasons (10 min)\n- [ ] ✱ Stretch: One retry with the failed rule named, then compare","notes":"Watch step 2: a redaction regular expression that also eats amounts (the toy check catches it). Step 3: validators on underscore names do nothing; the toy form says so. Step 4: people forget the registers. Step 7: point to the layers folder, not the page text. Ask each table for one record the rules missed and why. Fallback: the schema and checks have safety nets; the accuracy table still prints, marked as from the loose model. AI-tutor in this lab, as in every lab: an assistant may explain code and errors; the numbers and the written part are the participant's own.","minutes":105,"lo":[]},{"id":"wrap-up","n":32,"title":"Three things to keep","kind":"content","session":2,"hash":"d97ef1f8","md":"#### [day1#wrap-up] Three things to keep\n\n*Day 1*\n\n- **Score each stage.** Text and structure scores on the parse, by page type and language, before any field.\n- **Valid is not right.** Schemas, field rules and checks against registers, with a reason for every rejection.\n- **Pages are untrusted.** Redact before a hosted call, and test one form that carries hidden instructions.","notes":"Ask one person per table for the number that surprised them most today. Collect the selection notes and the rejection files if your cohort hands in at the end of each day.","minutes":3,"lo":[]},{"id":"next","n":33,"title":"Read the capstone brief; choose nothing yet","kind":"content","session":2,"hash":"5d50a6d8","md":"#### [day1#next] Read the capstone brief; choose nothing yet\n\n*Before Day 2*\n\n- Read `labs/capstone/README.md`: interim payment certificates, defended in ten minutes\n- Open three certificates in a browser and list what could go wrong on each\n- Day 2: page images as retrieval units, then confidence and review","notes":"About 15 minutes of guided self-study. Do not discuss which checks the certificates need: designing them is assessed.","minutes":2,"lo":[]}],"activities":[{"id":"check-normalise-q1","slide":"check-normalise","type":"single","prompt":"A parse of an Arabic hire receipt differs from its reference in four ways. Which one should normalisation remove before the character error rate is computed?","options":[{"key":"A","text":"Taa marbuta read as haa at the end of a word"},{"key":"B","text":"Arabic-Indic digits in place of Western digits"},{"key":"C","text":"The words of each line stored in display order, reversed"},{"key":"D","text":"A stamp's text added as a line of its own"}],"correct":[1],"explanation":"The same number in two digit sets reads the same to a person, so it is an encoding difference. The other three change what a reader would read.","misconceptions":["Treats a change of spelling as encoding: the two letters are different characters to a reader","","Treats word order as layout: a reversed line reads wrongly to a person and must cost","Assumes extra text is harmless: an added line is content the scan does not hold"],"lo":["LO2"]},{"id":"check-which-score-q1","slide":"check-which-score","type":"single","prompt":"On scanned hire invoices, a parser keeps every word but joins the last two columns of each price table into one. Which measure shows the fault most clearly?","options":[{"key":"A","text":"Character error rate over the page text"},{"key":"B","text":"Field accuracy of the invoice total after extraction"},{"key":"C","text":"Seconds per page on the laptop processor"},{"key":"D","text":"Table-structure score against the reference table"}],"correct":[3],"explanation":"Merged columns change the tree of the table, not its words. Only a structure score isolates that fault at the parse stage.","misconceptions":["Treats words as structure: the text is all there, so the edit count stays near zero","Looks only at the end of the pipeline: field accuracy mixes this fault with extraction errors","Confuses speed with quality: time per page says nothing about the grid",""],"lo":["LO2"]},{"id":"check-parser-choice-q1","slide":"check-parser-choice","type":"single","prompt":"The hire desk parses about 2,000 scanned Arabic receipts a month. The scans hold ID numbers and may not leave the consultancy. On five samples the hosted model reads best. What do you recommend?","options":[{"key":"A","text":"The hosted model, because its error rate is lowest"},{"key":"B","text":"The best local parser on these receipts, with its gap"},{"key":"C","text":"The parser with the best mean over all the desk's pages"},{"key":"D","text":"The parser that public benchmarks rank first on Arabic"}],"correct":[1],"explanation":"The scans may not leave, so only local parsers are candidates. Choosing among them on the desk's own pages, and stating the gap to the hosted model, lets the owner see what the rule costs.","misconceptions":["Ranks on quality alone: where the data may go is decided before which parser reads best","","Lets the mix decide: a mean over every page type hides how it does on scanned Arabic","Trusts other people's pages: a benchmark's scans are not the desk's receipts"],"lo":["LO1"]},{"id":"check-cross-field-q1","slide":"check-cross-field","type":"single","prompt":"A hire receipt is read as equipment EQ-14, 5 days, daily rate 380.00, total 1,900.00. The register says EQ-14 hires at 450.00 a day. Which check stops it?","options":[{"key":"A","text":"The rate is compared with the equipment register"},{"key":"B","text":"Days times the daily rate equals the total"},{"key":"C","text":"The schema types every amount as a decimal"},{"key":"D","text":"The extractor's confidence on the rate is above 0.9"}],"correct":[0],"explanation":"The record is consistent with itself, so only a source outside the document can show the rate is wrong.","misconceptions":["","Assumes arithmetic covers everything: 5 times 380.00 is 1,900.00, so the record agrees with itself","Treats type checks as content checks: 380.00 is a valid decimal","Trusts confidence as truth: a confident misread is still a misread"],"lo":["LO3"]},{"id":"check-redaction-q1","slide":"check-redaction","type":"single","prompt":"A born-digital hire receipt, a PDF with a text layer, shows a customer's ID number and mobile number beside the equipment lines. Under the case's rule, what is sent to the hosted extractor?","options":[{"key":"A","text":"The PDF as it is, under the provider's data processing agreement"},{"key":"B","text":"The PDF with black boxes drawn over the numbers"},{"key":"C","text":"The parsed text with the identifiers replaced by markers"},{"key":"D","text":"The PDF, once the reviewer confirms it is needed"}],"correct":[2],"explanation":"Only text classified public may leave, and the officer classified the redacted text public. Replacing the identifiers in the text itself removes them; drawing over the page or agreeing terms does not.","misconceptions":["Trusts the provider instead of the rule: a contract does not change the data's classification","Thinks hiding is removing: a black box drawn over the page leaves the numbers in the text layer","","Confuses a person's choice with the desk's duty: the rule is about the data, not the reader"],"lo":["LO3"]}],"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":"day1.md","llms":"../llms.txt"},"tasks":[],"tools":[]},"bridge":{"allowedOrigins":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

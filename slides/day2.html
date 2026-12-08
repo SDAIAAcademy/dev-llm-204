@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="deck" data-track="ai-engineering">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 2 · Retrieve and review · Document Intelligence: Parsing, Extraction and Multimodal Retrieval</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="day2.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<div class="deck" data-course="Document Intelligence: Parsing, Extraction and Multimodal Retrieval" data-track="ai-engineering" data-day="Day 2">
+<section class="slide title" id="title" data-auto="title" data-minutes="2" data-label="Welcome" data-n="1">
+  <div class="kicker">SDAIA Academy · Document Intelligence: Parsing, Extraction and Multimodal Retrieval</div>
+  <h1>Retrieve and review</h1>
+  <p class="lead mt">Day 2</p>
+  <div class="meta"><span class="track">AI Engineering Track</span><span>2 teaching days + capstone day</span><span>2 sessions · 2 labs</span><span>DEV-LLM-204</span></div>
+  <aside class="notes"><p>Welcome back. Ask one person for the record their rules missed yesterday and what would have caught it. Today: retrieval over page images, then confidence and review, then the capstone brief.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda" data-minutes="1" data-label="Agenda" data-n="2">
+  <div class="kicker">Today</div>
+  <h2>Retrieve and review</h2>
+  <div class="agenda"><div class="item"><div><b>Session 1 · Page images as retrieval units</b><small>Why charts vanish from parsed text, page images as the unit of retrieval, multi-vector late interaction, recall at k, and fusing two rankings</small></div></div><div class="item"><div><b>Session 2 · Confidence, abstention and review</b><small>Confidence and calibration by segment, a target error rate set by the process owner, review queues and their cost, thresholds chosen on one half and reported on the other, and the capstone brief</small></div></div></div>
+</section>
+
+<section class="slide" id="review-day1" data-label="Day 1 review" data-lo="LO2" data-minutes="4" data-n="3">
+  <div class="kicker">Day 1 review</div>
+  <h2>Where do you look first?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2" data-id="review-day1-q1">
+    <p class="lead">The hire desk switches to a new parser. Field accuracy on receipt totals falls from 0.97 to 0.90; the extraction prompt and schema did not change. What do you check first?</p>
+    <div class="opts">
+      <div class="opt" data-why="Changes the stage that did not change: the prompt is the same, so it is the least likely cause" data-k="A">A rewrite of the extraction prompt for the receipt totals</div>
+      <div class="opt" data-why="Lowers the bar instead of finding the fault: the errors stay and pass further" data-k="B">A lower confidence floor for the total field</div>
+      <div class="opt" data-ok data-k="C">The new parser's structure score on receipt tables</div>
+      <div class="opt" data-why="Reads one number for every page: the drop may sit in one kind of page only" data-k="D">The new parser's mean error rate over all pages</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Only the parse stage changed, and totals live in tables. A structure score by page type shows whether the grid broke before any field was read.</div>
+  </div>
+  <aside class="notes"><p>Answer: the structure score of the tables. If many pick the mean error rate, ask what a merged column does to it: almost nothing, since the words are all there.</p></aside>
+</section>
+
+<!-- Session 1 -->
+
+<section class="slide section" id="s1" data-auto="section" data-session="1" data-minutes="1" data-n="4">
+  <div class="kicker">Session 1</div>
+  <h1>Page images as retrieval units</h1>
+  <ul class="bullets outcomes"><li>Explain why a text-only index misses what a chart shows</li><li>Index page images with late interaction beside a text index</li><li>Compare recall with and without images by kind of query and language</li></ul>
+  <div class="sess-no">01</div>
+</section>
+
+<section class="slide" id="debrief-forms" data-label="Lab 1.2 debrief" data-lo="LO3" data-minutes="5" data-n="5" data-session="1">
+  <div class="kicker">Lab 1.2 debrief</div>
+  <h2>Rules rejected 30 forms in 100, and valid records were still wrong</h2>
+  <div class="cols cols-3">
+    <div class="stat center"><div class="big">30</div><div class="lbl">forms of 100 rejected, each with its reasons</div></div>
+    <div class="stat center"><div class="big">0.96</div><div class="lbl">field accuracy of the subtotal, the lowest field</div></div>
+    <div class="stat center"><div class="big">1</div><div class="lbl">form with hidden instructions, stopped by its extra field</div></div>
+  </div>
+  <div class="callout warn mt"><b>The error no rule caught.</b> A stamp read as present when it was not: valid, consistent, wrong. A person, or a check of the stamp region, finds it.</div>
+  <aside class="notes"><p>Numbers from the solution run of Lab 1.2. The hidden-instruction form, F-0067, asked for a bid total of 1,000.00 and a status field: the hidden-text flag and extra="forbid" both stop it, and the sum check would stop the total alone. Ask: which rejection reasons would a reviewer act on fastest? The ones that name the values. Ask two tables how they counted abstained fields in accuracy.</p></aside>
+</section>
+
+<section class="slide" id="charts-vanish" data-label="Charts" data-lo="LO4" data-minutes="5" data-n="6" data-session="1">
+  <div class="kicker">What parsing loses</div>
+  <h2>A chart's message never reaches the parsed text</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal flat"><h4>What the page shows</h4><p class="small mb0">The hire desk's monthly report: a bar chart of crane utilisation, lowest in month 7.</p></div>
+    <div class="card c-coral flat"><h4>What the parser keeps</h4><p class="small mb0">"Figure 2: Crane utilisation by month." The caption, and nothing the bars say.</p></div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> A text index answers "which month had the lowest crane utilisation?" with whatever page mentions cranes most.</div>
+  <aside class="notes"><p>A parallel example from the equipment hire desk; the lab uses site progress reports. Ask the room how they would fix it inside the text pipeline: describe every chart with a vision model at parse time. That works, at a cost per chart, and it decides in advance which questions the description must answer. The next slides index the image itself.</p></aside>
+</section>
+
+<section class="slide" id="pages-as-units" data-label="Page images" data-lo="LO4" data-minutes="5" data-n="7" data-session="1">
+  <div class="kicker">Page images as retrieval units</div>
+  <h2>Index the page as an image, beside its text</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>1 · Page image</b>split into patches</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>2 · Vision embedding</b>one vector per patch</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>3 · Query</b>one vector per query token</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>4 · Score</b>late interaction</div>
+  </div>
+  <ul class="bullets small mt">
+    <li>No parsing step stands between the page and the index: charts, stamps and layout are all there</li>
+    <li>The unit of retrieval becomes the <b>page</b>, which is also what a reviewer opens</li>
+  </ul>
+  <aside class="notes"><p>This is the ColPali approach: a vision-language model turns page patches into vectors, queries into token vectors, and pages are ranked by late interaction. colpali-engine is the catalog's example; its repository now points new work to Sentence Transformers, so check before you teach. In the lab, V is a stand-in embedding with recorded vectors of page regions.</p><p>Sources: Faysse et al., ColPali; colpali-engine repository.</p></aside>
+</section>
+
+<section class="slide" id="late-interaction" data-label="Late interaction" data-lo="LO4" data-minutes="5" data-n="8" data-session="1">
+  <div class="kicker">Scoring a page</div>
+  <h2>Late interaction: each query token finds its best patch</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="the idea"><code class="language-python">score(query, page) = <span class="hljs-built_in">sum</span>(
+    <span class="hljs-built_in">max</span>(dot(q, p) <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> page_vectors)
+    <span class="hljs-keyword">for</span> q <span class="hljs-keyword">in</span> query_vectors)</code></pre>
+    <ul class="bullets small">
+      <li>"lowest", "crane" and "utilisation" can each match a different patch: the bars, the legend, the title</li>
+      <li>Called <b>MaxSim</b>: a maximum per query token, then a sum</li>
+      <li>One vector per page averages those patches away</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Write the formula, not the lab's code: participants write maxsim in step 3. Ask what happens to a page with one small chart among long text if you pool everything into one vector: the chart's signal is diluted by the text patches. Step 4 of the lab measures exactly that.</p></aside>
+</section>
+
+<section class="slide" id="index-cost" data-label="Index size" data-lo="LO4" data-minutes="4" data-n="9" data-session="1">
+  <div class="kicker">What it costs</div>
+  <h2>Many vectors per page multiply the index</h2>
+  <div class="cols cols-2">
+    <div class="stat center"><div class="big">2.64 GB</div><div class="lbl">10,000 pages, 1,030 vectors of 128 numbers each, 2 bytes per number</div></div>
+    <div class="stat center"><div class="big">2.56 MB</div><div class="lbl">the same pages, one vector of the same width per page</div></div>
+  </div>
+  <div class="callout tip mt"><b>Trade it knowingly.</b> Fewer patches, smaller numbers, or images only for the pages that carry charts and tables.</div>
+  <aside class="notes"><p>Arithmetic in labs/_tools/slide_examples.py, section 5, with the vectors per page and their width taken from the ColPali paper. A ratio of 1,030 to one for the same width. The lab measures the same trade on its 60 pages in kibibytes. Sources: Faysse et al., ColPali.</p></aside>
+</section>
+
+<section class="slide" id="recall-at-k" data-label="Recall" data-lo="LO4" data-minutes="5" data-n="10" data-session="1">
+  <div class="kicker">Measuring retrieval</div>
+  <h2>Recall at k: was the right page in the first k?</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>Each query has the page or pages that answer it</li>
+      <li>Recall at 3 is the share of queries whose answer page is in the top 3</li>
+      <li>Report it <b>by kind of query</b>: text, table, chart; and by language</li>
+      <li>k matches what follows: a reviewer opens 3 pages, a model reads 5</li>
+    </ul>
+    <div class="card c-purple"><h4>Not the whole story</h4><p class="small mb0">Ranking quality, answer quality and latency matter too; this course measures recall only. The evaluation course goes further.</p></div>
+  </div>
+  <aside class="notes"><p>Keep this short: the retrieval-evaluation course (DEV-EVL-303) covers ranking measures in depth. The labelled pages per query are what make the measure possible: in a real project, someone writes them, and that costs time to budget.</p></aside>
+</section>
+
+<section class="slide" id="check-index-choice" data-lo="LO4" data-minutes="4" data-n="11" data-session="1">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which index answers this query?</h2>
+  <div class="quiz" data-type="single" data-lo="LO4" data-id="check-index-choice-q1">
+    <p class="lead">"Which month had the lowest crane utilisation?" The answer is drawn only in a bar chart; the parsed text keeps the chart's caption. Which index is most likely to put the right page in the top 3?</p>
+    <div class="opts">
+      <div class="opt" data-ok data-k="A">Page-region vectors scored by late interaction</div>
+      <div class="opt" data-why="Assumes the words carry the answer: the caption names cranes, not the month" data-k="B">A keyword index over the parsed text</div>
+      <div class="opt" data-why="Averages the chart away: one vector per page dilutes the bars among the text" data-k="C">One pooled image vector per page</div>
+      <div class="opt" data-why="Treats size as quality: more text chunks still hold no trace of the bars" data-k="D">Smaller text chunks with more overlap</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Only the image keeps the bars, and late interaction lets "lowest" and "month" match the patches that hold them.</div>
+  </div>
+  <aside class="notes"><p>Answer: late interaction over regions. If many pick the pooled vector, ask how a page with one chart and five paragraphs is summarised in one vector.</p></aside>
+</section>
+
+<section class="slide" id="fusion" data-label="Fusion" data-lo="LO4" data-minutes="5" data-n="12" data-session="1">
+  <div class="kicker">Two rankings</div>
+  <h2>Fuse the text and image rankings by rank, not by score</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="reciprocal rank fusion"><code class="language-python">fused[page] = <span class="hljs-built_in">sum</span>(<span class="hljs-number">1</span> / (k + rank)
+                  <span class="hljs-keyword">for</span> each ranking
+                  where page appears)</code></pre>
+    <ul class="bullets small">
+      <li>Text and image scores live on different scales; ranks do not</li>
+      <li>A constant k damps the top ranks; the lab uses 60</li>
+      <li>Fusion helps when each index fails on different queries</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Fusion is here to compare, not as the course's subject: hybrid retrieval is taught in DEV-LLM-203. Ask what fusion costs: two indexes to build, keep in step and pay for.</p></aside>
+</section>
+
+<section class="slide" id="when-text-is-enough" data-label="Text is enough" data-lo="LO4" data-minutes="5" data-n="13" data-session="1">
+  <div class="kicker">Not everything needs images</div>
+  <h2>For words and exact codes, the text index is hard to beat</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Text wins</h4><p class="small mb0">Exact codes, names of items, phrases in a paragraph.</p></div>
+    <div class="card c-cyan"><h4>Images win</h4><p class="small mb0">Charts, layout, stamps, figures without captions.</p></div>
+    <div class="card c-purple"><h4>Tables: test it</h4><p class="small mb0">Numbers in cells are text if the parse kept the grid.</p></div>
+  </div>
+  <div class="callout tip mt"><b>Measure by kind of query.</b> The overall recall can hide a kind of query that one index fails completely.</div>
+  <aside class="notes"><p>Leave the table case open: the lab measures it. The stretch item asks for a router that sends each query to text, images or both, and scores the router.</p></aside>
+</section>
+
+<section class="slide" id="images-carry-identifiers" data-label="Images and data" data-lo="LO4" data-minutes="5" data-n="14" data-session="1">
+  <div class="kicker">Responsible use</div>
+  <h2>A page image carries everything on the page, identifiers included</h2>
+  <ul class="bullets">
+    <li>Redacting the parsed text does not redact the picture: the ID number is still in the pixels</li>
+    <li>A hosted vision embedding receives the whole page: under the case's rule that page is not public</li>
+    <li>Options: embed on your own machines, or mask identifier regions in the image before it leaves</li>
+    <li>The index itself holds what the pages hold: protect it like the documents</li>
+  </ul>
+  <div class="callout note mt-s small"><b>Course rule.</b> The case adopts SDAIA's guideline for government: only content classified public goes to a hosted tool.</div>
+  <aside class="notes"><p>In the lab, V is a stand-in with recorded vectors, so nothing is sent. Ask: who decides whether a masked page image is public? The data protection officer, not the engineer who built the mask. Sources: Generative AI Guidelines for Government; Personal Data Protection Law, Article 1.</p></aside>
+</section>
+
+<section class="slide" id="check-fusion" data-lo="LO4" data-minutes="4" data-n="15" data-session="1">
+  <div class="kicker">Checkpoint</div>
+  <h2>When does fusing the two rankings pay?</h2>
+  <div class="quiz" data-type="single" data-lo="LO4" data-id="check-fusion-q1">
+    <p class="lead">On the hire desk's reports, the text index finds every query about equipment codes and few about charts; the image index finds the chart queries and few about codes. What does fusion most likely do?</p>
+    <div class="opts">
+      <div class="opt" data-why="Assumes fusion averages quality down: it keeps pages ranked high by either index" data-k="A">Lower recall on both kinds of query</div>
+      <div class="opt" data-why="Thinks fusion needs equal scales: it uses ranks, so the scales never meet" data-k="B">Fail, because the two scores have different scales</div>
+      <div class="opt" data-why="Assumes one index must be dropped: fusion keeps both rankings" data-k="C">Match the image index and lose the code queries</div>
+      <div class="opt" data-ok data-k="D">Raise recall across both kinds of query</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A page ranked high by either index stays near the top of the fused list, so complementary failures cancel out.</div>
+  </div>
+  <aside class="notes"><p>Answer: it raises recall. Add the cost: two indexes, and a fused list that can still lose to the better single index on one kind of query. The lab shows whether that happens.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-2-1" data-auto="lab" data-lab="2.1" data-minutes="105" data-label="Lab 2.1" data-n="16" data-session="1">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 2.1 · 105 min</div><h2>Compare text-only and image retrieval</h2><p class="lead small">Build a text index and a late-interaction index over page-image vectors for 60 progress-report pages, measure recall at k on 30 queries by kind and language, fuse the rankings and weigh what the image index costs.</p><a class="nb" href="../labs/D2_1_retrieval.ipynb">D2_1_retrieval.ipynb</a></div><ul class="checklist"><li>One chart page, two views <span class="min">8 min</span></li><li>A text-only index and recall at k <span class="min">15 min</span></li><li>Late interaction over page regions <span class="min">20 min</span></li><li>One vector per page instead <span class="min">10 min</span></li><li>Recall by kind of query and language <span class="min">15 min</span></li><li>Fuse the two rankings <span class="min">15 min</span></li><li>What the image index costs <span class="min">10 min</span></li><li>Write the comparison <span class="min">12 min</span></li><li class="stretch">✱ Stretch: Route each query to text, images or both, and score the router</li></ul></div>
+  <aside class="notes"><p>Step 3 is where people stall: MaxSim is a maximum over page regions for each query token, then a sum; the toy check prints the expected 1.5. At step 5, ask each table which kind of query each index loses. The comparison note is graded: ask for recall with and without images, by kind of query and language, and the index size. Fallback: safety nets give a cruder scorer so the comparison can still be written. AI-tutor in this lab, as in every lab: an assistant may explain code and errors; the numbers and the written part are the participant's own.</p></aside>
+</section>
+
+<!-- Session 2 -->
+
+<section class="slide section" id="s2" data-auto="section" data-session="2" data-minutes="1" data-n="17">
+  <div class="kicker">Session 2</div>
+  <h1>Confidence, abstention and review</h1>
+  <ul class="bullets outcomes"><li>Choose a review threshold that meets a target error rate</li><li>Check whether confidence means the same in every segment</li><li>Price the review queue and justify the threshold in writing</li></ul>
+  <div class="sess-no">02</div>
+</section>
+
+<section class="slide" id="debrief-retrieval" data-label="Lab 2.1 debrief" data-lo="LO4" data-minutes="5" data-n="18" data-session="2">
+  <div class="kicker">Lab 2.1 debrief</div>
+  <h2>Images won the chart queries; text kept the tables</h2>
+  <table class="t small">
+    <tr><th>Recall at 3</th><th class="num">Text index</th><th class="num">Page regions</th><th class="num">Fused</th></tr>
+    <tr class="hl"><td>Chart queries</td><td class="num">0.429</td><td class="num">0.929</td><td class="num">0.786</td></tr>
+    <tr><td>Table queries</td><td class="num">1.000</td><td class="num">0.333</td><td class="num">0.833</td></tr>
+    <tr><td>Text queries</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">1.000</td></tr>
+    <tr><td>All 30 queries</td><td class="num">0.733</td><td class="num">0.833</td><td class="num">0.867</td></tr>
+  </table>
+  <p class="caption">Index size for 60 pages: text 10.0 KiB, page regions 67.5 KiB, one vector per page 11.2 KiB. V is a stand-in embedding.</p>
+  <aside class="notes"><p>Numbers from the solution run of Lab 2.1. The fused list has the best overall recall and still loses to the image index on charts: the overall number hides it. One pooled vector per page reached 0.767. Ask two tables to read their recommendation: images for chart-heavy reports, text for codes and tables, a router or fusion if both are asked.</p></aside>
+</section>
+
+<section class="slide" id="confidence-is-a-claim" data-label="Confidence" data-lo="LO5" data-minutes="4" data-n="19" data-session="2">
+  <div class="kicker">Confidence</div>
+  <h2>A confidence is a claim about how often the value is right</h2>
+  <ul class="bullets">
+    <li><b>Calibrated</b>: among fields reported at 0.9, about 9 in 10 are right</li>
+    <li>Extractors are rarely calibrated the same way on every kind of page</li>
+    <li>A threshold is only as good as the confidence under it</li>
+    <li>So you check the claim against labels, segment by segment, before you route on it</li>
+  </ul>
+  <aside class="notes"><p>Ask the room where they expect a model to be overconfident: handwriting, poor scans, the language it saw least. Then show the hire desk's numbers on the next slide.</p></aside>
+</section>
+
+<section class="slide" id="calibration-by-segment" data-label="Calibration" data-lo="LO5" data-minutes="5" data-n="20" data-session="2">
+  <div class="kicker">The same confidence, two meanings</div>
+  <h2>On handwritten receipts, 0.93 meant right three times in four</h2>
+  <p class="lead">Hire-receipt fields reported at a confidence of 0.90 to 0.95 (simulated)</p>
+  <div class="bars">
+    <div class="row"><span>Typed: share correct</span><div class="bar c-teal" style="--w:99.5%"></div><span class="val">0.995</span></div>
+    <div class="row"><span>Handwritten: share correct</span><div class="bar c-coral" style="--w:75.2%"></div><span class="val">0.752</span></div>
+  </div>
+  <p class="caption">Mean confidence in the bin: typed 0.926, handwritten 0.929. 835 typed and 105 handwritten fields.</p>
+  <aside class="notes"><p>From labs/_tools/slide_examples.py, section 6: 4,000 simulated fields, with handwriting made overconfident on purpose. The confidence is the same; the meaning is not. A single threshold trusts both equally. Ask: what are the two honest answers for the handwritten segment? A higher threshold of its own, or a person every time.</p></aside>
+</section>
+
+<section class="slide" id="owner-sets-target" data-label="Target" data-lo="LO5" data-minutes="4" data-n="21" data-session="2">
+  <div class="kicker">Who sets the target</div>
+  <h2>The process owner sets the error rate; you find the cheapest way to meet it</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>The owner decides</h4><p class="small mb0">How many wrong values in straight-through fields the payment process accepts: a business risk.</p></div>
+    <div class="card c-cyan"><h4>The engineer measures</h4><p class="small mb0">Automation rate and error rate for each design, the reviewer minutes, and a recommendation.</p></div>
+  </div>
+  <div class="callout tip mt"><b>Two numbers, always together.</b> Automation rate: the share of fields that go straight through. Error rate: the share of those that are wrong.</div>
+  <aside class="notes"><p>Segregation of duties: the person who builds the routing does not set the target it is judged against. In the case, the head of contracts and payments sets it; in the lab it is 1 wrong value in 100. A reviewed field is assumed corrected, which is itself a claim to check with a sample.</p></aside>
+</section>
+
+<section class="slide" id="threshold-curve" data-label="The curve" data-lo="LO5" data-minutes="4" data-n="22" data-session="2">
+  <div class="kicker">The trade</div>
+  <h2>Raising the threshold buys accuracy with automation</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>Sweep the threshold; at each value, compute automation and error on labelled fields</li>
+      <li>Choose the <b>lowest</b> threshold that meets the target: it sends the most fields through</li>
+      <li>Abstained fields and rule failures never go through, whatever the threshold</li>
+    </ul>
+    <div class="card c-coral flat"><h4>On the hire receipts, one threshold for all</h4><p class="small mb0">Target 2 in 100: the lowest threshold that meets it is 0.96, and only 23% of fields go straight through.</p></div>
+  </div>
+  <aside class="notes"><p>From labs/_tools/slide_examples.py, section 6, on the tuning half. The handwritten segment forces the single threshold so high that typed fields, which were fine at a lower one, go to a person too. That is the price of one threshold for unequal segments.</p></aside>
+</section>
+
+<section class="slide" id="tune-then-report" data-label="Held-out half" data-lo="LO5" data-minutes="4" data-n="23" data-session="2">
+  <div class="kicker">An honest number</div>
+  <h2>Choose the threshold on one half; report it on the other</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>1 · Tuning half</b>sweep, choose thresholds</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>2 · Freeze</b>write them down</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>3 · Report half</b>measure once, report that</div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> The lowest threshold that meets the target on one sample is fitted to that sample's luck. On new documents the error rate can come out higher.</div>
+  <aside class="notes"><p>On the hire receipts the report half happened to come out a little better (single threshold: 0.017 on the tuning half, 0.012 on the report half). It can go either way; what you report is the held-out number. The lab shows the other direction on its invoices.</p></aside>
+</section>
+
+<section class="slide" id="check-threshold" data-lo="LO5" data-minutes="4" data-n="24" data-session="2">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which number goes in the report?</h2>
+  <div class="quiz" data-type="single" data-lo="LO5" data-id="check-threshold-q1">
+    <p class="lead">You chose a threshold of 0.92 on 300 labelled receipts, where it gave an error rate of 0.9%. You have 300 more labelled receipts you have not used. What do you report to the owner?</p>
+    <div class="opts">
+      <div class="opt" data-why="Reports the fitted number: it is chosen to look good on the very sample it is measured on" data-k="A">The 0.9% measured on the 300 receipts used to choose it</div>
+      <div class="opt" data-ok data-k="B">The error rate at 0.92 on the 300 unused receipts</div>
+      <div class="opt" data-why="Mixes fitted and held-out data: the fitted half pulls the number back toward the target" data-k="C">The error rate on all 600 receipts together</div>
+      <div class="opt" data-why="Re-tunes on the report half: then no untouched data is left to measure the result" data-k="D">A new threshold chosen on the 300 unused receipts</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Only data that played no part in the choice measures how the threshold will do on new receipts.</div>
+  </div>
+  <aside class="notes"><p>Answer: the held-out measurement. If the held-out number misses the target, say so to the owner with the count of wrong values it means, and offer a tighter threshold with its cost.</p></aside>
+</section>
+
+<section class="slide" id="rules-then-segments" data-label="Per segment" data-lo="LO5" data-minutes="4" data-n="25" data-session="2">
+  <div class="kicker">A better design</div>
+  <h2>Rules first, then a threshold for each segment</h2>
+  <table class="t small">
+    <tr><th>Hire receipts, report half</th><th class="num">Automation</th><th class="num">Error</th></tr>
+    <tr><td>One threshold for all (0.96)</td><td class="num">0.212</td><td class="num">0.012</td></tr>
+    <tr class="hl"><td>Typed 0.815; handwritten always to a person</td><td class="num">0.675</td><td class="num">0.016</td></tr>
+  </table>
+  <div class="callout tip mt"><b>No threshold is an answer.</b> Where no threshold meets the target within a segment, every field of that segment goes to a person.</div>
+  <aside class="notes"><p>From labs/_tools/slide_examples.py, section 6. Both designs meet the target of 2 in 100 on the report half; the second sends three times as many fields straight through. Segments must be known before extraction: source, writing, language. A segment with few labelled fields gives a noisy threshold: say how many fields each threshold rests on.</p></aside>
+</section>
+
+<section class="slide" id="queue-cost" data-label="Queue cost" data-lo="LO5" data-minutes="4" data-n="26" data-session="2">
+  <div class="kicker">The review queue</div>
+  <h2>Price the queue in reviewer minutes, per day</h2>
+  <div class="cols cols-2">
+    <div class="stat center"><div class="big">44 min</div><div class="lbl">5% of fields routed, a quarter of receipts opened</div></div>
+    <div class="stat center"><div class="big">109 min</div><div class="lbl">15% of fields routed, over half the receipts opened</div></div>
+  </div>
+  <p class="caption">The hire desk: 120 receipts a day, 6 fields each, 0.4 minutes a field, 1 minute to open a receipt (assumed).</p>
+  <aside class="notes"><p>From labs/_tools/slide_examples.py, section 7. Opening a document costs more than checking one more field on it, so how fields cluster on documents matters: the stretch item compares routing whole documents. Compare the total with the minutes the reviewers really have.</p></aside>
+</section>
+
+<section class="slide" id="who-decides" data-label="Duties" data-lo="LO5" data-minutes="4" data-n="27" data-session="2">
+  <div class="kicker">Segregation of duties</div>
+  <h2>No one sets, builds and approves the same threshold</h2>
+  <table class="t small">
+    <tr><th>Role</th><th>Does</th><th>Does not</th></tr>
+    <tr><td>Head of contracts and payments</td><td>sets the target, approves the threshold</td><td>tune it</td></tr>
+    <tr><td>Document intelligence engineer</td><td>measures, recommends, writes the justification</td><td>approve their own change</td></tr>
+    <tr><td>A second engineer</td><td>reviews every threshold change before it goes live</td><td>review their own work</td></tr>
+    <tr><td>Accounts-payable reviewers</td><td>correct routed fields, check the weekly sample</td><td>change the routing</td></tr>
+  </table>
+  <aside class="notes"><p>This is the course's rule for the case, not a quotation of a national text. Ask: why should reviewers not tune the threshold? Because the threshold decides their workload: a conflict of interest even with the best intentions.</p></aside>
+</section>
+
+<section class="slide" id="watch-after-go-live" data-label="Monitoring" data-lo="LO5" data-minutes="3" data-n="28" data-session="2">
+  <div class="kicker">After go-live</div>
+  <h2>Check a sample of straight-through fields every week</h2>
+  <ul class="bullets">
+    <li>A reviewer checks a fixed random sample of fields that went straight through</li>
+    <li>The error rate of the sample is compared with the target, by segment</li>
+    <li>A new supplier template or scanner is a new segment until measured</li>
+  </ul>
+  <aside class="notes"><p>Without the sample, the error rate of straight-through fields is never measured again: by definition nobody looks at them. Ask the room what size of sample would show a doubling of a 1-in-100 error rate within a month: leave it as a question for the evaluation course.</p></aside>
+</section>
+
+<section class="slide" id="check-segment" data-lo="LO5" data-minutes="4" data-n="29" data-session="2">
+  <div class="kicker">Checkpoint</div>
+  <h2>What do you do with this segment?</h2>
+  <div class="quiz" data-type="single" data-lo="LO5" data-id="check-segment-q1">
+    <p class="lead">On the tuning half, handwritten receipt fields stay above a 2% error rate at every threshold up to 0.995. Typed fields meet the target at 0.82. What routing do you recommend for the handwritten fields?</p>
+    <div class="opts">
+      <div class="opt" data-why="Lets the typed fields carry the handwritten errors: the target is met on average, not where it matters" data-k="A">The global threshold that meets the target overall</div>
+      <div class="opt" data-why="Trusts the top of the scale: the measurement says even 0.995 is not enough here" data-k="B">Straight through above 0.995, the rest to a person</div>
+      <div class="opt" data-ok data-k="C">Every handwritten field to a person</div>
+      <div class="opt" data-why="Treats calibration as a setting: the extractor's confidence is what was measured, not a dial" data-k="D">Ask the extractor to report lower confidences</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> No threshold meets the target in that segment, so the only routing that does is review of every field, with its cost stated.</div>
+  </div>
+  <aside class="notes"><p>Answer: every handwritten field to a person. Then price it: the next design question is whether a better parser for handwriting pays for itself in reviewer minutes.</p></aside>
+</section>
+
+<section class="slide" id="capstone-kickoff" data-label="Capstone" data-lo="LO3 LO5" data-minutes="5" data-n="30" data-session="2">
+  <div class="kicker">The capstone</div>
+  <h2>A pipeline for interim payment certificates, defended on one you have not seen</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>80 synthetic certificates of 10 contracts and a register, in <code>labs/capstone/</code>; labels for months 1 to 4 only</li>
+      <li>Redaction, a schema, field rules and checks you design, a hidden-text check, routing tuned on months 1 to 4; the assessor scores months 5 to 8</li>
+      <li>Submit a public GitHub repository with the run log and a one-page threshold justification</li>
+      <li>Ten minutes: seven including a live run on an unseen certificate, three of questions</li>
+    </ul>
+    <div class="card c-coral"><h4>AI-full</h4><p class="small mb0">Use any assistant to build it. The live run and the questions are yours alone: explain what your pipeline did with the unseen certificate, and why.</p></div>
+  </div>
+  <aside class="notes"><p>Do not suggest which checks the certificates need: designing them is assessed. Point to the starter: it runs and checks nothing, so its first numbers are the baseline. Months 5 to 8 have no labels in the repository: the assessor scores them before each defence by running the participant's own pipeline, so the held-out number is measured once and by someone else, as on the review-queue lab's report half. The rubric is in the capstone README and on the capstone deck. Guided self-study tonight: about an hour on the pipeline.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-2-2" data-auto="lab" data-lab="2.2" data-minutes="105" data-label="Lab 2.2" data-n="31" data-session="2">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 2.2 · 105 min</div><h2>Add a review queue</h2><p class="lead small">Route 4,800 invoice fields: thresholds chosen on one half for a 1% error target, calibration by segment, the report half, the cost of the queue and a written justification.</p><a class="nb" href="../labs/D2_2_review.ipynb">D2_2_review.ipynb</a></div><ul class="checklist"><li>The policy and the fields <span class="min">8 min</span></li><li>Error and automation at one threshold <span class="min">15 min</span></li><li>The curve, on the tuning half <span class="min">15 min</span></li><li>Is a confidence of 0.9 right nine times in ten? <span class="min">15 min</span></li><li>Rules first, then a threshold per segment <span class="min">17 min</span></li><li>Report on the half you did not tune on <span class="min">10 min</span></li><li>The queue in reviewer minutes <span class="min">10 min</span></li><li>Justify the threshold in writing <span class="min">15 min</span></li><li class="stretch">✱ Stretch: Route whole documents, not fields, and compare the cost</li></ul></div>
+  <aside class="notes"><p>At step 3, check that people take the lowest threshold that meets the target, not the highest. At step 4, ask each table which segment's confidence they trust least and the evidence. At step 6, the report half can miss the target: that is the lesson, not a bug; ask them to say by how many values. The threshold justification is graded: look for the owner's decision, the evidence, and the change control. Fallback: safety nets give a fixed threshold so the cost and the note can still be written. AI-tutor in this lab, as in every lab: an assistant may explain code and errors; the numbers and the written part are the participant's own.</p></aside>
+</section>
+
+<section class="slide" id="wrap-up" data-label="Wrap-up" data-minutes="3" data-n="32" data-session="2">
+  <div class="kicker">Day 2</div>
+  <h2>Three things to keep</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Index what text loses</h4><p class="small mb0">Page images for charts and layout, measured by kind of query, with their storage cost.</p></div>
+    <div class="card c-cyan"><h4>Check the confidence</h4><p class="small mb0">Calibration by segment before any threshold; no threshold where none meets the target.</p></div>
+    <div class="card c-coral"><h4>Report the held-out number</h4><p class="small mb0">Automation against error on data you did not tune on, and the owner decides.</p></div>
+  </div>
+  <aside class="notes"><p>Ask one table for the number from Lab 2.2 they would show the head of contracts and payments. Collect the threshold justifications if your cohort hands in daily.</p></aside>
+</section>
+
+<section class="slide dark" id="next" data-label="Next" data-minutes="2" data-n="33" data-session="2">
+  <div class="kicker">Before the capstone</div>
+  <h2>Build the pipeline and commit the run log</h2>
+  <ul class="bullets">
+    <li>About an hour: start from <code>labs/capstone/starter.py</code> and commit every run</li>
+    <li>The capstone opens with the supervised check: no AI assistance, on paper</li>
+    <li>Then a short build sprint, and the defences</li>
+  </ul>
+  <aside class="notes"><p>Remind them the supervised check must be passed on its own, and that it covers scoring a parse and finding extraction errors. Unfinished labs can be finished at home; the run log keeps the timestamps.</p></aside>
+</section>
+</div>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-08T22:07:07Z","version":"2027.1.0","commit":"75c8f2b"},"course":{"id":"dev-llm-204","code":"DEV-LLM-204","title":"Document Intelligence: Parsing, Extraction and Multimodal Retrieval","track":"ai-engineering","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/dev-llm-204/","repo":"SDAIAAcademy/dev-llm-204","home":"../index.html"},"deck":{"id":"day2","kind":"day","day":2,"label":"Day 2","title":"Retrieve and review","prev":"day1.html","next":"capstone.html","md":"day2.md","alt":{}},"sessions":[{"n":1,"label":"Session 1","title":"Page images as retrieval units","slide":"s1","outcomes":["Explain why a text-only index misses what a chart shows","Index page images with late interaction beside a text index","Compare recall with and without images by kind of query and language"],"minutes":165,"lab":{"id":"2.1","title":"Compare text-only and image retrieval","minutes":105,"href":"../labs/D2_1_retrieval.ipynb"}},{"n":2,"label":"Session 2","title":"Confidence, abstention and review","slide":"s2","outcomes":["Choose a review threshold that meets a target error rate","Check whether confidence means the same in every segment","Price the review queue and justify the threshold in writing"],"minutes":165,"lab":{"id":"2.2","title":"Add a review queue","minutes":105,"href":"../labs/D2_2_review.ipynb"}}],"slides":[{"id":"title","n":1,"title":"Retrieve and review","kind":"title","session":0,"hash":"dfd794a9","md":"#### [day2#title] Retrieve and review\n\n*SDAIA Academy · Document Intelligence: Parsing, Extraction and Multimodal Retrieval*\n\nDay 2\n\nAI Engineering Track · 2 teaching days + capstone day · 2 sessions · 2 labs · DEV-LLM-204","notes":"Welcome back. Ask one person for the record their rules missed yesterday and what would have caught it. Today: retrieval over page images, then confidence and review, then the capstone brief.","minutes":2,"lo":[]},{"id":"agenda","n":2,"title":"Retrieve and review","kind":"content","session":0,"hash":"0ff31cd9","md":"#### [day2#agenda] Retrieve and review\n\n*Today*\n\n- **Session 1 · Page images as retrieval units**: Why charts vanish from parsed text, page images as the unit of retrieval, multi-vector late interaction, recall at k, and fusing two rankings\n- **Session 2 · Confidence, abstention and review**: Confidence and calibration by segment, a target error rate set by the process owner, review queues and their cost, thresholds chosen on one half and reported on the other, and the capstone brief","notes":"","minutes":1,"lo":[]},{"id":"review-day1","n":3,"title":"Where do you look first?","kind":"quiz","session":0,"hash":"9d7d2a08","md":"#### [day2#review-day1] Where do you look first?\n\n*Day 1 review*\n\n**Question:** The hire desk switches to a new parser. Field accuracy on receipt totals falls from 0.97 to 0.90; the extraction prompt and schema did not change. What do you check first?\n\n- A. A rewrite of the extraction prompt for the receipt totals\n- B. A lower confidence floor for the total field\n- C. The new parser's structure score on receipt tables\n- D. The new parser's mean error rate over all pages","notes":"Answer: the structure score of the tables. If many pick the mean error rate, ask what a merged column does to it: almost nothing, since the words are all there.","minutes":4,"lo":["LO2"]},{"id":"s1","n":4,"title":"Page images as retrieval units","kind":"section","session":1,"hash":"6ed4a5c9","md":"#### [day2#s1] Page images as retrieval units\n\n*Session 1*\n\n- Explain why a text-only index misses what a chart shows\n- Index page images with late interaction beside a text index\n- Compare recall with and without images by kind of query and language","notes":"","minutes":1,"lo":["LO4"]},{"id":"debrief-forms","n":5,"title":"Rules rejected 30 forms in 100, and valid records were still wrong","kind":"content","session":1,"hash":"3024cd7e","md":"#### [day2#debrief-forms] Rules rejected 30 forms in 100, and valid records were still wrong\n\n*Lab 1.2 debrief*\n\n- **30** forms of 100 rejected, each with its reasons\n- **0.96** field accuracy of the subtotal, the lowest field\n- **1** form with hidden instructions, stopped by its extra field\n\n> **The error no rule caught.** A stamp read as present when it was not: valid, consistent, wrong. A person, or a check of the stamp region, finds it.","notes":"Numbers from the solution run of Lab 1.2. The hidden-instruction form, F-0067, asked for a bid total of 1,000.00 and a status field: the hidden-text flag and extra=\"forbid\" both stop it, and the sum check would stop the total alone. Ask: which rejection reasons would a reviewer act on fastest? The ones that name the values. Ask two tables how they counted abstained fields in accuracy.","minutes":5,"lo":["LO3"]},{"id":"charts-vanish","n":6,"title":"A chart's message never reaches the parsed text","kind":"content","session":1,"hash":"6350d5da","md":"#### [day2#charts-vanish] A chart's message never reaches the parsed text\n\n*What parsing loses*\n\n- **What the page shows.** The hire desk's monthly report: a bar chart of crane utilisation, lowest in month 7.\n- **What the parser keeps.** \"Figure 2: Crane utilisation by month.\" The caption, and nothing the bars say.\n\n> **What goes wrong.** A text index answers \"which month had the lowest crane utilisation?\" with whatever page mentions cranes most.","notes":"A parallel example from the equipment hire desk; the lab uses site progress reports. Ask the room how they would fix it inside the text pipeline: describe every chart with a vision model at parse time. That works, at a cost per chart, and it decides in advance which questions the description must answer. The next slides index the image itself.","minutes":5,"lo":["LO4"]},{"id":"pages-as-units","n":7,"title":"Index the page as an image, beside its text","kind":"content","session":1,"hash":"909206aa","md":"#### [day2#pages-as-units] Index the page as an image, beside its text\n\n*Page images as retrieval units*\n\n1. **1 · Page image** split into patches\n2. **2 · Vision embedding** one vector per patch\n3. **3 · Query** one vector per query token\n4. **4 · Score** late interaction\n\n- No parsing step stands between the page and the index: charts, stamps and layout are all there\n- The unit of retrieval becomes the **page**, which is also what a reviewer opens","notes":"This is the ColPali approach: a vision-language model turns page patches into vectors, queries into token vectors, and pages are ranked by late interaction. colpali-engine is the catalog's example; its repository now points new work to Sentence Transformers, so check before you teach. In the lab, V is a stand-in embedding with recorded vectors of page regions.\n\nSources: Faysse et al., ColPali; colpali-engine repository.","minutes":5,"lo":["LO4"]},{"id":"late-interaction","n":8,"title":"Late interaction: each query token finds its best patch","kind":"content","session":1,"hash":"28e299da","md":"#### [day2#late-interaction] Late interaction: each query token finds its best patch\n\n*Scoring a page*\n\n```python\n# file: the idea\nscore(query, page) = sum(\n    max(dot(q, p) for p in page_vectors)\n    for q in query_vectors)\n```\n\n- \"lowest\", \"crane\" and \"utilisation\" can each match a different patch: the bars, the legend, the title\n- Called **MaxSim**: a maximum per query token, then a sum\n- One vector per page averages those patches away","notes":"Write the formula, not the lab's code: participants write maxsim in step 3. Ask what happens to a page with one small chart among long text if you pool everything into one vector: the chart's signal is diluted by the text patches. Step 4 of the lab measures exactly that.","minutes":5,"lo":["LO4"]},{"id":"index-cost","n":9,"title":"Many vectors per page multiply the index","kind":"content","session":1,"hash":"25cb0b8e","md":"#### [day2#index-cost] Many vectors per page multiply the index\n\n*What it costs*\n\n- **2.64 GB** 10,000 pages, 1,030 vectors of 128 numbers each, 2 bytes per number\n- **2.56 MB** the same pages, one vector of the same width per page\n\n> **Trade it knowingly.** Fewer patches, smaller numbers, or images only for the pages that carry charts and tables.","notes":"Arithmetic in labs/_tools/slide_examples.py, section 5, with the vectors per page and their width taken from the ColPali paper. A ratio of 1,030 to one for the same width. The lab measures the same trade on its 60 pages in kibibytes. Sources: Faysse et al., ColPali.","minutes":4,"lo":["LO4"]},{"id":"recall-at-k","n":10,"title":"Recall at k: was the right page in the first k?","kind":"content","session":1,"hash":"ca93fb0e","md":"#### [day2#recall-at-k] Recall at k: was the right page in the first k?\n\n*Measuring retrieval*\n\n- Each query has the page or pages that answer it\n- Recall at 3 is the share of queries whose answer page is in the top 3\n- Report it **by kind of query**: text, table, chart; and by language\n- k matches what follows: a reviewer opens 3 pages, a model reads 5\n\n- **Not the whole story.** Ranking quality, answer quality and latency matter too; this course measures recall only. The evaluation course goes further.","notes":"Keep this short: the retrieval-evaluation course (DEV-EVL-303) covers ranking measures in depth. The labelled pages per query are what make the measure possible: in a real project, someone writes them, and that costs time to budget.","minutes":5,"lo":["LO4"]},{"id":"check-index-choice","n":11,"title":"Which index answers this query?","kind":"quiz","session":1,"hash":"8f045f1f","md":"#### [day2#check-index-choice] Which index answers this query?\n\n*Checkpoint*\n\n**Question:** \"Which month had the lowest crane utilisation?\" The answer is drawn only in a bar chart; the parsed text keeps the chart's caption. Which index is most likely to put the right page in the top 3?\n\n- A. Page-region vectors scored by late interaction\n- B. A keyword index over the parsed text\n- C. One pooled image vector per page\n- D. Smaller text chunks with more overlap","notes":"Answer: late interaction over regions. If many pick the pooled vector, ask how a page with one chart and five paragraphs is summarised in one vector.","minutes":4,"lo":["LO4"]},{"id":"fusion","n":12,"title":"Fuse the text and image rankings by rank, not by score","kind":"content","session":1,"hash":"37c1fdef","md":"#### [day2#fusion] Fuse the text and image rankings by rank, not by score\n\n*Two rankings*\n\n```python\n# file: reciprocal rank fusion\nfused[page] = sum(1 / (k + rank)\n                  for each ranking\n                  where page appears)\n```\n\n- Text and image scores live on different scales; ranks do not\n- A constant k damps the top ranks; the lab uses 60\n- Fusion helps when each index fails on different queries","notes":"Fusion is here to compare, not as the course's subject: hybrid retrieval is taught in DEV-LLM-203. Ask what fusion costs: two indexes to build, keep in step and pay for.","minutes":5,"lo":["LO4"]},{"id":"when-text-is-enough","n":13,"title":"For words and exact codes, the text index is hard to beat","kind":"content","session":1,"hash":"03fa08df","md":"#### [day2#when-text-is-enough] For words and exact codes, the text index is hard to beat\n\n*Not everything needs images*\n\n- **Text wins.** Exact codes, names of items, phrases in a paragraph.\n- **Images win.** Charts, layout, stamps, figures without captions.\n- **Tables: test it.** Numbers in cells are text if the parse kept the grid.\n\n> **Measure by kind of query.** The overall recall can hide a kind of query that one index fails completely.","notes":"Leave the table case open: the lab measures it. The stretch item asks for a router that sends each query to text, images or both, and scores the router.","minutes":5,"lo":["LO4"]},{"id":"images-carry-identifiers","n":14,"title":"A page image carries everything on the page, identifiers included","kind":"content","session":1,"hash":"e08a22e1","md":"#### [day2#images-carry-identifiers] A page image carries everything on the page, identifiers included\n\n*Responsible use*\n\n- Redacting the parsed text does not redact the picture: the ID number is still in the pixels\n- A hosted vision embedding receives the whole page: under the case's rule that page is not public\n- Options: embed on your own machines, or mask identifier regions in the image before it leaves\n- The index itself holds what the pages hold: protect it like the documents\n\n> **Course rule.** The case adopts SDAIA's guideline for government: only content classified public goes to a hosted tool.","notes":"In the lab, V is a stand-in with recorded vectors, so nothing is sent. Ask: who decides whether a masked page image is public? The data protection officer, not the engineer who built the mask. Sources: Generative AI Guidelines for Government; Personal Data Protection Law, Article 1.","minutes":5,"lo":["LO4"]},{"id":"check-fusion","n":15,"title":"When does fusing the two rankings pay?","kind":"quiz","session":1,"hash":"193eaeaf","md":"#### [day2#check-fusion] When does fusing the two rankings pay?\n\n*Checkpoint*\n\n**Question:** On the hire desk's reports, the text index finds every query about equipment codes and few about charts; the image index finds the chart queries and few about codes. What does fusion most likely do?\n\n- A. Lower recall on both kinds of query\n- B. Fail, because the two scores have different scales\n- C. Match the image index and lose the code queries\n- D. Raise recall across both kinds of query","notes":"Answer: it raises recall. Add the cost: two indexes, and a fused list that can still lose to the better single index on one kind of query. The lab shows whether that happens.","minutes":4,"lo":["LO4"]},{"id":"lab-2-1","n":16,"title":"Compare text-only and image retrieval","kind":"lab","session":1,"hash":"b82d8f3b","md":"#### [day2#lab-2-1] Compare text-only and image retrieval\n\nLab 2.1 · 105 min\n\nBuild a text index and a late-interaction index over page-image vectors for 60 progress-report pages, measure recall at k on 30 queries by kind and language, fuse the rankings and weigh what the image index costs.\n\n[D2_1_retrieval.ipynb](https://sdaiaacademy.github.io/dev-llm-204/labs/D2_1_retrieval.ipynb)\n\n- [ ] One chart page, two views (8 min)\n- [ ] A text-only index and recall at k (15 min)\n- [ ] Late interaction over page regions (20 min)\n- [ ] One vector per page instead (10 min)\n- [ ] Recall by kind of query and language (15 min)\n- [ ] Fuse the two rankings (15 min)\n- [ ] What the image index costs (10 min)\n- [ ] Write the comparison (12 min)\n- [ ] ✱ Stretch: Route each query to text, images or both, and score the router","notes":"Step 3 is where people stall: MaxSim is a maximum over page regions for each query token, then a sum; the toy check prints the expected 1.5. At step 5, ask each table which kind of query each index loses. The comparison note is graded: ask for recall with and without images, by kind of query and language, and the index size. Fallback: safety nets give a cruder scorer so the comparison can still be written. AI-tutor in this lab, as in every lab: an assistant may explain code and errors; the numbers and the written part are the participant's own.","minutes":105,"lo":[]},{"id":"s2","n":17,"title":"Confidence, abstention and review","kind":"section","session":2,"hash":"5d1a42d9","md":"#### [day2#s2] Confidence, abstention and review\n\n*Session 2*\n\n- Choose a review threshold that meets a target error rate\n- Check whether confidence means the same in every segment\n- Price the review queue and justify the threshold in writing","notes":"","minutes":1,"lo":["LO5"]},{"id":"debrief-retrieval","n":18,"title":"Images won the chart queries; text kept the tables","kind":"content","session":2,"hash":"3e56971d","md":"#### [day2#debrief-retrieval] Images won the chart queries; text kept the tables\n\n*Lab 2.1 debrief*\n\n| Recall at 3 | Text index | Page regions | Fused |\n| --- | --- | --- | --- |\n| Chart queries | 0.429 | 0.929 | 0.786 |\n| Table queries | 1.000 | 0.333 | 0.833 |\n| Text queries | 1.000 | 1.000 | 1.000 |\n| All 30 queries | 0.733 | 0.833 | 0.867 |\n\nIndex size for 60 pages: text 10.0 KiB, page regions 67.5 KiB, one vector per page 11.2 KiB. V is a stand-in embedding.","notes":"Numbers from the solution run of Lab 2.1. The fused list has the best overall recall and still loses to the image index on charts: the overall number hides it. One pooled vector per page reached 0.767. Ask two tables to read their recommendation: images for chart-heavy reports, text for codes and tables, a router or fusion if both are asked.","minutes":5,"lo":["LO4"]},{"id":"confidence-is-a-claim","n":19,"title":"A confidence is a claim about how often the value is right","kind":"content","session":2,"hash":"df80ded3","md":"#### [day2#confidence-is-a-claim] A confidence is a claim about how often the value is right\n\n*Confidence*\n\n- **Calibrated**: among fields reported at 0.9, about 9 in 10 are right\n- Extractors are rarely calibrated the same way on every kind of page\n- A threshold is only as good as the confidence under it\n- So you check the claim against labels, segment by segment, before you route on it","notes":"Ask the room where they expect a model to be overconfident: handwriting, poor scans, the language it saw least. Then show the hire desk's numbers on the next slide.","minutes":4,"lo":["LO5"]},{"id":"calibration-by-segment","n":20,"title":"On handwritten receipts, 0.93 meant right three times in four","kind":"content","session":2,"hash":"6a54991b","md":"#### [day2#calibration-by-segment] On handwritten receipts, 0.93 meant right three times in four\n\n*The same confidence, two meanings*\n\nHire-receipt fields reported at a confidence of 0.90 to 0.95 (simulated)\n\n| Item | Value |\n| --- | --- |\n| Typed: share correct | 0.995 |\n| Handwritten: share correct | 0.752 |\n\nMean confidence in the bin: typed 0.926, handwritten 0.929. 835 typed and 105 handwritten fields.","notes":"From labs/_tools/slide_examples.py, section 6: 4,000 simulated fields, with handwriting made overconfident on purpose. The confidence is the same; the meaning is not. A single threshold trusts both equally. Ask: what are the two honest answers for the handwritten segment? A higher threshold of its own, or a person every time.","minutes":5,"lo":["LO5"]},{"id":"owner-sets-target","n":21,"title":"The process owner sets the error rate; you find the cheapest way to meet it","kind":"content","session":2,"hash":"38ea6a0f","md":"#### [day2#owner-sets-target] The process owner sets the error rate; you find the cheapest way to meet it\n\n*Who sets the target*\n\n- **The owner decides.** How many wrong values in straight-through fields the payment process accepts: a business risk.\n- **The engineer measures.** Automation rate and error rate for each design, the reviewer minutes, and a recommendation.\n\n> **Two numbers, always together.** Automation rate: the share of fields that go straight through. Error rate: the share of those that are wrong.","notes":"Segregation of duties: the person who builds the routing does not set the target it is judged against. In the case, the head of contracts and payments sets it; in the lab it is 1 wrong value in 100. A reviewed field is assumed corrected, which is itself a claim to check with a sample.","minutes":4,"lo":["LO5"]},{"id":"threshold-curve","n":22,"title":"Raising the threshold buys accuracy with automation","kind":"content","session":2,"hash":"0b2f58dd","md":"#### [day2#threshold-curve] Raising the threshold buys accuracy with automation\n\n*The trade*\n\n- Sweep the threshold; at each value, compute automation and error on labelled fields\n- Choose the **lowest** threshold that meets the target: it sends the most fields through\n- Abstained fields and rule failures never go through, whatever the threshold\n\n- **On the hire receipts, one threshold for all.** Target 2 in 100: the lowest threshold that meets it is 0.96, and only 23% of fields go straight through.","notes":"From labs/_tools/slide_examples.py, section 6, on the tuning half. The handwritten segment forces the single threshold so high that typed fields, which were fine at a lower one, go to a person too. That is the price of one threshold for unequal segments.","minutes":4,"lo":["LO5"]},{"id":"tune-then-report","n":23,"title":"Choose the threshold on one half; report it on the other","kind":"content","session":2,"hash":"faf3b771","md":"#### [day2#tune-then-report] Choose the threshold on one half; report it on the other\n\n*An honest number*\n\n1. **1 · Tuning half** sweep, choose thresholds\n2. **2 · Freeze** write them down\n3. **3 · Report half** measure once, report that\n\n> **What goes wrong.** The lowest threshold that meets the target on one sample is fitted to that sample's luck. On new documents the error rate can come out higher.","notes":"On the hire receipts the report half happened to come out a little better (single threshold: 0.017 on the tuning half, 0.012 on the report half). It can go either way; what you report is the held-out number. The lab shows the other direction on its invoices.","minutes":4,"lo":["LO5"]},{"id":"check-threshold","n":24,"title":"Which number goes in the report?","kind":"quiz","session":2,"hash":"60cf13e9","md":"#### [day2#check-threshold] Which number goes in the report?\n\n*Checkpoint*\n\n**Question:** You chose a threshold of 0.92 on 300 labelled receipts, where it gave an error rate of 0.9%. You have 300 more labelled receipts you have not used. What do you report to the owner?\n\n- A. The 0.9% measured on the 300 receipts used to choose it\n- B. The error rate at 0.92 on the 300 unused receipts\n- C. The error rate on all 600 receipts together\n- D. A new threshold chosen on the 300 unused receipts","notes":"Answer: the held-out measurement. If the held-out number misses the target, say so to the owner with the count of wrong values it means, and offer a tighter threshold with its cost.","minutes":4,"lo":["LO5"]},{"id":"rules-then-segments","n":25,"title":"Rules first, then a threshold for each segment","kind":"content","session":2,"hash":"e3055b13","md":"#### [day2#rules-then-segments] Rules first, then a threshold for each segment\n\n*A better design*\n\n| Hire receipts, report half | Automation | Error |\n| --- | --- | --- |\n| One threshold for all (0.96) | 0.212 | 0.012 |\n| Typed 0.815; handwritten always to a person | 0.675 | 0.016 |\n\n> **No threshold is an answer.** Where no threshold meets the target within a segment, every field of that segment goes to a person.","notes":"From labs/_tools/slide_examples.py, section 6. Both designs meet the target of 2 in 100 on the report half; the second sends three times as many fields straight through. Segments must be known before extraction: source, writing, language. A segment with few labelled fields gives a noisy threshold: say how many fields each threshold rests on.","minutes":4,"lo":["LO5"]},{"id":"queue-cost","n":26,"title":"Price the queue in reviewer minutes, per day","kind":"content","session":2,"hash":"06742f24","md":"#### [day2#queue-cost] Price the queue in reviewer minutes, per day\n\n*The review queue*\n\n- **44 min** 5% of fields routed, a quarter of receipts opened\n- **109 min** 15% of fields routed, over half the receipts opened\n\nThe hire desk: 120 receipts a day, 6 fields each, 0.4 minutes a field, 1 minute to open a receipt (assumed).","notes":"From labs/_tools/slide_examples.py, section 7. Opening a document costs more than checking one more field on it, so how fields cluster on documents matters: the stretch item compares routing whole documents. Compare the total with the minutes the reviewers really have.","minutes":4,"lo":["LO5"]},{"id":"who-decides","n":27,"title":"No one sets, builds and approves the same threshold","kind":"content","session":2,"hash":"59ef351e","md":"#### [day2#who-decides] No one sets, builds and approves the same threshold\n\n*Segregation of duties*\n\n| Role | Does | Does not |\n| --- | --- | --- |\n| Head of contracts and payments | sets the target, approves the threshold | tune it |\n| Document intelligence engineer | measures, recommends, writes the justification | approve their own change |\n| A second engineer | reviews every threshold change before it goes live | review their own work |\n| Accounts-payable reviewers | correct routed fields, check the weekly sample | change the routing |","notes":"This is the course's rule for the case, not a quotation of a national text. Ask: why should reviewers not tune the threshold? Because the threshold decides their workload: a conflict of interest even with the best intentions.","minutes":4,"lo":["LO5"]},{"id":"watch-after-go-live","n":28,"title":"Check a sample of straight-through fields every week","kind":"content","session":2,"hash":"944b53b1","md":"#### [day2#watch-after-go-live] Check a sample of straight-through fields every week\n\n*After go-live*\n\n- A reviewer checks a fixed random sample of fields that went straight through\n- The error rate of the sample is compared with the target, by segment\n- A new supplier template or scanner is a new segment until measured","notes":"Without the sample, the error rate of straight-through fields is never measured again: by definition nobody looks at them. Ask the room what size of sample would show a doubling of a 1-in-100 error rate within a month: leave it as a question for the evaluation course.","minutes":3,"lo":["LO5"]},{"id":"check-segment","n":29,"title":"What do you do with this segment?","kind":"quiz","session":2,"hash":"48cccd59","md":"#### [day2#check-segment] What do you do with this segment?\n\n*Checkpoint*\n\n**Question:** On the tuning half, handwritten receipt fields stay above a 2% error rate at every threshold up to 0.995. Typed fields meet the target at 0.82. What routing do you recommend for the handwritten fields?\n\n- A. The global threshold that meets the target overall\n- B. Straight through above 0.995, the rest to a person\n- C. Every handwritten field to a person\n- D. Ask the extractor to report lower confidences","notes":"Answer: every handwritten field to a person. Then price it: the next design question is whether a better parser for handwriting pays for itself in reviewer minutes.","minutes":4,"lo":["LO5"]},{"id":"capstone-kickoff","n":30,"title":"A pipeline for interim payment certificates, defended on one you have not seen","kind":"content","session":2,"hash":"20bb044a","md":"#### [day2#capstone-kickoff] A pipeline for interim payment certificates, defended on one you have not seen\n\n*The capstone*\n\n- 80 synthetic certificates of 10 contracts and a register, in `labs/capstone/`; labels for months 1 to 4 only\n- Redaction, a schema, field rules and checks you design, a hidden-text check, routing tuned on months 1 to 4; the assessor scores months 5 to 8\n- Submit a public GitHub repository with the run log and a one-page threshold justification\n- Ten minutes: seven including a live run on an unseen certificate, three of questions\n\n- **AI-full.** Use any assistant to build it. The live run and the questions are yours alone: explain what your pipeline did with the unseen certificate, and why.","notes":"Do not suggest which checks the certificates need: designing them is assessed. Point to the starter: it runs and checks nothing, so its first numbers are the baseline. Months 5 to 8 have no labels in the repository: the assessor scores them before each defence by running the participant's own pipeline, so the held-out number is measured once and by someone else, as on the review-queue lab's report half. The rubric is in the capstone README and on the capstone deck. Guided self-study tonight: about an hour on the pipeline.","minutes":5,"lo":["LO3","LO5"]},{"id":"lab-2-2","n":31,"title":"Add a review queue","kind":"lab","session":2,"hash":"f8cdb009","md":"#### [day2#lab-2-2] Add a review queue\n\nLab 2.2 · 105 min\n\nRoute 4,800 invoice fields: thresholds chosen on one half for a 1% error target, calibration by segment, the report half, the cost of the queue and a written justification.\n\n[D2_2_review.ipynb](https://sdaiaacademy.github.io/dev-llm-204/labs/D2_2_review.ipynb)\n\n- [ ] The policy and the fields (8 min)\n- [ ] Error and automation at one threshold (15 min)\n- [ ] The curve, on the tuning half (15 min)\n- [ ] Is a confidence of 0.9 right nine times in ten? (15 min)\n- [ ] Rules first, then a threshold per segment (17 min)\n- [ ] Report on the half you did not tune on (10 min)\n- [ ] The queue in reviewer minutes (10 min)\n- [ ] Justify the threshold in writing (15 min)\n- [ ] ✱ Stretch: Route whole documents, not fields, and compare the cost","notes":"At step 3, check that people take the lowest threshold that meets the target, not the highest. At step 4, ask each table which segment's confidence they trust least and the evidence. At step 6, the report half can miss the target: that is the lesson, not a bug; ask them to say by how many values. The threshold justification is graded: look for the owner's decision, the evidence, and the change control. Fallback: safety nets give a fixed threshold so the cost and the note can still be written. AI-tutor in this lab, as in every lab: an assistant may explain code and errors; the numbers and the written part are the participant's own.","minutes":105,"lo":[]},{"id":"wrap-up","n":32,"title":"Three things to keep","kind":"content","session":2,"hash":"6807267b","md":"#### [day2#wrap-up] Three things to keep\n\n*Day 2*\n\n- **Index what text loses.** Page images for charts and layout, measured by kind of query, with their storage cost.\n- **Check the confidence.** Calibration by segment before any threshold; no threshold where none meets the target.\n- **Report the held-out number.** Automation against error on data you did not tune on, and the owner decides.","notes":"Ask one table for the number from Lab 2.2 they would show the head of contracts and payments. Collect the threshold justifications if your cohort hands in daily.","minutes":3,"lo":[]},{"id":"next","n":33,"title":"Build the pipeline and commit the run log","kind":"content","session":2,"hash":"d46d4451","md":"#### [day2#next] Build the pipeline and commit the run log\n\n*Before the capstone*\n\n- About an hour: start from `labs/capstone/starter.py` and commit every run\n- The capstone opens with the supervised check: no AI assistance, on paper\n- Then a short build sprint, and the defences","notes":"Remind them the supervised check must be passed on its own, and that it covers scoring a parse and finding extraction errors. Unfinished labs can be finished at home; the run log keeps the timestamps.","minutes":2,"lo":[]}],"activities":[{"id":"review-day1-q1","slide":"review-day1","type":"single","prompt":"The hire desk switches to a new parser. Field accuracy on receipt totals falls from 0.97 to 0.90; the extraction prompt and schema did not change. What do you check first?","options":[{"key":"A","text":"A rewrite of the extraction prompt for the receipt totals"},{"key":"B","text":"A lower confidence floor for the total field"},{"key":"C","text":"The new parser's structure score on receipt tables"},{"key":"D","text":"The new parser's mean error rate over all pages"}],"correct":[2],"explanation":"Only the parse stage changed, and totals live in tables. A structure score by page type shows whether the grid broke before any field was read.","misconceptions":["Changes the stage that did not change: the prompt is the same, so it is the least likely cause","Lowers the bar instead of finding the fault: the errors stay and pass further","","Reads one number for every page: the drop may sit in one kind of page only"],"lo":["LO2"]},{"id":"check-index-choice-q1","slide":"check-index-choice","type":"single","prompt":"\"Which month had the lowest crane utilisation?\" The answer is drawn only in a bar chart; the parsed text keeps the chart's caption. Which index is most likely to put the right page in the top 3?","options":[{"key":"A","text":"Page-region vectors scored by late interaction"},{"key":"B","text":"A keyword index over the parsed text"},{"key":"C","text":"One pooled image vector per page"},{"key":"D","text":"Smaller text chunks with more overlap"}],"correct":[0],"explanation":"Only the image keeps the bars, and late interaction lets \"lowest\" and \"month\" match the patches that hold them.","misconceptions":["","Assumes the words carry the answer: the caption names cranes, not the month","Averages the chart away: one vector per page dilutes the bars among the text","Treats size as quality: more text chunks still hold no trace of the bars"],"lo":["LO4"]},{"id":"check-fusion-q1","slide":"check-fusion","type":"single","prompt":"On the hire desk's reports, the text index finds every query about equipment codes and few about charts; the image index finds the chart queries and few about codes. What does fusion most likely do?","options":[{"key":"A","text":"Lower recall on both kinds of query"},{"key":"B","text":"Fail, because the two scores have different scales"},{"key":"C","text":"Match the image index and lose the code queries"},{"key":"D","text":"Raise recall across both kinds of query"}],"correct":[3],"explanation":"A page ranked high by either index stays near the top of the fused list, so complementary failures cancel out.","misconceptions":["Assumes fusion averages quality down: it keeps pages ranked high by either index","Thinks fusion needs equal scales: it uses ranks, so the scales never meet","Assumes one index must be dropped: fusion keeps both rankings",""],"lo":["LO4"]},{"id":"check-threshold-q1","slide":"check-threshold","type":"single","prompt":"You chose a threshold of 0.92 on 300 labelled receipts, where it gave an error rate of 0.9%. You have 300 more labelled receipts you have not used. What do you report to the owner?","options":[{"key":"A","text":"The 0.9% measured on the 300 receipts used to choose it"},{"key":"B","text":"The error rate at 0.92 on the 300 unused receipts"},{"key":"C","text":"The error rate on all 600 receipts together"},{"key":"D","text":"A new threshold chosen on the 300 unused receipts"}],"correct":[1],"explanation":"Only data that played no part in the choice measures how the threshold will do on new receipts.","misconceptions":["Reports the fitted number: it is chosen to look good on the very sample it is measured on","","Mixes fitted and held-out data: the fitted half pulls the number back toward the target","Re-tunes on the report half: then no untouched data is left to measure the result"],"lo":["LO5"]},{"id":"check-segment-q1","slide":"check-segment","type":"single","prompt":"On the tuning half, handwritten receipt fields stay above a 2% error rate at every threshold up to 0.995. Typed fields meet the target at 0.82. What routing do you recommend for the handwritten fields?","options":[{"key":"A","text":"The global threshold that meets the target overall"},{"key":"B","text":"Straight through above 0.995, the rest to a person"},{"key":"C","text":"Every handwritten field to a person"},{"key":"D","text":"Ask the extractor to report lower confidences"}],"correct":[2],"explanation":"No threshold meets the target in that segment, so the only routing that does is review of every field, with its cost stated.","misconceptions":["Lets the typed fields carry the handwritten errors: the target is met on average, not where it matters","Trusts the top of the scale: the measurement says even 0.995 is not enough here","","Treats calibration as a setting: the extractor's confidence is what was measured, not a dial"],"lo":["LO5"]}],"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":"day2.md","llms":"../llms.txt"},"tasks":[],"tools":[]},"bridge":{"allowedOrigins":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>
