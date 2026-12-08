@@ -74,7 +74,7 @@ class Certificate(BaseModel):
 # ---------------------------------------------------------------- 3 · cross-field checks
 def cross_checks(c: Certificate, register: dict[str, dict], history: dict) -> list[str]:
     """TODO: return the reasons this certificate cannot be paid as read. `history` maps
-    (contract_code, period_month) to each Certificate read so far in this run."""
+    (contract_code, period_month) to (Certificate, its reasons) for each certificate read so far."""
     return []
 
 
@@ -102,7 +102,7 @@ def process(raw: dict, text: str, layer: dict | None, segment: str, register: di
         values = {k: (to_amount(v) if k in MONEY else v) for k, v in raw.items()}
         cert = Certificate(**values)
         reasons += cross_checks(cert, register, history)
-        history[(cert.contract_code, cert.period_month)] = cert
+        history[(cert.contract_code, cert.period_month)] = (cert, list(reasons))
     except (ValidationError, ValueError) as e:
         reasons.append("schema: " + str(e).splitlines()[0])
     rule_ok = not reasons
@@ -119,7 +119,8 @@ def same(a, b) -> bool:
         return str(a) == str(b)
 
 
-def run_all(split_by_contract: int = 5) -> dict:
+def run_all(last_tuning_month: int = 4) -> tuple[dict, dict]:
+    """Measures the pipeline on the 80 certificates; returns the results and the history it built."""
     register, history = contracts(), {}
     labels = {r["file"]: r for r in read_jsonl(DATA / "labels.jsonl")}
     rows = []
@@ -130,7 +131,7 @@ def run_all(split_by_contract: int = 5) -> dict:
         layer = json.loads(layer_p.read_text(encoding="utf-8")) if layer_p.exists() else None
         text = (DATA / "text" / f"{fid}.txt").read_text(encoding="utf-8")
         r = process(raw, text, layer, f"{meta['source']}/{meta['lang']}", register, history)
-        half = "tune" if int(labels[fid]["contract_code"][3:]) <= split_by_contract else "report"
+        half = "tune" if labels[fid]["period_month"] <= last_tuning_month else "report"
         for f in FIELDS:
             rows.append({"file": fid, "half": half, "field": f, "auto": r["auto"][f],
                          "correct": same(r["values"].get(f), labels[fid][f]), "rejected": bool(r["reasons"])})
@@ -142,7 +143,7 @@ def run_all(split_by_contract: int = 5) -> dict:
                      "automation_rate": round(len(auto) / len(h), 4),
                      "error_rate_straight_through": round(sum(not x["correct"] for x in auto) / len(auto), 4) if auto else 0.0,
                      "rejected_certificates": len({x["file"] for x in h if x["rejected"]})}
-    return out
+    return out, history
 
 
 def log(entry: dict) -> None:
@@ -163,12 +164,13 @@ def main(argv=None):
         raw = json.loads(a.one.read_text(encoding="utf-8"))
         text = a.text.read_text(encoding="utf-8") if a.text else ""
         layer = json.loads(a.layer.read_text(encoding="utf-8")) if a.layer else None
-        r = process(raw, text, layer, a.segment, contracts(), {})
+        _, history = run_all()  # the 80 certificates are read first, so checks across certificates have them
+        r = process(raw, text, layer, a.segment, contracts(), history)
         to_person = [f for f, ok in r["auto"].items() if not ok]
         print(json.dumps({"reasons": r["reasons"], "to_a_person": to_person}, ensure_ascii=False, indent=1))
         log({"run": "one", "file": a.one.name, "reasons": r["reasons"], "to_a_person": to_person})
         return
-    res = run_all()
+    res, _ = run_all()
     print(json.dumps(res, indent=1))
     log({"run": "all", **res})
 

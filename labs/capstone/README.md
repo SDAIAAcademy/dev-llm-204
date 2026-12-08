@@ -7,7 +7,7 @@ The consultancy's contracts and payments section certifies a payment to each con
 ## What you have
 
 - `data/`: 80 synthetic certificates of 10 contracts (`CT-01` to `CT-10`, months 1 to 8), in Arabic, English or both, born-digital or scanned: the pages (SVG), the parsed text, the text layer of the born-digital ones, the recorded output of the stand-in extractor with a confidence per field, the labels, and `contracts.csv` (the register of contracts).
-- `starter.py`: a pipeline that runs and checks nothing. It reports field accuracy, automation rate and the error rate among straight-through fields on two halves (contracts 1 to 5 to tune on, 6 to 10 to report on), and appends every run to `out/run_log.jsonl`.
+- `starter.py`: a pipeline that runs and checks nothing. It reports field accuracy, automation rate and the error rate among straight-through fields on two halves (months 1 to 4 of every contract to tune on, months 5 to 8 to report on), and appends every run to `out/run_log.jsonl`.
 
 ## What you build
 
