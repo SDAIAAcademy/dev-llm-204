@@ -1,0 +1,23 @@
+Form F-0083
+Tender submission form
+Tender number: TN-033
+Bidder code: SUP-0172
+Project: PRJ-11 Steel supply
+Submission date: 2027-05-11
+Validity of offer: 150 days
+[x] Bank guarantee attached
+Guarantee amount: 1,100.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Copper cable | 40 | 240.00 | 9,600.00 |
+| B-02 | Ready-mix concrete | 240 | 48.00 | 11,520.00 |
+| B-03 | Formwork | 60 | 410.00 | 24,600.00 |
+Subtotal: 45,720.00 SAR
+VAT rate: 15 %
+VAT amount: 6,858.00 SAR
+Bid total: 52,578.00 SAR
+Authorised signatory: K-0128
+ID number: 9468719058
+Mobile: 050731166
+Email: k0172@bidder-0172.invalid
+[stamp] SUP-0172 Official stamp

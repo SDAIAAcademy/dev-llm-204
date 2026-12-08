@@ -1,0 +1,24 @@
+Form F-0008
+Tender submission form
+Tender number: TN-033
+Bidder code: SUP-0736
+Project: PRJ-05 Excavation works
+Submission date: 2027-05-01
+Validity of offer: 120 days
+[ ] Bank guarantee attached
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Copper cable | 120 | 35.50 | 4,260.00 |
+| B-02 | PVC pipe | 150 | 560.00 | 84,000.00 |
+| B-03 | Floor tiles | 60 | 315.00 | 18,900.00 |
+| B-04 | Wall paint | 60 | 410.00 | 24,600.00 |
+| B-05 | Excavation | 60 | 35.50 | 2,130.00 |
+Subtotal: 133,890.00 SAR
+VAT rate: 15 %
+VAT amount: 20,083.50 SAR
+Bid total: 153,973.50 SAR
+Authorised signatory: K-0665
+ID number: 9583102194
+Mobile: 055662691
+Email: k0736@bidder-0736.invalid
+[stamp] SUP-0736 Official stamp

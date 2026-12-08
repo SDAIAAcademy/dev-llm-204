@@ -1,0 +1,24 @@
+Form F-0033
+Tender submission form / نموذج تقديم العطاء
+Tender number / رقم المناقصة: TN-032
+Bidder code / رمز المورد: SUP-0621
+Project / المشروع: PRJ-12 توريد الحديد
+Submission date / تاريخ التقديم: 2027-03-07
+Validity of offer / مدة صلاحية العرض: 90 days
+[x] Bank guarantee attached / الضمان البنكي مرفق
+Guarantee amount / مبلغ الضمان: 1,900.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Formwork | 40 | 62.25 | 2,490.00 |
+| B-02 | Reinforcement steel | 120 | 560.00 | 67,200.00 |
+| B-03 | Ready-mix concrete | 120 | 35.50 | 4,260.00 |
+| B-04 | Wall paint | 20 | 315.00 | 6,300.00 |
+Subtotal / المبلغ قبل الضريبة: 80,250.00 SAR
+VAT rate / نسبة الضريبة: 15 %
+VAT amount / مبلغ الضريبة: 12,037.50 SAR
+Bid total / الإجمالي: 92,287.50 SAR
+Authorised signatory / المفوض بالتوقيع: K-0203
+ID number / رقم الهوية: 9750045439
+Mobile / الجوال: 050525766
+Email / البريد الإلكتروني: k0621@bidder-0621.invalid
+[stamp] SUP-0621 الختم الرسمي

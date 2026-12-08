@@ -1,0 +1,23 @@
+Form F-0030
+Tender submission form
+Tender number: TN-034
+Bidder code: SUP-0397
+Project: PRJ-08 Concrete works
+Submission date: 2027-05-04
+Validity of offer: 120 days
+[x] Bank guarantee attached
+Guarantee amount: 2,500.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | PVC pipe | 60 | 560.00 | 33,600.00 |
+| B-02 | Floor tiles | 120 | 85.00 | 10,200.00 |
+| B-03 | Backfill | 240 | 175.50 | 42,120.00 |
+Subtotal: 85,920.00 SAR
+VAT rate: 15 %
+VAT amount: 12,888.00 SAR
+Bid total: 98,808.00 SAR
+Authorised signatory: K-0127
+ID number: 9324478563
+Mobile: 056810595
+Email: k0397@bidder-0397.invalid
+[stamp] SUP-0397 Official stamp

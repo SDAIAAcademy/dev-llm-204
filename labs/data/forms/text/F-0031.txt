@@ -1,0 +1,23 @@
+Form F-0031
+Tender submission form
+Tender number: TN-040
+Bidder code: SUP-0113
+Project: PRJ-10 Finishing works
+Submission date: 2027-06-10
+Validity of offer: 60 days
+[ ] Bank guarantee attached
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Floor tiles | 300 | 62.25 | 18,675.00 |
+| B-02 | Wall paint | 200 | 85.00 | 17,000.00 |
+| B-03 | Reinforcement steel | 200 | 240.00 | 48,000.00 |
+| B-04 | Ready-mix concrete | 80 | 560.00 | 44,800.00 |
+Subtotal: 128,475.00 SAR
+VAT rate: 15 %
+VAT amount: 19,271.25 SAR
+Bid total: 147,746.25 SAR
+Authorised signatory: K-0533
+ID number: 9782809659
+Mobile: 054249134
+Email: k0113@bidder-0113.invalid
+[stamp] SUP-0113 Official stamp

@@ -1,0 +1,25 @@
+Form F-0057
+Tender submission form / نموذج تقديم العطاء
+Tender number / رقم المناقصة: TN-039
+Bidder code / رمز المورد: SUP-0621
+Project / المشروع: PRJ-02 أعمال التشطيب
+Submission date / تاريخ التقديم: 2027-04-12
+Validity of offer / مدة صلاحية العرض: 60 days
+[x] Bank guarantee attached / الضمان البنكي مرفق
+Guarantee amount / مبلغ الضمان: 1,900.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Cable tray | 150 | 240.00 | 36,000.00 |
+| B-02 | Ready-mix concrete | 60 | 62.25 | 3,735.00 |
+| B-03 | Floor tiles | 120 | 35.50 | 4,260.00 |
+| B-04 | Reinforcement steel | 200 | 35.50 | 7,100.00 |
+| B-05 | Excavation | 240 | 35.50 | 8,520.00 |
+Subtotal / المبلغ قبل الضريبة: 59,615.00 SAR
+VAT rate / نسبة الضريبة: 15 %
+VAT amount / مبلغ الضريبة: 8,942.25 SAR
+Bid total / الإجمالي: 68,557.25 SAR
+Authorised signatory / المفوض بالتوقيع: K-0842
+ID number / رقم الهوية: 9561059465
+Mobile / الجوال: 054603322
+Email / البريد الإلكتروني: k0621@bidder-0621.invalid
+[stamp] SUP-0621 الختم الرسمي

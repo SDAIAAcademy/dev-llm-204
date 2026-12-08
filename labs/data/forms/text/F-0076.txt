@@ -1,0 +1,24 @@
+Form F-0076
+Tender submission form
+Tender number: TN-039
+Bidder code: SUP-0769
+Project: PRJ-02 Steel supply
+Submission date: 2027-05-04
+Validity of offer: 60 days
+[x] Bank guarantee attached
+Guarantee amount: 3,100.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Ready-mix concrete | 300 | 48.00 | 14,400.00 |
+| B-02 | Formwork | 200 | 315.00 | 63,000.00 |
+| B-03 | Floor tiles | 60 | 175.50 | 10,530.00 |
+| B-04 | Copper cable | 150 | 85.00 | 12,750.00 |
+| B-05 | Cable tray | 240 | 48.00 | 11,520.00 |
+Subtotal: 112,200.00 SAR
+VAT rate: 15 %
+VAT amount: 16,830.00 SAR
+Bid total: 129,030.00 SAR
+Authorised signatory: K-0644
+ID number: 9078690745
+Mobile: 050265948
+Email: k0769@bidder-0769.invalid

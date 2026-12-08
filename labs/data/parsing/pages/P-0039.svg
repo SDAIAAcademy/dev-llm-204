@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 842" width="595" height="842" role="img">
+<title>Synthetic page P-0039: invoice, digital, mixed</title>
+<rect width="595" height="842" fill="#ffffff"/>
+<g>
+<text x="547" y="70" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="end" fill="#1a1a1a">Tax invoice / فاتورة ضريبية</text>
+<text x="547" y="99" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#1a1a1a">Invoice number / رقم الفاتورة: INV-0238-0149</text>
+<text x="547" y="119" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#1a1a1a">Supplier code / رمز المورد: SUP-0238</text>
+<text x="547" y="139" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#1a1a1a">Purchase order / أمر الشراء: PO-2619</text>
+<text x="547" y="159" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#1a1a1a">Project / المشروع: PRJ-12</text>
+<text x="547" y="179" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#1a1a1a">Invoice date / تاريخ الفاتورة: 2027-01-02</text>
+<text x="547" y="199" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#1a1a1a">Due date / تاريخ الاستحقاق: 2027-02-02</text>
+<rect x="447.2" y="207" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="544.0" y="220" font-family="sans-serif" font-size="8.5" text-anchor="end">Line</text>
+<rect x="347.4" y="207" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="444.2" y="220" font-family="sans-serif" font-size="8.5" text-anchor="end">Description</text>
+<rect x="247.6" y="207" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="344.4" y="220" font-family="sans-serif" font-size="8.5" text-anchor="end">Quantity</text>
+<rect x="147.8" y="207" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="244.6" y="220" font-family="sans-serif" font-size="8.5" text-anchor="end">Unit price</text>
+<rect x="48.0" y="207" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="144.8" y="220" font-family="sans-serif" font-size="8.5" text-anchor="end">Amount</text>
+<rect x="447.2" y="225" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="544.0" y="238" font-family="sans-serif" font-size="8.5" text-anchor="end">1</text>
+<rect x="347.4" y="225" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="444.2" y="238" font-family="sans-serif" font-size="8.5" text-anchor="end">Cable tray</text>
+<rect x="247.6" y="225" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="344.4" y="238" font-family="sans-serif" font-size="8.5" text-anchor="end">20</text>
+<rect x="147.8" y="225" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="244.6" y="238" font-family="sans-serif" font-size="8.5" text-anchor="end">35.50</text>
+<rect x="48.0" y="225" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="144.8" y="238" font-family="sans-serif" font-size="8.5" text-anchor="end">710.00</text>
+<rect x="447.2" y="243" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="544.0" y="256" font-family="sans-serif" font-size="8.5" text-anchor="end">2</text>
+<rect x="347.4" y="243" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="444.2" y="256" font-family="sans-serif" font-size="8.5" text-anchor="end">Ready-mix concrete</text>
+<rect x="247.6" y="243" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="344.4" y="256" font-family="sans-serif" font-size="8.5" text-anchor="end">20</text>
+<rect x="147.8" y="243" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="244.6" y="256" font-family="sans-serif" font-size="8.5" text-anchor="end">48.00</text>
+<rect x="48.0" y="243" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="144.8" y="256" font-family="sans-serif" font-size="8.5" text-anchor="end">960.00</text>
+<rect x="447.2" y="261" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="544.0" y="274" font-family="sans-serif" font-size="8.5" text-anchor="end">3</text>
+<rect x="347.4" y="261" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="444.2" y="274" font-family="sans-serif" font-size="8.5" text-anchor="end">Formwork</text>
+<rect x="247.6" y="261" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="344.4" y="274" font-family="sans-serif" font-size="8.5" text-anchor="end">150</text>
+<rect x="147.8" y="261" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="244.6" y="274" font-family="sans-serif" font-size="8.5" text-anchor="end">240.00</text>
+<rect x="48.0" y="261" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="144.8" y="274" font-family="sans-serif" font-size="8.5" text-anchor="end">36,000.00</text>
+<rect x="447.2" y="279" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="544.0" y="292" font-family="sans-serif" font-size="8.5" text-anchor="end">4</text>
+<rect x="347.4" y="279" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="444.2" y="292" font-family="sans-serif" font-size="8.5" text-anchor="end">Floor tiles</text>
+<rect x="247.6" y="279" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="344.4" y="292" font-family="sans-serif" font-size="8.5" text-anchor="end">450</text>
+<rect x="147.8" y="279" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="244.6" y="292" font-family="sans-serif" font-size="8.5" text-anchor="end">175.50</text>
+<rect x="48.0" y="279" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="144.8" y="292" font-family="sans-serif" font-size="8.5" text-anchor="end">78,975.00</text>
+<rect x="447.2" y="297" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="544.0" y="310" font-family="sans-serif" font-size="8.5" text-anchor="end">5</text>
+<rect x="347.4" y="297" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="444.2" y="310" font-family="sans-serif" font-size="8.5" text-anchor="end">Backfill</text>
+<rect x="247.6" y="297" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="344.4" y="310" font-family="sans-serif" font-size="8.5" text-anchor="end">150</text>
+<rect x="147.8" y="297" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="244.6" y="310" font-family="sans-serif" font-size="8.5" text-anchor="end">48.00</text>
+<rect x="48.0" y="297" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="144.8" y="310" font-family="sans-serif" font-size="8.5" text-anchor="end">7,200.00</text>
+<rect x="447.2" y="315" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="544.0" y="328" font-family="sans-serif" font-size="8.5" text-anchor="end">6</text>
+<rect x="347.4" y="315" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="444.2" y="328" font-family="sans-serif" font-size="8.5" text-anchor="end">Excavation</text>
+<rect x="247.6" y="315" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="344.4" y="328" font-family="sans-serif" font-size="8.5" text-anchor="end">80</text>
+<rect x="147.8" y="315" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="244.6" y="328" font-family="sans-serif" font-size="8.5" text-anchor="end">85.00</text>
+<rect x="48.0" y="315" width="99.8" height="18" fill="none" stroke="#777"/>
+<text x="144.8" y="328" font-family="sans-serif" font-size="8.5" text-anchor="end">6,800.00</text>
+<text x="547" y="355" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#1a1a1a">Subtotal / المبلغ قبل الضريبة: 130,645.00 SAR</text>
+<text x="547" y="375" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#1a1a1a">VAT amount / مبلغ الضريبة: 19,596.75 SAR</text>
+<text x="547" y="395" font-family="sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#1a1a1a">Total / الإجمالي: 150,241.75 SAR</text>
+<g transform="rotate(-9 138 375)" opacity="0.75"><circle cx="138" cy="375" r="44" fill="none" stroke="#2b4fa0" stroke-width="2.5"/><circle cx="138" cy="375" r="38" fill="none" stroke="#2b4fa0" stroke-width="1"/><text x="138" y="371" font-family="sans-serif" font-size="9" text-anchor="middle" fill="#2b4fa0">SUP-0238</text><text x="138" y="385" font-family="sans-serif" font-size="9" text-anchor="middle" fill="#2b4fa0">الختم الرسمي</text></g>
+</g></svg>

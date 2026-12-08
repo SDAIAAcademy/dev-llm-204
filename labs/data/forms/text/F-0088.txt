@@ -1,0 +1,22 @@
+Form F-0088
+Tender submission form
+Tender number: TN-035
+Bidder code: SUP-0761
+Project: PRJ-05 Plumbing installation
+Submission date: 2027-06-12
+Validity of offer: 180 days
+[ ] Bank guarantee attached
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Cable tray | 120 | 560.00 | 67,200.00 |
+| B-02 | Reinforcement steel | 80 | 48.00 | 3,840.00 |
+| B-03 | Backfill | 300 | 62.25 | 18,675.00 |
+Subtotal: 89,715.00 SAR
+VAT rate: 15 %
+VAT amount: 13,457.25 SAR
+Bid total: 103,172.25 SAR
+Authorised signatory: K-0108
+ID number: 9843141156
+Mobile: 058163321
+Email: k0761@bidder-0761.invalid
+[stamp] SUP-0761 Official stamp

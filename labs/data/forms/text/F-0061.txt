@@ -1,0 +1,22 @@
+Form F-0061
+Tender submission form
+Tender number: TN-040
+Bidder code: SUP-0433
+Project: PRJ-03 Finishing works
+Submission date: 2027-05-11
+Validity of offer: 120 days
+[ ] Bank guarantee attached
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Ready-mix concrete | 60 | 85.00 | 5,100.00 |
+| B-02 | Reinforcement steel | 150 | 48.00 | 7,200.00 |
+| B-03 | Excavation | 450 | 62.25 | 28,012.50 |
+Subtotal: 40,312.50 SAR
+VAT rate: 15 %
+VAT amount: 6,046.88 SAR
+Bid total: 46,359.38 SAR
+Authorised signatory: K-0386
+ID number: 9782054772
+Mobile: 052549847
+Email: k0433@bidder-0433.invalid
+[stamp] SUP-0433 Official stamp

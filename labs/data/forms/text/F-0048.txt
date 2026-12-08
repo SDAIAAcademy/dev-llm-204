@@ -1,0 +1,24 @@
+Form F-0048
+Tender submission form
+Tender number: TN-031
+Bidder code: SUP-0525
+Project: PRJ-02 Electrical installation
+Submission date: 2027-03-03
+Validity of offer: 120 days
+[x] Bank guarantee attached
+Guarantee amount: 1,400.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Backfill | 40 | 175.50 | 7,020.00 |
+| B-02 | Reinforcement steel | 240 | 315.00 | 75,600.00 |
+| B-03 | Ready-mix concrete | 120 | 120.00 | 14,400.00 |
+| B-04 | Wall paint | 120 | 85.00 | 10,200.00 |
+Subtotal: 107,220.00 SAR
+VAT rate: 15 %
+VAT amount: 16,083.00 SAR
+Bid total: 123,303.00 SAR
+Authorised signatory: K-0417
+ID number: 9489543105
+Mobile: 050380009
+Email: k0525@bidder-0525.invalid
+[stamp] SUP-0525 Official stamp

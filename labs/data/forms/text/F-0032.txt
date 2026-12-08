@@ -1,0 +1,24 @@
+Form F-0032
+Tender submission form
+Tender number: TN-031
+Bidder code: SUP-0457
+Project: PRJ-03 Concrete works
+Submission date: 2027-03-02
+Validity of offer: 150 days
+[x] Bank guarantee attached
+Guarantee amount: 2,000.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Floor tiles | 200 | 85.00 | 17,000.00 |
+| B-02 | Excavation | 200 | 315.00 | 63,000.00 |
+| B-03 | Formwork | 20 | 35.50 | 710.00 |
+| B-04 | Cable tray | 120 | 315.00 | 37,800.00 |
+| B-05 | Wall paint | 300 | 175.50 | 52,650.00 |
+Subtotal: 171,160.00 SAR
+VAT rate: 15 %
+VAT amount: 25,674.00 SAR
+Bid total: 196,834.00 SAR
+Authorised signatory: K-0848
+ID number: 9346720505
+Mobile: 050735589
+Email: k0457@bidder-0457.invalid

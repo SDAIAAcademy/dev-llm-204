@@ -1,0 +1,24 @@
+Form F-0085
+Tender submission form / نموذج تقديم العطاء
+Tender number / رقم المناقصة: TN-035
+Bidder code / رمز المورد: SUP-0480
+Project / المشروع: PRJ-09 توريد الحديد
+Submission date / تاريخ التقديم: 2027-06-06
+Validity of offer / مدة صلاحية العرض: 120 days
+[x] Bank guarantee attached / الضمان البنكي مرفق
+Guarantee amount / مبلغ الضمان: 2,600.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Backfill | 240 | 560.00 | 134,400.00 |
+| B-02 | Wall paint | 80 | 560.00 | 44,800.00 |
+| B-03 | Cable tray | 240 | 120.00 | 28,800.00 |
+| B-04 | Copper cable | 120 | 62.25 | 7,470.00 |
+| B-05 | Floor tiles | 120 | 35.50 | 4,260.00 |
+Subtotal / المبلغ قبل الضريبة: 219,730.00 SAR
+VAT rate / نسبة الضريبة: 15 %
+VAT amount / مبلغ الضريبة: 32,959.50 SAR
+Bid total / الإجمالي: 252,689.50 SAR
+Authorised signatory / المفوض بالتوقيع: K-0604
+ID number / رقم الهوية: 9153818303
+Mobile / الجوال: 051234098
+Email / البريد الإلكتروني: k0480@bidder-0480.invalid

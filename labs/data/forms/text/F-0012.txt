@@ -1,0 +1,23 @@
+Form F-0012
+Tender submission form
+Tender number: TN-034
+Bidder code: SUP-0621
+Project: PRJ-09 Steel supply
+Submission date: 2027-05-12
+Validity of offer: 120 days
+[x] Bank guarantee attached
+Guarantee amount: 8,200.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Reinforcement steel | 300 | 120.00 | 36,000.00 |
+| B-02 | Copper cable | 450 | 410.00 | 184,500.00 |
+| B-03 | PVC pipe | 200 | 560.00 | 112,000.00 |
+Subtotal: 332,500.00 SAR
+VAT rate: 15 %
+VAT amount: 49,875.00 SAR
+Bid total: 382,375.00 SAR
+Authorised signatory: K-0487
+ID number: 9391610340
+Mobile: 057049063
+Email: k0621@bidder-0621.invalid
+[stamp] SUP-0621 Official stamp

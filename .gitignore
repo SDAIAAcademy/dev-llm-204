@@ -34,3 +34,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 /*.log
+
+# Lab outputs (each notebook writes here; delete before "academy check")
+labs/out/
+labs/capstone/out/

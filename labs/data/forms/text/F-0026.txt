@@ -1,0 +1,23 @@
+Form F-0026
+Tender submission form / نموذج تقديم العطاء
+Tender number / رقم المناقصة: TN-031
+Bidder code / رمز المورد: SUP-0422
+Project / المشروع: PRJ-05 التمديدات الكهربائية
+Submission date / تاريخ التقديم: 2027-02-07
+Validity of offer / مدة صلاحية العرض: 180 days
+[x] Bank guarantee attached / الضمان البنكي مرفق
+Guarantee amount / مبلغ الضمان: 2,400.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Floor tiles | 450 | 35.50 | 15,975.00 |
+| B-02 | Excavation | 450 | 315.00 | 141,750.00 |
+| B-03 | Cable tray | 20 | 120.00 | 2,400.00 |
+Subtotal / المبلغ قبل الضريبة: 160,125.00 SAR
+VAT rate / نسبة الضريبة: 15 %
+VAT amount / مبلغ الضريبة: 24,018.75 SAR
+Bid total / الإجمالي: 184,143.75 SAR
+Authorised signatory / المفوض بالتوقيع: K-0587
+ID number / رقم الهوية: 9536239980
+Mobile / الجوال: 058533350
+Email / البريد الإلكتروني: k0422@bidder-0422.invalid
+[stamp] SUP-0422 الختم الرسمي

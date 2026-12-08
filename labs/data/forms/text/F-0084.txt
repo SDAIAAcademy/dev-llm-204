@@ -1,0 +1,24 @@
+Form F-0084
+Tender submission form / نموذج تقديم العطاء
+Tender number / رقم المناقصة: TN-032
+Bidder code / رمز المورد: SUP-0480
+Project / المشروع: PRJ-05 أعمال الخرسانة
+Submission date / تاريخ التقديم: 2027-03-07
+Validity of offer / مدة صلاحية العرض: 150 days
+[ ] Bank guarantee attached / الضمان البنكي مرفق
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Backfill | 20 | 240.00 | 4,800.00 |
+| B-02 | Ready-mix concrete | 200 | 120.00 | 24,000.00 |
+| B-03 | Cable tray | 300 | 62.25 | 18,675.00 |
+| B-04 | Wall paint | 240 | 62.25 | 14,940.00 |
+| B-05 | Excavation | 240 | 120.00 | 28,800.00 |
+Subtotal / المبلغ قبل الضريبة: 91,215.00 SAR
+VAT rate / نسبة الضريبة: 15 %
+VAT amount / مبلغ الضريبة: 13,682.25 SAR
+Bid total / الإجمالي: 104,897.25 SAR
+Authorised signatory / المفوض بالتوقيع: K-0763
+ID number / رقم الهوية: 9254908166
+Mobile / الجوال: 057522203
+Email / البريد الإلكتروني: k0480@bidder-0480.invalid
+[stamp] SUP-0480 الختم الرسمي

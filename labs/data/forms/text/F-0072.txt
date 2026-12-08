@@ -1,0 +1,22 @@
+Form F-0072
+Tender submission form / نموذج تقديم العطاء
+Tender number / رقم المناقصة: TN-037
+Bidder code / رمز المورد: SUP-0342
+Project / المشروع: PRJ-06 أعمال الخرسانة
+Submission date / تاريخ التقديم: 2027-03-06
+Validity of offer / مدة صلاحية العرض: 90 days
+[ ] Bank guarantee attached / الضمان البنكي مرفق
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Wall paint | 150 | 410.00 | 61,500.00 |
+| B-02 | PVC pipe | 40 | 410.00 | 16,400.00 |
+| B-03 | Floor tiles | 60 | 48.00 | 2,880.00 |
+Subtotal / المبلغ قبل الضريبة: 80,780.00 SAR
+VAT rate / نسبة الضريبة: 15 %
+VAT amount / مبلغ الضريبة: 12,117.00 SAR
+Bid total / الإجمالي: 92,897.00 SAR
+Authorised signatory / المفوض بالتوقيع: K-0132
+ID number / رقم الهوية: 9023313386
+Mobile / الجوال: 058288128
+Email / البريد الإلكتروني: k0342@bidder-0342.invalid
+[stamp] SUP-0342 الختم الرسمي

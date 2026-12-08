@@ -1,0 +1,24 @@
+Form F-0073
+Tender submission form
+Tender number: TN-037
+Bidder code: SUP-0132
+Project: PRJ-09 Concrete works
+Submission date: 2027-02-03
+Validity of offer: 90 days
+[x] Bank guarantee attached
+Guarantee amount: 1,500.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Copper cable | 200 | 315.00 | 63,000.00 |
+| B-02 | PVC pipe | 20 | 35.50 | 710.00 |
+| B-03 | Excavation | 150 | 120.00 | 18,000.00 |
+| B-04 | Floor tiles | 300 | 120.00 | 36,000.00 |
+Subtotal: 117,710.00 SAR
+VAT rate: 15 %
+VAT amount: 17,656.50 SAR
+Bid total: 135,366.50 SAR
+Authorised signatory: K-0277
+ID number: 9775847293
+Mobile: 053736292
+Email: k0132@bidder-0132.invalid
+[stamp] SUP-0132 Official stamp

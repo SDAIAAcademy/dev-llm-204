@@ -1,0 +1,25 @@
+Form F-0037
+Tender submission form
+Tender number: TN-035
+Bidder code: SUP-0635
+Project: PRJ-06 Finishing works
+Submission date: 2027-07-08
+Validity of offer: 180 days
+[x] Bank guarantee attached
+Guarantee amount: 700.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Floor tiles | 40 | 410.00 | 16,400.00 |
+| B-02 | Formwork | 80 | 120.00 | 9,600.00 |
+| B-03 | Excavation | 60 | 85.00 | 5,100.00 |
+| B-04 | Wall paint | 120 | 62.25 | 7,470.00 |
+| B-05 | Backfill | 80 | 175.50 | 14,040.00 |
+Subtotal: 52,610.00 SAR
+VAT rate: 15 %
+VAT amount: 7,891.50 SAR
+Bid total: 60,501.50 SAR
+Authorised signatory: K-0665
+ID number: 9110365103
+Mobile: 055091646
+Email: k0635@bidder-0635.invalid
+[stamp] SUP-0635 Official stamp

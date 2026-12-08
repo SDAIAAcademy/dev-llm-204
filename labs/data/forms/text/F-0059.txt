@@ -1,0 +1,24 @@
+Form F-0059
+Tender submission form / نموذج تقديم العطاء
+Tender number / رقم المناقصة: TN-040
+Bidder code / رمز المورد: SUP-0172
+Project / المشروع: PRJ-01 أعمال الخرسانة
+Submission date / تاريخ التقديم: 2027-06-13
+Validity of offer / مدة صلاحية العرض: 120 days
+[x] Bank guarantee attached / الضمان البنكي مرفق
+Guarantee amount / مبلغ الضمان: 800.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Excavation | 40 | 410.00 | 16,400.00 |
+| B-02 | Backfill | 60 | 120.00 | 7,200.00 |
+| B-03 | Reinforcement steel | 40 | 315.00 | 12,600.00 |
+| B-04 | Floor tiles | 450 | 48.00 | 21,600.00 |
+Subtotal / المبلغ قبل الضريبة: 57,800.00 SAR
+VAT rate / نسبة الضريبة: 15 %
+VAT amount / مبلغ الضريبة: 8,670.00 SAR
+Bid total / الإجمالي: 66,470.00 SAR
+Authorised signatory / المفوض بالتوقيع: K-0712
+ID number / رقم الهوية: 9622440503
+Mobile / الجوال: 051037089
+Email / البريد الإلكتروني: k0172@bidder-0172.invalid
+[stamp] SUP-0172 الختم الرسمي

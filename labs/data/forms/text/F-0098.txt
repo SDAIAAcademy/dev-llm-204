@@ -1,0 +1,23 @@
+Form F-0098
+Tender submission form
+Tender number: TN-038
+Bidder code: SUP-0621
+Project: PRJ-10 Excavation works
+Submission date: 2027-04-11
+Validity of offer: 60 days
+[x] Bank guarantee attached
+Guarantee amount: 700.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Copper cable | 150 | 48.00 | 7,200.00 |
+| B-02 | Reinforcement steel | 150 | 48.00 | 7,200.00 |
+| B-03 | Formwork | 60 | 560.00 | 33,600.00 |
+Subtotal: 48,000.00 SAR
+VAT rate: 15 %
+VAT amount: 7,200.00 SAR
+Bid total: 55,200.00 SAR
+Authorised signatory: K-0857
+ID number: 9664647317
+Mobile: 055320130
+Email: k0621@bidder-0621.invalid
+[stamp] SUP-0621 Official stamp

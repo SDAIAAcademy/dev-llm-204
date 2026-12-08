@@ -1,0 +1,25 @@
+Form F-0087
+Tender submission form
+Tender number: TN-035
+Bidder code: SUP-0582
+Project: PRJ-08 Concrete works
+Submission date: 2027-06-09
+Validity of offer: 120 days
+[x] Bank guarantee attached
+Guarantee amount: 500.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Excavation | 40 | 85.00 | 3,400.00 |
+| B-02 | Wall paint | 20 | 35.50 | 710.00 |
+| B-03 | Cable tray | 80 | 62.25 | 4,980.00 |
+| B-04 | PVC pipe | 150 | 175.50 | 26,325.00 |
+| B-05 | Copper cable | 120 | 62.25 | 7,470.00 |
+Subtotal: 42,885.00 SAR
+VAT rate: 15 %
+VAT amount: 6,432.75 SAR
+Bid total: 49,317.75 SAR
+Authorised signatory: K-0279
+ID number: 9211442531
+Mobile: 053341653
+Email: k0582@bidder-0582.invalid
+[stamp] SUP-0582 Official stamp

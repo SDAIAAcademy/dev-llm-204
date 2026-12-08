@@ -1,0 +1,18 @@
+{
+ "note": "Recorded outputs of three stand-in parsers written by the course. They imitate the failure kinds of each family; the numbers are not measurements of any real tool.",
+ "P1": {
+  "family": "pipeline parser: text layer, character recognition when there is none",
+  "seconds_per_page": 0.6,
+  "cost_per_1000_pages": 0.0
+ },
+ "P2": {
+  "family": "small document model on the laptop processor",
+  "seconds_per_page": 4.5,
+  "cost_per_1000_pages": 0.0
+ },
+ "P3": {
+  "family": "general vision-language model, hosted",
+  "seconds_per_page": 9.0,
+  "cost_per_1000_pages": 6.0
+ }
+}

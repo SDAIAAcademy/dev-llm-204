@@ -1,0 +1,24 @@
+Form F-0049
+Tender submission form
+Tender number: TN-031
+Bidder code: SUP-0246
+Project: PRJ-04 Plumbing installation
+Submission date: 2027-02-02
+Validity of offer: 180 days
+[x] Bank guarantee attached
+Guarantee amount: 1,200.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Backfill | 150 | 120.00 | 18,000.00 |
+| B-02 | Wall paint | 300 | 120.00 | 36,000.00 |
+| B-03 | Ready-mix concrete | 40 | 240.00 | 9,600.00 |
+| B-04 | Formwork | 60 | 410.00 | 24,600.00 |
+Subtotal: 88,200.00 SAR
+VAT rate: 15 %
+VAT amount: 13,230.00 SAR
+Bid total: 101,430.00 SAR
+Authorised signatory: K-0832
+ID number: 9420281976
+Mobile: 055846973
+Email: k0246@bidder-0246.invalid
+[stamp] SUP-0246 Official stamp

@@ -1,0 +1,22 @@
+Form F-0066
+Tender submission form
+Tender number: TN-034
+Bidder code: SUP-0635
+Project: PRJ-06 Excavation works
+Submission date: 2027-05-01
+Validity of offer: 120 days
+[x] Bank guarantee attached
+Guarantee amount: 2,800.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Formwork | 300 | 240.00 | 72,000.00 |
+| B-02 | PVC pipe | 80 | 120.00 | 9,600.00 |
+| B-03 | Copper cable | 40 | 410.00 | 16,400.00 |
+Subtotal: 98,000.00 SAR
+VAT rate: 15 %
+VAT amount: 14,700.00 SAR
+Bid total: 112,700.00 SAR
+Authorised signatory: K-0247
+ID number: 9839829963
+Mobile: 057785994
+Email: k0635@bidder-0635.invalid

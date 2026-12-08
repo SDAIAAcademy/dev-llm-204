@@ -1,0 +1,24 @@
+Form F-0082
+Tender submission form / نموذج تقديم العطاء
+Tender number / رقم المناقصة: TN-035
+Bidder code / رمز المورد: SUP-0525
+Project / المشروع: PRJ-12 التمديدات الصحية
+Submission date / تاريخ التقديم: 2027-06-01
+Validity of offer / مدة صلاحية العرض: 180 days
+[x] Bank guarantee attached / الضمان البنكي مرفق
+Guarantee amount / مبلغ الضمان: 1,600.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Copper cable | 150 | 62.25 | 9,337.50 |
+| B-02 | Backfill | 200 | 560.00 | 112,000.00 |
+| B-03 | Formwork | 200 | 48.00 | 9,600.00 |
+| B-04 | PVC pipe | 20 | 120.00 | 2,400.00 |
+Subtotal / المبلغ قبل الضريبة: 133,337.50 SAR
+VAT rate / نسبة الضريبة: 15 %
+VAT amount / مبلغ الضريبة: 20,000.63 SAR
+Bid total / الإجمالي: 153,338.13 SAR
+Authorised signatory / المفوض بالتوقيع: K-0110
+ID number / رقم الهوية: 9166275114
+Mobile / الجوال: 055615580
+Email / البريد الإلكتروني: k0525@bidder-0525.invalid
+[stamp] SUP-0525 الختم الرسمي

@@ -1,0 +1,23 @@
+Form F-0079
+Tender submission form / نموذج تقديم العطاء
+Tender number / رقم المناقصة: TN-037
+Bidder code / رمز المورد: SUP-0480
+Project / المشروع: PRJ-08 أعمال الخرسانة
+Submission date / تاريخ التقديم: 2027-03-12
+Validity of offer / مدة صلاحية العرض: 90 days
+[x] Bank guarantee attached / الضمان البنكي مرفق
+Guarantee amount / مبلغ الضمان: 1,100.00 SAR
+| Item | Description | Quantity | Amount (SAR) |
+|  |  |  | Unit price | Total |
+| B-01 | Reinforcement steel | 120 | 35.50 | 4,260.00 |
+| B-02 | Floor tiles | 80 | 315.00 | 25,200.00 |
+| B-03 | Formwork | 40 | 410.00 | 16,400.00 |
+| B-04 | Copper cable | 40 | 48.00 | 1,920.00 |
+Subtotal / المبلغ قبل الضريبة: 47,780.00 SAR
+VAT rate / نسبة الضريبة: 15 %
+VAT amount / مبلغ الضريبة: 7,167.00 SAR
+Bid total / الإجمالي: 54,947.00 SAR
+Authorised signatory / المفوض بالتوقيع: K-0611
+ID number / رقم الهوية: 9403254772
+Mobile / الجوال: 059895943
+Email / البريد الإلكتروني: k0480@bidder-0480.invalid
